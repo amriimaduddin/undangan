@@ -1,0 +1,2870 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#160E09" />
+  <title>Pawiwahan Ageng | Aditya &amp; Yasmine — Royal Javanese Wedding</title>
+
+  <!-- Google Fonts: Editorial Serif, Royal Decorative, Romantic Script, Clean Sans, & Aksara Jawa -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Noto+Sans+Javanese:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              sogan: {
+                950: '#120B07',
+                900: '#1C120C',
+                800: '#2A1A12',
+                700: '#3E271B',
+                600: '#583827'
+              },
+              ivory: {
+                50: '#FEFDF8',
+                100: '#FAF3E0',
+                200: '#F1E3C2',
+                300: '#E3CCA0'
+              },
+              prasojo: {
+                bright: '#FFF3C4',
+                light: '#F5E29A',
+                DEFAULT: '#D4AF37',
+                dark: '#A67C00',
+                deep: '#7A5908'
+              },
+              keraton: {
+                green: '#16281C',
+                greenMid: '#1B3022',
+                maroon: '#5A1E1E',
+                maroonDeep: '#3E1212'
+              }
+            },
+            fontFamily: {
+              editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+              royal: ['"Cinzel Decorative"', '"Cormorant Garamond"', 'serif'],
+              script: ['"Great Vibes"', 'cursive'],
+              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              jawa: ['"Noto Sans Javanese"', 'serif']
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <!-- GSAP, ScrollTrigger & Lenis Smooth Scroll -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js" defer></script>
+
+  <style>
+    /* ========================================================================
+       ROYAL JAVANESE FRAMER-GRADE EDITORIAL TOKENS & MOTION CHOREOGRAPHY
+       ======================================================================== */
+    :root {
+      --sogan-950: #120B07;
+      --sogan-900: #1C120C;
+      --sogan-800: #2A1A12;
+      --ivory-100: #FAF3E0;
+      --ivory-50: #FEFDF8;
+      --gold-bright: #FFF3C4;
+      --gold-light: #F5E29A;
+      --gold-main: #D4AF37;
+      --gold-dark: #A67C00;
+      --keraton-green: #16281C;
+      --keraton-maroon: #5A1E1E;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--sogan-950);
+      color: var(--ivory-100);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body.cover-locked {
+      overflow: hidden !important;
+      height: 100vh;
+    }
+
+    /* Aturan Resmi Lenis agar tidak bentrok dengan scroll-behavior bawaan browser */
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+
+    .lenis.lenis-smooth [data-lenis-prevent] {
+      overscroll-behavior: contain;
+    }
+
+    .lenis.lenis-stopped {
+      overflow: hidden;
+    }
+
+    /* Tekstur Kertas Halus Ringan (GPU-Friendly tanpa filter SVG berat saat scroll) */
+    .paper-grain::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      opacity: 0.03;
+      background-image: radial-gradient(rgba(250, 243, 224, 0.45) 0.5px, transparent 0.5px);
+      background-size: 4px 4px;
+      transform: translateZ(0);
+    }
+
+    /* Benang Progres Scroll Emas (GPU-Accelerated transform: scaleX) */
+    #scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 100%;
+      z-index: 75;
+      background: linear-gradient(90deg, #A67C00, #F5E29A, #D4AF37, #FFF3C4);
+      box-shadow: 0 0 12px rgba(245, 226, 154, 0.75);
+      transform: scaleX(0);
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    /* Gradasi Metalik Emas Prasojo */
+    .text-gold-foil {
+      background: linear-gradient(135deg, #FFF3C4 0%, #F5E29A 28%, #D4AF37 56%, #FFF1B5 78%, #A67C00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .bg-gold-foil {
+      background: linear-gradient(135deg, #F5E29A 0%, #D4AF37 50%, #A67C00 100%);
+    }
+
+    /* Pola Batik Klasik Keraton (100% Inline SVG) */
+    .bg-batik-parang {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='104' viewBox='0 0 104 104'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='0.85' opacity='0.14'%3E%3Cpath d='M-14 26 C 14 0, 38 0, 66 26 S 118 52, 144 26'/%3E%3Cpath d='M-14 78 C 14 52, 38 52, 66 78 S 118 104, 144 78'/%3E%3Cpath d='M-14 52 C 14 26, 38 26, 66 52 S 118 78, 144 52' stroke-dasharray='4 4'/%3E%3Ccircle cx='26' cy='26' r='3' fill='%23D4AF37' opacity='0.22'/%3E%3Ccircle cx='78' cy='78' r='3' fill='%23D4AF37' opacity='0.22'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .bg-batik-kawung {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='68' viewBox='0 0 68 68'%3E%3Cg fill='none' stroke='%238C6B28' stroke-width='0.75' opacity='0.13'%3E%3Cellipse cx='34' cy='17' rx='10.5' ry='16'/%3E%3Cellipse cx='34' cy='51' rx='10.5' ry='16'/%3E%3Cellipse cx='17' cy='34' rx='16' ry='10.5'/%3E%3Cellipse cx='51' cy='34' rx='16' ry='10.5'/%3E%3Ccircle cx='34' cy='34' r='3' fill='%238C6B28' opacity='0.22'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .bg-batik-truntum {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='%23D4AF37' opacity='0.11'%3E%3Cpath d='M30 16 L33 27 L44 30 L33 33 L30 44 L27 33 L16 30 L27 27 Z'/%3E%3Ccircle cx='30' cy='30' r='2' fill='%23F5E29A'/%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='60' cy='0' r='2'/%3E%3Ccircle cx='0' cy='60' r='2'/%3E%3Ccircle cx='60' cy='60' r='2'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .bg-batik-sidomukti {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23A67C00' stroke-width='0.75' opacity='0.14'%3E%3Cpath d='M42 4 L80 42 L42 80 L4 42 Z'/%3E%3Cpath d='M42 18 L66 42 L42 66 L18 42 Z' stroke-dasharray='3 3'/%3E%3Ccircle cx='42' cy='42' r='6'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Kartu Kaca Sogan & Folio Keraton Ivory */
+    .glass-sogan {
+      background: linear-gradient(155deg, rgba(42, 26, 18, 0.84), rgba(18, 11, 7, 0.94));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 243, 196, 0.16);
+    }
+
+    .royal-folio-ivory {
+      background: linear-gradient(180deg, #FEFDF8 0%, #FAF3E0 100%);
+      border: 1px solid rgba(166, 124, 0, 0.28);
+      box-shadow: 0 24px 54px rgba(28, 18, 12, 0.09), inset 0 0 0 6px rgba(250, 243, 224, 0.9), inset 0 0 0 7px rgba(212, 175, 55, 0.24);
+    }
+
+    /* ========================================================================
+       ANIMASI SAMPUL GEBYOK + SEGEL LILIN KERATON (WAX SEAL REVEAL)
+       ======================================================================== */
+    #cover-overlay {
+      transition: opacity 1s cubic-bezier(0.76, 0, 0.24, 1), visibility 1s;
+    }
+
+    .gebyok-door-left,
+    .gebyok-door-right {
+      transition: transform 1.6s cubic-bezier(0.76, 0, 0.18, 1);
+      will-change: transform;
+    }
+
+    #cover-overlay.is-opening .gebyok-door-left {
+      transform: translateX(-104%) perspective(1400px) rotateY(18deg);
+    }
+
+    #cover-overlay.is-opening .gebyok-door-right {
+      transform: translateX(104%) perspective(1400px) rotateY(-18deg);
+    }
+
+    #cover-overlay.is-opening .cover-stage-card {
+      transform: scale(1.08) translateY(-12px);
+      opacity: 0;
+      transition: transform 0.78s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.62s ease;
+    }
+
+    /* Segel Emas Keraton Berdenyut Lembut */
+    @keyframes waxPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55), 0 12px 30px rgba(0, 0, 0, 0.5);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 14px rgba(212, 175, 55, 0), 0 14px 36px rgba(212, 175, 55, 0.35);
+        transform: scale(1.03);
+      }
+    }
+
+    .wax-seal-btn {
+      animation: waxPulse 2.8s ease-in-out infinite;
+    }
+
+    /* Animasi Untaian Ronce Melati & Lampu Keraton Bergoyang Lembut */
+    @keyframes swayGentle {
+      0%, 100% { transform: rotate(-1.6deg); }
+      50% { transform: rotate(1.6deg); }
+    }
+
+    @keyframes swayLamp {
+      0%, 100% { transform: rotate(-2.2deg); }
+      50% { transform: rotate(2.2deg); }
+    }
+
+    .sway-garland {
+      transform-origin: top center;
+      animation: swayGentle 5.6s ease-in-out infinite;
+    }
+
+    .sway-lamp {
+      transform-origin: top center;
+      animation: swayLamp 6.4s ease-in-out infinite;
+    }
+
+    .sway-lamp-delay {
+      transform-origin: top center;
+      animation: swayLamp 7.1s ease-in-out infinite -2.3s;
+    }
+
+    /* Cahaya Lentera Hangat */
+    @keyframes lanternGlow {
+      0%, 100% { opacity: 0.65; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+
+    .lantern-halo {
+      animation: lanternGlow 3.6s ease-in-out infinite;
+    }
+
+    /* Bingkai Lengkung Gapura Keraton (Pengganti Jharokha Arch) */
+    .keraton-arch-frame {
+      border-radius: 220px 220px 22px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animasi Putar Gong / Piringan Batik Emas */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .gong-spinning {
+      animation: spinSlow 11s linear infinite;
+    }
+
+    /* Soundwave Minimalis */
+    @keyframes wavePulse {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    .sound-bar {
+      width: 2.5px;
+      background: linear-gradient(to top, #A67C00, #FFF3C4);
+      border-radius: 999px;
+      height: 4px;
+      transition: height 0.2s ease;
+    }
+
+    .is-playing .sound-bar:nth-child(1) { animation: wavePulse 0.85s ease-in-out infinite 0.0s; }
+    .is-playing .sound-bar:nth-child(2) { animation: wavePulse 0.85s ease-in-out infinite 0.22s; }
+    .is-playing .sound-bar:nth-child(3) { animation: wavePulse 0.85s ease-in-out infinite 0.44s; }
+
+    /* Scroll Indicator */
+    @keyframes scrollDrop {
+      0% { transform: translateY(0); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(14px); opacity: 0; }
+    }
+
+    .scroll-dot {
+      animation: scrollDrop 2s ease-in-out infinite;
+    }
+
+    /* Kartu Amplop Digital Logam Emas-Sogan */
+    .royal-atm-card {
+      background:
+        radial-gradient(circle at 86% 16%, rgba(245, 226, 154, 0.26), transparent 45%),
+        linear-gradient(135deg, #2D1B12 0%, #150C08 55%, #301E13 100%);
+      border: 1px solid rgba(212, 175, 55, 0.48);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 243, 196, 0.34);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .royal-atm-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='0.65' opacity='0.15'%3E%3Cpath d='M0 32 Q16 16 32 32 T64 32'/%3E%3Cpath d='M0 64 Q16 48 32 64 T64 64'/%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* Kawung Node Active Glow pada Timeline */
+    .kawung-node {
+      transition: transform 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
+    }
+
+    .kawung-node.is-active {
+      background-color: #1C120C;
+      box-shadow: 0 0 0 6px rgba(212, 175, 55, 0.24), 0 0 18px rgba(212, 175, 55, 0.55);
+      transform: translateX(-50%) scale(1.16);
+    }
+
+    @media (max-width: 767px) {
+      .kawung-node.is-active {
+        transform: scale(1.16);
+      }
+    }
+
+    /* Scrollbar Ucapan */
+    .wishes-scroll::-webkit-scrollbar { width: 5px; }
+    .wishes-scroll::-webkit-scrollbar-track {
+      background: rgba(250, 243, 224, 0.06);
+      border-radius: 99px;
+    }
+    .wishes-scroll::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.45);
+      border-radius: 99px;
+    }
+
+    /* Navigasi Bawah Aktif */
+    .nav-pill-item.active {
+      color: #FFF3C4;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(166, 124, 0, 0.16));
+      box-shadow: inset 0 0 0 1px rgba(245, 226, 154, 0.35);
+    }
+
+    /* Toast Notification */
+    #toast-container {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    /* Masonry Galeri Editorial */
+    .editorial-masonry {
+      column-count: 2;
+      column-gap: 0.9rem;
+    }
+
+    @media (min-width: 768px) {
+      .editorial-masonry {
+        column-count: 3;
+        column-gap: 1.35rem;
+      }
+    }
+
+    .editorial-masonry-item {
+      break-inside: avoid;
+      margin-bottom: 0.9rem;
+    }
+
+    @media (min-width: 768px) {
+      .editorial-masonry-item {
+        margin-bottom: 1.35rem;
+      }
+    }
+
+    /* Accordion FAQ Editorial Halus (Grid Row Transition ala Framer) */
+    .faq-answer-grid {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .faq-item.is-open .faq-answer-grid {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .faq-answer-inner {
+      overflow: hidden;
+    }
+
+    .faq-plus-icon {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .faq-item.is-open .faq-plus-icon {
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+
+<body class="cover-locked paper-grain antialiased selection:bg-prasojo selection:text-sogan-950" data-guest-name="<?= guestName ?>">
+
+  <!-- Benang Progres Scroll Emas -->
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       PRELOADER KERATON (DENGAN TIMEOUT FALLBACK ANTI BLACK-SCREEN)
+       ======================================================================== -->
+  <div id="preloader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-sogan-950 transition-opacity duration-700">
+    <div class="relative flex flex-col items-center gap-4">
+      <svg class="w-16 h-24 text-prasojo animate-pulse" viewBox="0 0 120 180" fill="none" aria-hidden="true">
+        <path d="M60 8 C76 36, 100 72, 110 120 C112 135, 103 154, 88 166 L32 166 C17 154, 8 135, 10 120 C20 72, 44 36, 60 8 Z" stroke="url(#goldLoader)" stroke-width="2" fill="rgba(212,175,55,0.08)"/>
+        <path d="M60 28 C70 52, 87 80, 93 120 C94 132, 87 146, 76 154 L44 154 C33 146, 26 132, 27 120 C33 80, 50 52, 60 28 Z" stroke="url(#goldLoader)" stroke-width="1.2" opacity="0.7"/>
+        <path d="M60 44 V154 M40 118 Q60 98 80 118 M45 92 Q60 76 75 92" stroke="url(#goldLoader)" stroke-width="1.2"/>
+        <circle cx="60" cy="64" r="4" fill="#FFF3C4"/>
+        <defs>
+          <linearGradient id="goldLoader" x1="0" y1="0" x2="120" y2="180" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FFF3C4"/>
+            <stop offset="0.5" stop-color="#D4AF37"/>
+            <stop offset="1" stop-color="#A67C00"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <p class="font-jawa text-prasojo-light text-lg tracking-widest">ꦯꦸꦒꦼꦁꦫꦮꦸꦃ</p>
+      <p class="text-[10px] uppercase tracking-[0.38em] text-ivory-200/65">Menyiapkan Serat Pawiwahan...</p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SECTION 1: SAMPUL PEMBUKA TEATRIKAL (GEBYOK SPLIT + SEGEL KERATON EMAS)
+       ======================================================================== -->
+  <section id="cover-overlay" class="fixed inset-0 z-[80] flex items-center justify-center overflow-hidden bg-sogan-950" aria-label="Sampul Undangan">
+    <!-- Daun Pintu Gebyok Kiri (Ukiran Jepara & Belahan Gunungan Emas) -->
+    <div class="gebyok-door-left absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-[#140B07] via-[#21130C] to-[#2B1910] border-r border-prasojo/45 overflow-hidden flex items-center justify-end shadow-[inset_-24px_0_50px_rgba(0,0,0,0.6)]">
+      <div class="absolute inset-0 bg-batik-parang opacity-65"></div>
+      <svg class="relative w-full h-full max-w-[460px] opacity-90" viewBox="0 0 360 900" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true">
+        <rect x="22" y="26" width="322" height="848" rx="8" stroke="#D4AF37" stroke-opacity="0.38" stroke-width="1.6"/>
+        <rect x="38" y="42" width="290" height="816" rx="5" stroke="#F5E29A" stroke-opacity="0.2" stroke-width="1"/>
+        <!-- Panel Ukiran Atas Gebyok -->
+        <path d="M58 78 H308 V224 H58 Z" stroke="#D4AF37" stroke-opacity="0.34" stroke-width="1.2"/>
+        <path d="M78 151 C116 96, 250 96, 288 151 C250 206, 116 206, 78 151 Z" stroke="#F5E29A" stroke-opacity="0.38" stroke-width="1.2"/>
+        <circle cx="183" cy="151" r="24" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1.2"/>
+        <circle cx="183" cy="151" r="7" fill="#D4AF37" fill-opacity="0.45"/>
+        <!-- Panel Tengah: Setengah Siluet Gunungan Wayang Agung -->
+        <path d="M58 248 H308 V652 H58 Z" stroke="#D4AF37" stroke-opacity="0.32" stroke-width="1.2"/>
+        <path d="M360 190 C300 278, 232 378, 214 522 C209 568, 232 622, 274 662 L360 662" stroke="#D4AF37" stroke-opacity="0.72" stroke-width="2.2" fill="rgba(212,175,55,0.07)"/>
+        <path d="M360 245 C312 315, 264 402, 252 516 C249 552, 268 590, 298 620 L360 620" stroke="#F5E29A" stroke-opacity="0.42" stroke-width="1.3"/>
+        <path d="M360 350 C318 332, 284 352, 276 385 M360 445 C304 422, 268 450, 258 492 M360 540 C314 522, 282 548, 274 584" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1.3"/>
+        <!-- Gagang Pintu Kuningan Keraton -->
+        <circle cx="322" cy="450" r="18" fill="#1C120C" stroke="#F5E29A" stroke-width="2"/>
+        <circle cx="322" cy="450" r="7" fill="#D4AF37"/>
+        <!-- Panel Bawah Gebyok -->
+        <path d="M58 676 H308 V822 H58 Z" stroke="#D4AF37" stroke-opacity="0.34" stroke-width="1.2"/>
+        <path d="M183 694 L276 749 L183 804 L90 749 Z" stroke="#D4AF37" stroke-opacity="0.32" stroke-width="1.2"/>
+      </svg>
+    </div>
+
+    <!-- Daun Pintu Gebyok Kanan (Cermin Simetris) -->
+    <div class="gebyok-door-right absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-[#140B07] via-[#21130C] to-[#2B1910] border-l border-prasojo/45 overflow-hidden flex items-center justify-start shadow-[inset_24px_0_50px_rgba(0,0,0,0.6)]">
+      <div class="absolute inset-0 bg-batik-parang opacity-65"></div>
+      <svg class="relative w-full h-full max-w-[460px] opacity-90 -scale-x-100" viewBox="0 0 360 900" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true">
+        <rect x="22" y="26" width="322" height="848" rx="8" stroke="#D4AF37" stroke-opacity="0.38" stroke-width="1.6"/>
+        <rect x="38" y="42" width="290" height="816" rx="5" stroke="#F5E29A" stroke-opacity="0.2" stroke-width="1"/>
+        <path d="M58 78 H308 V224 H58 Z" stroke="#D4AF37" stroke-opacity="0.34" stroke-width="1.2"/>
+        <path d="M78 151 C116 96, 250 96, 288 151 C250 206, 116 206, 78 151 Z" stroke="#F5E29A" stroke-opacity="0.38" stroke-width="1.2"/>
+        <circle cx="183" cy="151" r="24" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1.2"/>
+        <circle cx="183" cy="151" r="7" fill="#D4AF37" fill-opacity="0.45"/>
+        <path d="M58 248 H308 V652 H58 Z" stroke="#D4AF37" stroke-opacity="0.32" stroke-width="1.2"/>
+        <path d="M360 190 C300 278, 232 378, 214 522 C209 568, 232 622, 274 662 L360 662" stroke="#D4AF37" stroke-opacity="0.72" stroke-width="2.2" fill="rgba(212,175,55,0.07)"/>
+        <path d="M360 245 C312 315, 264 402, 252 516 C249 552, 268 590, 298 620 L360 620" stroke="#F5E29A" stroke-opacity="0.42" stroke-width="1.3"/>
+        <path d="M360 350 C318 332, 284 352, 276 385 M360 445 C304 422, 268 450, 258 492 M360 540 C314 522, 282 548, 274 584" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1.3"/>
+        <circle cx="322" cy="450" r="18" fill="#1C120C" stroke="#F5E29A" stroke-width="2"/>
+        <circle cx="322" cy="450" r="7" fill="#D4AF37"/>
+        <path d="M58 676 H308 V822 H58 Z" stroke="#D4AF37" stroke-opacity="0.34" stroke-width="1.2"/>
+        <path d="M183 694 L276 749 L183 804 L90 749 Z" stroke="#D4AF37" stroke-opacity="0.32" stroke-width="1.2"/>
+      </svg>
+    </div>
+
+    <!-- Untaian Ronce Melati & Kantil Bergoyang di Atas Pintu Gebyok -->
+    <div class="sway-garland pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[380px] sm:w-[540px] z-10">
+      <svg class="w-full h-auto" viewBox="0 0 540 120" fill="none" aria-hidden="true">
+        <path d="M10 0 Q145 72 270 28 Q395 72 530 0" stroke="#D4AF37" stroke-width="1.4" stroke-opacity="0.8"/>
+        <path d="M40 0 Q155 52 270 18 Q385 52 500 0" stroke="#F5E29A" stroke-width="0.9" stroke-opacity="0.5"/>
+        <!-- Ronce Bunga Melati -->
+        <g fill="#FEFDF8" stroke="#D4AF37" stroke-width="0.65">
+          <circle cx="72" cy="24" r="4.5"/><circle cx="104" cy="36" r="5"/><circle cx="138" cy="43" r="5.5"/>
+          <circle cx="172" cy="44" r="5"/><circle cx="206" cy="39" r="4.5"/><circle cx="238" cy="33" r="4.5"/>
+          <circle cx="270" cy="28" r="6.5" fill="#F5E29A"/>
+          <circle cx="302" cy="33" r="4.5"/><circle cx="334" cy="39" r="4.5"/><circle cx="368" cy="44" r="5"/>
+          <circle cx="402" cy="43" r="5.5"/><circle cx="436" cy="36" r="5"/><circle cx="468" cy="24" r="4.5"/>
+        </g>
+        <!-- Tetesan Melati & Kuncup Kantil -->
+        <g fill="#FAF3E0">
+          <circle cx="138" cy="56" r="3.2"/><circle cx="138" cy="67" r="2.8"/><path d="M138 74 Q143 85 138 94 Q133 85 138 74 Z" fill="#F5E29A"/>
+          <circle cx="270" cy="42" r="3.8"/><circle cx="270" cy="55" r="3.2"/><circle cx="270" cy="67" r="2.8"/><path d="M270 75 Q276 89 270 100 Q264 89 270 75 Z" fill="#F5E29A"/>
+          <circle cx="402" cy="56" r="3.2"/><circle cx="402" cy="67" r="2.8"/><path d="M402 74 Q407 85 402 94 Q397 85 402 74 Z" fill="#F5E29A"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Kartu Arched Sampul Utama dengan Segel Keraton Emas -->
+    <div class="cover-stage-card relative z-20 w-[90%] max-w-[410px] mx-auto text-center px-6 pt-10 pb-8 rounded-t-[200px] rounded-b-[28px] glass-sogan border border-prasojo/45">
+      <!-- Garis Bingkai Lengkung Dalam -->
+      <div class="pointer-events-none absolute inset-2.5 rounded-t-[192px] rounded-b-[20px] border border-prasojo/25"></div>
+
+      <p class="font-jawa text-prasojo-light text-lg sm:text-xl mb-1 tracking-wider">ꦯꦸꦒꦼꦁꦫꦮꦸꦃ</p>
+      <p class="text-[10px] uppercase tracking-[0.36em] text-ivory-200/75 mb-4">Serat Pawiwahan Ageng</p>
+
+      <!-- Monogram Keraton Berbingkai Emas -->
+      <div class="relative mx-auto w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center mb-4">
+        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+          <circle cx="70" cy="70" r="64" stroke="url(#crestGold)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <circle cx="70" cy="70" r="55" stroke="url(#crestGold)" stroke-width="1.8"/>
+          <path d="M70 3 L76 14 L70 18 L64 14 Z M70 137 L76 126 L70 122 L64 126 Z M3 70 L14 64 L18 70 L14 76 Z M137 70 L126 64 L122 70 L126 76 Z" fill="#FFF3C4"/>
+          <defs>
+            <linearGradient id="crestGold" x1="10" y1="10" x2="130" y2="130" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FFF3C4"/>
+              <stop offset="0.5" stop-color="#D4AF37"/>
+              <stop offset="1" stop-color="#A67C00"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span id="cover-monogram" class="font-royal text-2xl sm:text-3xl font-bold text-gold-foil tracking-wider">A &amp; Y</span>
+      </div>
+
+      <h1 id="cover-couple-names" class="font-editorial text-4xl sm:text-5xl font-semibold text-ivory-50 tracking-wide leading-tight">
+        Aditya &amp; Yasmine
+      </h1>
+      <p id="cover-date" class="text-[11px] sm:text-xs text-prasojo-light/90 tracking-[0.24em] uppercase mt-1.5 mb-5">
+        Minggu Pon · 15 Agustus 2027
+      </p>
+
+      <!-- Kotak Nama Tamu Undangan Awal (Otomatis dari ?to=Nama+Tamu) -->
+      <div class="mb-6 px-5 py-3.5 rounded-2xl bg-sogan-950/80 border border-prasojo/35 shadow-inner">
+        <p class="text-[10px] uppercase tracking-[0.24em] text-ivory-200/65 mb-1">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+        <p id="guest-name-display" class="font-editorial text-2xl sm:text-[26px] font-semibold text-prasojo-bright leading-snug break-words">
+          Tamu Undangan
+        </p>
+        <p class="text-[9px] text-ivory-200/45 mt-1.5 tracking-wide">
+          Mohon maaf apabila ada kesalahan penulisan nama &amp; gelar
+        </p>
+      </div>
+
+      <!-- Tombol Segel Keraton Emas Interaktif (Wax Seal + Open CTA) -->
+      <button id="open-invitation-btn" type="button"
+        class="wax-seal-btn group relative inline-flex items-center justify-center gap-3 pl-3 pr-7 py-2.5 rounded-full bg-gold-foil text-sogan-950 font-semibold text-xs sm:text-sm tracking-[0.16em] uppercase active:scale-95 transition-all duration-300 cursor-pointer">
+        <span class="w-9 h-9 rounded-full bg-sogan-950/90 border border-prasojo-bright/70 text-prasojo-bright flex items-center justify-center shadow-inner transition-transform duration-500 group-hover:rotate-12">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8-4.3-4.1 5.9-.9L12 3z"/>
+          </svg>
+        </span>
+        <span>Buka Undangan</span>
+      </button>
+
+      <p class="mt-4 text-[10px] text-ivory-200/45 tracking-wider">
+        Ketuk segel emas untuk membuka pintu Pendopo &amp; Gending Jawa
+      </p>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       MAIN CONTENT WRAPPER
+       ======================================================================== -->
+  <main id="main-content" class="relative w-full overflow-hidden">
+
+    <!-- ======================================================================
+         SECTION 2: HERO DIORAMA PENDOPO KERATON (5-LAYER DEPTH PARALLAX)
+         ====================================================================== -->
+    <section id="beranda" class="relative min-h-[100svh] flex flex-col items-center justify-center px-4 sm:px-6 pt-20 pb-36 bg-[#130C08] overflow-hidden">
+      <!-- Layer 1: Langit Senja Keraton + Aura Emas + Batik Parang -->
+      <div class="parallax-sky absolute inset-0 bg-[radial-gradient(ellipse_at_50%_18%,rgba(212,175,55,0.24)_0%,rgba(90,30,30,0.18)_38%,rgba(18,11,7,0.98)_76%)] pointer-events-none"></div>
+      <div class="parallax-sky absolute inset-0 bg-batik-parang opacity-40 pointer-events-none"></div>
+
+      <!-- Canvas Partikel Kunang-Kunang Emas & Kelopak Melati -->
+      <canvas id="hero-particles" class="absolute inset-0 w-full h-full pointer-events-none z-[2]" aria-hidden="true"></canvas>
+
+      <!-- Layer 2: Siluet Cakrawala Candi / Merapi & Gunungan Agung -->
+      <div class="parallax-far pointer-events-none absolute inset-0 flex items-center justify-center z-[1] opacity-[0.15]">
+        <svg class="w-[340px] sm:w-[500px] h-auto" viewBox="0 0 280 420" fill="none" aria-hidden="true">
+          <path d="M140 10 C178 74, 232 154, 258 274 C264 310, 244 358, 208 392 L72 392 C36 358, 16 310, 22 274 C48 154, 102 74, 140 10 Z" stroke="#D4AF37" stroke-width="2" fill="rgba(212,175,55,0.08)"/>
+          <path d="M140 44 C168 96, 212 164, 230 270 C234 296, 218 332, 192 358 L88 358 C62 332, 46 296, 50 270 C68 164, 112 96, 140 44 Z" stroke="#F5E29A" stroke-width="1.2"/>
+          <path d="M140 82 V358 M140 144 C108 122, 82 138, 78 166 M140 144 C172 122, 198 138, 202 166 M140 210 C98 184, 72 206, 64 242 M140 210 C182 184, 208 206, 216 242 M140 280 C104 258, 82 282, 76 318 M140 280 C176 258, 198 282, 204 318" stroke="#D4AF37" stroke-width="1.5"/>
+          <path d="M104 358 V312 H176 V358 M122 358 V326 H158 V358" stroke="#F5E29A" stroke-width="1.5"/>
+        </svg>
+      </div>
+
+      <!-- Layer 3: Lampu Gantung Keraton (Chandelier) Kiri & Kanan Bergoyang -->
+      <div class="sway-lamp pointer-events-none absolute top-0 left-[6%] sm:left-[12%] z-[4] opacity-90">
+        <svg class="w-12 sm:w-16 h-auto" viewBox="0 0 72 180" fill="none" aria-hidden="true">
+          <line x1="36" y1="0" x2="36" y2="86" stroke="#D4AF37" stroke-width="1.3"/>
+          <path d="M22 86 H50 L44 96 H28 Z" fill="#D4AF37"/>
+          <path d="M26 96 C16 112, 18 134, 36 146 C54 134, 56 112, 46 96 Z" fill="rgba(255,243,196,0.22)" stroke="#F5E29A" stroke-width="1.4"/>
+          <circle class="lantern-halo" cx="36" cy="118" r="14" fill="url(#lampGlow1)"/>
+          <path d="M36 146 V164 M31 154 L36 168 L41 154" stroke="#D4AF37" stroke-width="1.2"/>
+          <defs>
+            <radialGradient id="lampGlow1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(36 118) rotate(90) scale(16)">
+              <stop stop-color="#FFF3C4"/>
+              <stop offset="0.55" stop-color="#D4AF37" stop-opacity="0.45"/>
+              <stop offset="1" stop-color="#D4AF37" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="sway-lamp-delay pointer-events-none absolute top-0 right-[6%] sm:right-[12%] z-[4] opacity-90">
+        <svg class="w-12 sm:w-16 h-auto" viewBox="0 0 72 180" fill="none" aria-hidden="true">
+          <line x1="36" y1="0" x2="36" y2="96" stroke="#D4AF37" stroke-width="1.3"/>
+          <path d="M22 96 H50 L44 106 H28 Z" fill="#D4AF37"/>
+          <path d="M26 106 C16 122, 18 144, 36 156 C54 144, 56 122, 46 106 Z" fill="rgba(255,243,196,0.22)" stroke="#F5E29A" stroke-width="1.4"/>
+          <circle class="lantern-halo" cx="36" cy="128" r="14" fill="url(#lampGlow2)"/>
+          <path d="M36 156 V174 M31 164 L36 178 L41 164" stroke="#D4AF37" stroke-width="1.2"/>
+          <defs>
+            <radialGradient id="lampGlow2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(36 128) rotate(90) scale(16)">
+              <stop stop-color="#FFF3C4"/>
+              <stop offset="0.55" stop-color="#D4AF37" stop-opacity="0.45"/>
+              <stop offset="1" stop-color="#D4AF37" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Layer 4: Bingkai Lengkung Gapura Keraton & Ronce Melati Atas (Framer Palace Stage Frame) -->
+      <svg class="pointer-events-none absolute top-0 inset-x-0 w-full h-36 sm:h-48 z-[3] opacity-85" viewBox="0 0 1440 220" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path d="M0 0 H1440 V92 C1260 92, 1180 28, 1020 28 C890 28, 800 92, 720 132 C640 92, 550 28, 420 28 C260 28, 180 92, 0 92 Z" fill="#1C120C" fill-opacity="0.72"/>
+        <path d="M0 92 C180 92, 260 28, 420 28 C550 28, 640 92, 720 132 C800 92, 890 28, 1020 28 C1180 28, 1260 92, 1440 92" stroke="#D4AF37" stroke-opacity="0.6" stroke-width="2"/>
+        <path d="M0 104 C180 104, 260 40, 420 40 C550 40, 640 104, 720 144 C800 104, 890 40, 1020 40 C1180 40, 1260 104, 1440 104" stroke="#F5E29A" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="5 5"/>
+      </svg>
+
+      <!-- Pilar Ukiran Gapura Kiri & Kanan (Tampil Elegan di Tablet/Desktop) -->
+      <div class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 w-16 border-r border-prasojo/25 bg-gradient-to-r from-sogan-950/90 to-transparent z-[3]"></div>
+      <div class="pointer-events-none hidden lg:block absolute inset-y-0 right-0 w-16 border-l border-prasojo/25 bg-gradient-to-l from-sogan-950/90 to-transparent z-[3]"></div>
+
+      <!-- Konten Editorial Hero Utama -->
+      <div class="relative z-10 max-w-2xl mx-auto text-center pt-6">
+        <div class="hero-stagger inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-prasojo/35 bg-sogan-950/60 backdrop-blur-md mb-5">
+          <span class="w-1.5 h-1.5 rounded-full bg-prasojo"></span>
+          <span class="font-jawa text-prasojo-light text-sm sm:text-base">ꦥꦮꦶꦮꦲꦤ꧀ꦲꦒꦼꦁ</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-prasojo"></span>
+        </div>
+
+        <p class="hero-stagger text-[10px] sm:text-xs uppercase tracking-[0.42em] text-ivory-200/80 mb-5">
+          The Royal Javanese Wedding of
+        </p>
+
+        <!-- Tipografi Editorial Berukuran Megah ala Framer -->
+        <div class="hero-stagger mb-7">
+          <h2 id="hero-groom-short" class="font-editorial text-6xl sm:text-8xl font-semibold text-gold-foil leading-[0.95] tracking-tight">
+            Aditya
+          </h2>
+          <div class="flex items-center justify-center gap-4 my-2">
+            <span class="h-px w-12 sm:w-20 bg-gradient-to-r from-transparent to-prasojo/70"></span>
+            <span class="font-script text-4xl sm:text-6xl text-prasojo-bright leading-none">&amp;</span>
+            <span class="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-prasojo/70"></span>
+          </div>
+          <h2 id="hero-bride-short" class="font-editorial italic text-6xl sm:text-8xl font-semibold text-gold-foil leading-[0.95] tracking-tight">
+            Yasmine
+          </h2>
+        </div>
+
+        <!-- Medali Tanggal Masehi & Weton Jawa -->
+        <div class="hero-stagger inline-flex flex-col items-center px-7 py-4 rounded-3xl glass-sogan mb-9">
+          <p id="hero-date-gregorian" class="font-editorial text-xl sm:text-2xl font-semibold text-ivory-50 tracking-wide">
+            Minggu, 15 Agustus 2027
+          </p>
+          <p id="hero-date-javanese" class="text-[11px] sm:text-xs text-prasojo-light tracking-[0.2em] uppercase mt-1">
+            Minggu Pon · 12 Mulud 1961 Be
+          </p>
+          <div class="w-16 h-px bg-prasojo/35 my-2.5"></div>
+          <p id="hero-city" class="text-[11px] sm:text-xs text-ivory-200/75 tracking-wider">
+            Pendopo Agung Royal Ambarrukmo · Yogyakarta
+          </p>
+        </div>
+
+        <!-- Indikator Scroll Editorial -->
+        <div class="hero-stagger flex flex-col items-center gap-2">
+          <a href="#filosofi" aria-label="Gulir ke seksi pembuka" class="group flex flex-col items-center gap-2">
+            <span class="text-[10px] uppercase tracking-[0.34em] text-ivory-200/60 group-hover:text-prasojo-light transition-colors">Jelajahi Kisah</span>
+            <span class="w-7 h-11 rounded-full border border-prasojo/50 flex justify-center pt-2">
+              <span class="scroll-dot w-1.5 h-2.5 rounded-full bg-prasojo-bright"></span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Layer 5: Siluet Arsitektur Pendopo Joglo Berlapis di Dasar Hero -->
+      <svg class="parallax-near pointer-events-none absolute bottom-0 inset-x-0 w-full h-36 sm:h-52 z-[5]" viewBox="0 0 1440 240" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <!-- Atap Pendopo Joglo Utama -->
+        <path d="M0 240 V198 H240 L345 166 H500 L628 104 L720 26 L812 104 L940 166 H1095 L1200 198 H1440 V240 Z" fill="#2A1A12" fill-opacity="0.88"/>
+        <path d="M345 166 H500 L628 104 L720 26 L812 104 L940 166 H1095" stroke="#D4AF37" stroke-opacity="0.55" stroke-width="1.8"/>
+        <!-- Mustaka Puncak Joglo -->
+        <path d="M720 6 L726 18 L720 26 L714 18 Z" fill="#FFF3C4"/>
+        <!-- Pilar Soko Guru Samar -->
+        <g stroke="#D4AF37" stroke-opacity="0.26" stroke-width="2">
+          <line x1="560" y1="166" x2="560" y2="230"/>
+          <line x1="650" y1="166" x2="650" y2="230"/>
+          <line x1="790" y1="166" x2="790" y2="230"/>
+          <line x1="880" y1="166" x2="880" y2="230"/>
+        </g>
+        <!-- Lengkungan Transisi ke Seksi Ivory -->
+        <path d="M0 240 Q720 170 1440 240 L1440 240 L0 240 Z" fill="#FAF3E0"/>
+      </svg>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: PEMBUKA, KUTIPAN AR-RUM & FILOSOFI JAWA (IVORY EDITORIAL)
+         ====================================================================== -->
+    <section id="filosofi" class="relative py-20 sm:py-28 px-5 bg-ivory-100 text-sogan-900 overflow-hidden">
+      <div class="absolute inset-0 bg-batik-kawung opacity-75 pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-3xl mx-auto text-center">
+        <div class="reveal-item">
+          <p class="font-jawa text-prasojo-dark text-xl mb-1">ꦫꦲꦪꦸꦯꦒꦸꦁꦢꦸꦩꦢꦶ</p>
+          <p class="text-[10px] uppercase tracking-[0.38em] text-sogan-700/75 mb-4">Bismillahirrahmanirrahim</p>
+          <h3 class="font-editorial text-3xl sm:text-5xl font-semibold text-sogan-900 leading-tight mb-4">
+            Assalamu’alaikum Warahmatullahi Wabarakatuh
+          </h3>
+          <p class="text-sm sm:text-base text-sogan-700 leading-relaxed max-w-xl mx-auto mb-10">
+            Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa serta restu sesepuh dan pinisepuh, kami bermaksud menghaturkan kabar bahagia atas penyatuan dua keluarga dalam ikatan suci pernikahan.
+          </p>
+        </div>
+
+        <!-- Folio Ayat / Makna QS. Ar-Rum: 21 -->
+        <div class="reveal-item royal-folio-ivory relative rounded-3xl px-7 sm:px-12 py-10 sm:py-12 mb-10">
+          <svg class="w-9 h-9 mx-auto text-prasojo-dark/80 mb-4" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M24 4 L29 18 L44 24 L29 30 L24 44 L19 30 L4 24 L19 18 Z" stroke="currentColor" stroke-width="1.4" fill="rgba(212,175,55,0.14)"/>
+            <circle cx="24" cy="24" r="4" fill="#A67C00"/>
+          </svg>
+          <p class="font-editorial italic text-xl sm:text-[26px] text-sogan-900 leading-relaxed mb-5">
+            “Di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan hidup untukmu dari jenismu sendiri, agar hatimu menemukan ketenteraman di sisinya, dan Dia menumbuhkan rasa kasih serta sayang di antara keduanya. Sungguh pada yang demikian itu terdapat hikmah bagi kaum yang berpikir.”
+          </p>
+          <p class="text-[11px] uppercase tracking-[0.3em] font-semibold text-prasojo-dark">
+            QS. Ar-Rum : 21 · Sakinah, Mawaddah, Warahmah
+          </p>
+        </div>
+
+        <!-- Pembatas Garis Emas Berornamen Gunungan Minimalis -->
+        <div class="reveal-item flex items-center justify-center gap-4 my-10">
+          <span class="h-px flex-1 max-w-[140px] bg-gradient-to-r from-transparent via-prasojo to-prasojo-dark"></span>
+          <svg class="w-11 h-16 text-prasojo-dark" viewBox="0 0 60 84" fill="none" aria-hidden="true">
+            <path d="M30 4 C38 20, 50 38, 54 62 C55 68, 50 75, 42 79 L18 79 C10 75, 5 68, 6 62 C10 38, 22 20, 30 4 Z" stroke="currentColor" stroke-width="1.6" fill="rgba(212,175,55,0.14)"/>
+            <path d="M30 18 V79 M19 56 Q30 45 41 56 M22 42 Q30 33 38 42" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="30" cy="27" r="2.5" fill="#A67C00"/>
+          </svg>
+          <span class="h-px flex-1 max-w-[140px] bg-gradient-to-l from-transparent via-prasojo to-prasojo-dark"></span>
+        </div>
+
+        <!-- Dua Kartu Filosofi Jawa -->
+        <div class="reveal-item grid grid-cols-1 sm:grid-cols-2 gap-5 text-left">
+          <div class="royal-folio-ivory rounded-2xl p-6 sm:p-7">
+            <span class="inline-block text-[10px] uppercase tracking-[0.28em] text-keraton-maroon font-bold mb-2">01 · Filosofi Kesetiaan</span>
+            <h4 class="font-editorial text-2xl sm:text-3xl font-semibold text-sogan-900 mb-2">Mimi lan Mintuna</h4>
+            <p class="text-xs sm:text-sm text-sogan-700 leading-relaxed">
+              Laksana sepasang mimi dan mintuna yang tak terpisahkan mengarungi samudra kehidupan, semoga ikatan ini senantiasa rukun, setia, dan saling meneduhkan hingga menua bersama.
+            </p>
+          </div>
+          <div class="royal-folio-ivory rounded-2xl p-6 sm:p-7">
+            <span class="inline-block text-[10px] uppercase tracking-[0.28em] text-keraton-greenMid font-bold mb-2">02 · Doa Kemuliaan</span>
+            <h4 class="font-editorial text-2xl sm:text-3xl font-semibold text-sogan-900 mb-2">Sido Mukti</h4>
+            <p class="text-xs sm:text-sm text-sogan-700 leading-relaxed">
+              Sebagaimana doa luhur yang tersemat pada batik Sido Mukti, kiranya mahligai rumah tangga ini selalu dinaungi kemuliaan lahir batin, keberkahan, dan kedamaian.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: PROFIL MEMPELAI (BINGKAI LENGKUNG GAPURA KERATON)
+         ====================================================================== -->
+    <section id="mempelai" class="relative py-24 sm:py-32 px-5 bg-sogan-900 text-ivory-100 overflow-hidden">
+      <div class="absolute inset-0 bg-batik-truntum opacity-85 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(212,175,55,0.14),transparent_55%)] pointer-events-none"></div>
+
+      <!-- Untaian Ronce Melati Pemisah Atas -->
+      <svg class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[360px] sm:w-[640px] h-16 opacity-80" viewBox="0 0 640 72" fill="none" aria-hidden="true">
+        <path d="M0 0 Q160 44 320 14 Q480 44 640 0" stroke="#D4AF37" stroke-width="1.2" stroke-opacity="0.6"/>
+        <g fill="#FAF3E0" stroke="#D4AF37" stroke-width="0.6">
+          <circle cx="110" cy="21" r="4"/><circle cx="160" cy="26" r="4.5"/><circle cx="215" cy="24" r="4"/>
+          <circle cx="320" cy="14" r="6" fill="#F5E29A"/>
+          <circle cx="425" cy="24" r="4"/><circle cx="480" cy="26" r="4.5"/><circle cx="530" cy="21" r="4"/>
+        </g>
+      </svg>
+
+      <div class="relative z-10 max-w-5xl mx-auto">
+        <div class="reveal-item text-center mb-16">
+          <p class="font-jawa text-prasojo-light text-xl mb-1">ꦠꦼꦩꦸꦩꦤ꧀ꦠꦺꦤ꧀</p>
+          <p class="text-[10px] uppercase tracking-[0.38em] text-prasojo-light/80 mb-2">Sang Pengantin</p>
+          <h3 class="font-editorial text-4xl sm:text-6xl font-semibold text-gold-foil">Mempelai Berbahagia</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-12 md:gap-8">
+          <!-- Mempelai Pria -->
+          <article class="reveal-item flex flex-col items-center text-center">
+            <div class="relative w-64 sm:w-72 mb-7 group">
+              <!-- Lapisan Bingkai Gapura Ukiran Ganda -->
+              <div class="absolute -inset-3 rounded-t-[230px] rounded-b-3xl border border-prasojo/40 pointer-events-none"></div>
+              <div class="absolute -inset-1.5 rounded-t-[222px] rounded-b-2xl border border-prasojo-light/25 border-dashed pointer-events-none"></div>
+              <!-- Mahkota Lung-Lungan Jawa -->
+              <svg class="absolute -top-7 left-1/2 -translate-x-1/2 w-20 h-11 text-prasojo z-10" viewBox="0 0 84 48" fill="none" aria-hidden="true">
+                <path d="M42 4 C50 18, 64 28, 80 34 C62 34, 50 38, 42 44 C34 38, 22 34, 4 34 C20 28, 34 18, 42 4 Z" fill="#1C120C" stroke="#F5E29A" stroke-width="1.6"/>
+                <circle cx="42" cy="24" r="4" fill="#D4AF37"/>
+                <circle cx="24" cy="31" r="2" fill="#FFF3C4"/>
+                <circle cx="60" cy="31" r="2" fill="#FFF3C4"/>
+              </svg>
+              <div class="keraton-arch-frame aspect-[3/4] bg-sogan-800 shadow-[0_25px_55px_rgba(0,0,0,0.6)]">
+                <img id="groom-photo"
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80"
+                  alt="Mempelai Pria"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x800/2A1A12/F5E29A?text=Mempelai+Pria';"
+                  class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-sogan-950/75 via-transparent to-transparent"></div>
+                <span class="absolute bottom-3.5 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-[0.3em] text-prasojo-bright/90 whitespace-nowrap">Pengantin Kakung</span>
+              </div>
+            </div>
+
+            <h4 id="groom-full-name" class="font-editorial text-3xl sm:text-4xl font-semibold text-ivory-50 leading-snug mb-2">
+              R. Aditya Mahendra, S.Ars.
+            </h4>
+            <p class="text-xs text-ivory-200/75 mb-1">Putra Pertama dari</p>
+            <p id="groom-parents" class="text-sm sm:text-base font-medium text-prasojo-light mb-1">
+              Bapak Ir. Hendro Prawiro &amp; Ibu Dra. Sri Wahyuni
+            </p>
+            <p id="groom-origin" class="text-xs text-ivory-200/60 tracking-wider uppercase mb-5">Yogyakarta</p>
+            <a id="groom-ig" href="https://instagram.com/" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-prasojo/45 bg-sogan-950/50 text-xs text-prasojo-light hover:bg-gold-foil hover:text-sogan-950 transition-all duration-300">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+              </svg>
+              <span id="groom-ig-label">@adityamahendra</span>
+            </a>
+          </article>
+
+          <!-- Ampersand Kaligrafi Tengah -->
+          <div class="reveal-item flex flex-col items-center justify-center">
+            <span class="hidden md:block w-px h-20 bg-gradient-to-b from-transparent via-prasojo/65 to-transparent mb-4"></span>
+            <div class="w-16 h-16 rounded-full border border-prasojo/40 bg-sogan-950/70 flex items-center justify-center shadow-xl">
+              <span class="font-script text-4xl text-gold-foil leading-none pt-1">&amp;</span>
+            </div>
+            <span class="hidden md:block w-px h-20 bg-gradient-to-b from-transparent via-prasojo/65 to-transparent mt-4"></span>
+          </div>
+
+          <!-- Mempelai Wanita -->
+          <article class="reveal-item flex flex-col items-center text-center">
+            <div class="relative w-64 sm:w-72 mb-7 group">
+              <div class="absolute -inset-3 rounded-t-[230px] rounded-b-3xl border border-prasojo/40 pointer-events-none"></div>
+              <div class="absolute -inset-1.5 rounded-t-[222px] rounded-b-2xl border border-prasojo-light/25 border-dashed pointer-events-none"></div>
+              <svg class="absolute -top-7 left-1/2 -translate-x-1/2 w-20 h-11 text-prasojo z-10" viewBox="0 0 84 48" fill="none" aria-hidden="true">
+                <path d="M42 4 C50 18, 64 28, 80 34 C62 34, 50 38, 42 44 C34 38, 22 34, 4 34 C20 28, 34 18, 42 4 Z" fill="#1C120C" stroke="#F5E29A" stroke-width="1.6"/>
+                <circle cx="42" cy="24" r="4" fill="#D4AF37"/>
+                <circle cx="24" cy="31" r="2" fill="#FFF3C4"/>
+                <circle cx="60" cy="31" r="2" fill="#FFF3C4"/>
+              </svg>
+              <div class="keraton-arch-frame aspect-[3/4] bg-sogan-800 shadow-[0_25px_55px_rgba(0,0,0,0.6)]">
+                <img id="bride-photo"
+                  src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=80"
+                  alt="Mempelai Wanita"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x800/2A1A12/F5E29A?text=Mempelai+Wanita';"
+                  class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-sogan-950/75 via-transparent to-transparent"></div>
+                <span class="absolute bottom-3.5 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-[0.3em] text-prasojo-bright/90 whitespace-nowrap">Pengantin Putri</span>
+              </div>
+            </div>
+
+            <h4 id="bride-full-name" class="font-editorial text-3xl sm:text-4xl font-semibold text-ivory-50 leading-snug mb-2">
+              R.Aj. Yasmine Sekar Kirana, M.Psi.
+            </h4>
+            <p class="text-xs text-ivory-200/75 mb-1">Putri Kedua dari</p>
+            <p id="bride-parents" class="text-sm sm:text-base font-medium text-prasojo-light mb-1">
+              Bapak Drs. Bambang Kusumo &amp; Ibu Hj. Ratna Dewi
+            </p>
+            <p id="bride-origin" class="text-xs text-ivory-200/60 tracking-wider uppercase mb-5">Surakarta</p>
+            <a id="bride-ig" href="https://instagram.com/" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-prasojo/45 bg-sogan-950/50 text-xs text-prasojo-light hover:bg-gold-foil hover:text-sogan-950 transition-all duration-300">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+              </svg>
+              <span id="bride-ig-label">@yasminekirana</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: LAKON / KISAH CINTA (FRAMER SCROLL-DRIVEN TIMELINE)
+         ====================================================================== -->
+    <section id="kisah" class="relative py-24 sm:py-32 px-5 bg-ivory-100 text-sogan-900 overflow-hidden">
+      <div class="absolute inset-0 bg-batik-sidomukti opacity-60 pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto">
+        <div class="reveal-item text-center mb-16">
+          <p class="font-jawa text-prasojo-dark text-xl mb-1">ꦭꦏꦺꦴꦤ꧀ꦠꦿꦼꦱ꧀ꦤ</p>
+          <p class="text-[10px] uppercase tracking-[0.38em] text-sogan-700/75 mb-2">Lakon Katresnan</p>
+          <h3 class="font-editorial text-4xl sm:text-6xl font-semibold text-sogan-900">Kisah Perjalanan Kami</h3>
+        </div>
+
+        <div id="timeline-wrapper" class="relative pl-11 md:pl-0">
+          <!-- Garis Statis Dasar -->
+          <div class="absolute left-4 md:left-1/2 md:-translate-x-1/2 top-2 bottom-2 w-0.5 bg-prasojo/25 rounded-full"></div>
+          <!-- Garis Emas Tergambar Mengikuti Scroll -->
+          <div id="timeline-progress-line" class="absolute left-4 md:left-1/2 md:-translate-x-1/2 top-2 w-0.5 bg-gradient-to-b from-prasojo-dark via-prasojo to-prasojo-light rounded-full origin-top shadow-[0_0_10px_rgba(212,175,55,0.65)]" style="height: 0%;"></div>
+
+          <div id="story-list" class="space-y-12 sm:space-y-14"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 6: HITUNG MUNDUR (COUNTDOWN KERATON HIJAU LUMUT) & KALENDER
+         ====================================================================== -->
+    <section id="countdown-section" class="relative py-20 sm:py-28 px-5 bg-keraton-green text-ivory-100 overflow-hidden">
+      <div class="absolute inset-0 bg-batik-parang opacity-40 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.16),transparent_68%)] pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-3xl mx-auto text-center">
+        <div class="reveal-item">
+          <p class="font-jawa text-prasojo-light text-lg mb-1">ꦔꦤ꧀ꦠꦶꦢꦶꦤꦧꦲꦒꦾ</p>
+          <p class="text-[10px] uppercase tracking-[0.38em] text-prasojo-light/85 mb-2">Menuju Hari Bahagia</p>
+          <h3 class="font-editorial text-4xl sm:text-5xl font-semibold text-gold-foil mb-3">Hitung Mundur Pawiwahan</h3>
+          <p id="countdown-subtitle" class="text-xs sm:text-sm text-ivory-200/80 mb-10">
+            Minggu Pon, 15 Agustus 2027 · Pukul 08.00 WIB
+          </p>
+        </div>
+
+        <div class="reveal-item grid grid-cols-4 gap-2.5 sm:gap-5 max-w-xl mx-auto mb-10">
+          <div class="glass-sogan rounded-t-3xl rounded-b-2xl py-5 sm:py-7 px-2 flex flex-col items-center">
+            <span id="cd-days" class="font-editorial text-3xl sm:text-5xl font-bold text-gold-foil leading-none">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-ivory-200/75 mt-2">Hari</span>
+          </div>
+          <div class="glass-sogan rounded-t-3xl rounded-b-2xl py-5 sm:py-7 px-2 flex flex-col items-center">
+            <span id="cd-hours" class="font-editorial text-3xl sm:text-5xl font-bold text-gold-foil leading-none">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-ivory-200/75 mt-2">Jam</span>
+          </div>
+          <div class="glass-sogan rounded-t-3xl rounded-b-2xl py-5 sm:py-7 px-2 flex flex-col items-center">
+            <span id="cd-minutes" class="font-editorial text-3xl sm:text-5xl font-bold text-gold-foil leading-none">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-ivory-200/75 mt-2">Menit</span>
+          </div>
+          <div class="glass-sogan rounded-t-3xl rounded-b-2xl py-5 sm:py-7 px-2 flex flex-col items-center">
+            <span id="cd-seconds" class="font-editorial text-3xl sm:text-5xl font-bold text-gold-foil leading-none">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-ivory-200/75 mt-2">Detik</span>
+          </div>
+        </div>
+
+        <div class="reveal-item">
+          <a id="google-calendar-btn" href="#" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-gold-foil text-sogan-950 font-semibold text-xs sm:text-sm tracking-[0.16em] uppercase shadow-[0_14px_34px_rgba(212,175,55,0.3)] hover:brightness-110 active:scale-95 transition-all">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+            </svg>
+            <span>Simpan ke Google Calendar</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 7: RANGKAIAN ACARA (ROYAL INVITATION FOLIO CARDS)
+         ====================================================================== -->
+    <section id="acara" class="relative py-24 sm:py-32 px-5 bg-sogan-900 text-ivory-100 overflow-hidden">
+      <div class="absolute inset-0 bg-batik-truntum opacity-80 pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-5xl mx-auto">
+        <div class="reveal-item text-center mb-14">
+          <p class="font-jawa text-prasojo-light text-xl mb-1">ꦫꦁꦏꦻꦪꦤ꧀ꦲꦕꦫ</p>
+          <p class="text-[10px] uppercase tracking-[0.38em] text-prasojo-light/80 mb-2">Waktu &amp; Tempat</p>
+          <h3 class="font-editorial text-4xl sm:text-6xl font-semibold text-gold-foil mb-3">Rangkaian Acara</h3>
+          <p class="text-xs sm:text-sm text-ivory-200/75 max-w-lg mx-auto">
+            Dengan penuh rasa syukur, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri rangkaian Akad Nikah dan Resepsi Pernikahan kami.
+          </p>
+        </div>
+
+        <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7 max-w-3xl mx-auto"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 8: GALERI FOTO (EDITORIAL MASONRY + ARCHED FRAMES + LIGHTBOX)
+         ====================================================================== -->
+    <section id="galeri" class="relative py-24 sm:py-32 px-5 bg-ivory-100 text-sogan-900 overflow-hidden">
+      <div class="absolute inset-0 bg-batik-kawung opacity-70 pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-5xl mx-auto">
+        <div class="reveal-item text-center mb-14">
+          <p class="font-jawa text-prasojo-dark text-xl mb-1">ꦒꦊꦫꦶꦩꦺꦴꦩꦺꦤ꧀</p>
+          <p class="text-[10px] uppercase tracking-[0.38em] text-sogan-700/75 mb-2">Potret Editorial</p>
+          <h3 class="font-editorial text-4xl sm:text-6xl font-semibold text-sogan-900 mb-2">Galeri Prewedding</h3>
+          <p class="text-xs sm:text-sm text-sogan-700/80">Ketuk potret mana saja untuk melihat layar penuh &amp; geser foto</p>
+        </div>
+
+        <div id="gallery-grid" class="editorial-masonry"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 9: TANDA KASIH (AMPLOP DIGITAL LOGAM EMAS & KADO FISIK)
+         ====================================================================== -->
+    <section id="hadiah" class="relative py-24 sm:py-32 px-5 bg-sogan-900 text-ivory-100 overflow-hidden">
+      <div class="absolute inset-0 bg-batik-parang opacity-45 pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto">
+        <div class="reveal-item text-center mb-14">
+          <p class="font-jawa text-prasojo-light text-xl mb-1">ꦠꦤ꧀ꦢꦏꦱꦶꦃ</p>
+          <p class="text-[10px] uppercase tracking-[0.38em] text-prasojo-light/80 mb-2">Wedding Gift</p>
+          <h3 class="font-editorial text-4xl sm:text-6xl font-semibold text-gold-foil mb-3">Tanda Kasih</h3>
+          <p class="text-xs sm:text-sm text-ivory-200/80 max-w-xl mx-auto leading-relaxed">
+            Kehadiran dan doa restu Bapak/Ibu/Saudara/i merupakan anugerah terindah bagi kami. Namun apabila bermaksud memberikan tanda kasih, dapat disalurkan melalui informasi berikut.
+          </p>
+        </div>
+
+        <div id="bank-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8"></div>
+
+        <!-- Kado Fisik -->
+        <div class="reveal-item glass-sogan rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-prasojo/15 border border-prasojo/40 flex items-center justify-center shrink-0 text-prasojo-light">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 12v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8m16 0H4m16 0l-1-5H5l-1 5m8-5v15m0-15c-1.5-2.5-5-2.5-5 0s3.5 0 5 0zm0 0c1.5-2.5 5-2.5 5 0s-3.5 0-5 0z"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-[10px] uppercase tracking-[0.28em] text-prasojo-light font-semibold">Pengiriman Kado Fisik</span>
+              <h4 id="gift-recipient" class="font-editorial text-2xl font-semibold text-ivory-50 mt-0.5">Aditya &amp; Yasmine</h4>
+              <p id="gift-address" class="text-xs sm:text-sm text-ivory-200/80 leading-relaxed mt-1"></p>
+            </div>
+          </div>
+          <button id="copy-address-btn" type="button"
+            class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-prasojo/55 text-prasojo-light text-xs font-semibold uppercase tracking-widest hover:bg-gold-foil hover:text-sogan-950 active:scale-95 transition-all cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+            </svg>
+            <span>Salin Alamat</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 10: RSVP & BUKU TAMU (2 ARAH GOOGLE SHEETS)
+         ====================================================================== -->
+    <section id="ucapan" class="relative py-24 sm:py-32 px-5 bg-ivory-100 text-sogan-900 overflow-hidden">
+      <div class="absolute inset-0 bg-batik-sidomukti opacity-60 pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-5xl mx-auto">
+        <div class="reveal-item text-center mb-12">
+          <p class="font-jawa text-prasojo-dark text-xl mb-1">ꦯꦼꦫꦠ꧀ꦥꦔꦺꦱ꧀ꦠꦸ</p>
+          <p class="text-[10px] uppercase tracking-[0.38em] text-sogan-700/75 mb-2">RSVP &amp; Buku Tamu</p>
+          <h3 class="font-editorial text-4xl sm:text-6xl font-semibold text-sogan-900 mb-3">Konfirmasi &amp; Doa Restu</h3>
+          <p class="text-xs sm:text-sm text-sogan-700/85 max-w-lg mx-auto">
+            Mohon konfirmasikan kehadiran Anda serta tuliskan untaian doa terbaik untuk perjalanan baru kami.
+          </p>
+        </div>
+
+        <!-- Ringkasan Statistik Kehadiran -->
+        <div class="reveal-item grid grid-cols-3 gap-3 max-w-xl mx-auto mb-10">
+          <div class="royal-folio-ivory rounded-2xl py-4 px-3 text-center">
+            <p id="stat-hadir" class="font-editorial text-3xl font-bold text-keraton-greenMid">0</p>
+            <p class="text-[10px] sm:text-xs uppercase tracking-wider text-sogan-700">Hadir</p>
+          </div>
+          <div class="royal-folio-ivory rounded-2xl py-4 px-3 text-center">
+            <p id="stat-ragu" class="font-editorial text-3xl font-bold text-prasojo-dark">0</p>
+            <p class="text-[10px] sm:text-xs uppercase tracking-wider text-sogan-700">Masih Ragu</p>
+          </div>
+          <div class="royal-folio-ivory rounded-2xl py-4 px-3 text-center">
+            <p id="stat-tidak" class="font-editorial text-3xl font-bold text-keraton-maroon">0</p>
+            <p class="text-[10px] sm:text-xs uppercase tracking-wider text-sogan-700">Berhalangan</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Form RSVP -->
+          <div class="reveal-item lg:col-span-5 royal-folio-ivory rounded-3xl p-6 sm:p-8">
+            <h4 class="font-editorial text-2xl sm:text-3xl font-semibold text-sogan-900 mb-5">Kirim Konfirmasi &amp; Doa</h4>
+            <form id="rsvp-form" class="space-y-4" novalidate>
+              <div>
+                <label for="rsvp-name" class="block text-xs font-semibold uppercase tracking-wider text-sogan-700 mb-1.5">Nama Lengkap</label>
+                <input id="rsvp-name" name="nama" type="text" required maxlength="80" placeholder="Contoh: Bpk. Agus & Ibu Sari"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-prasojo/35 text-sm text-sogan-900 placeholder:text-sogan-700/40 focus:outline-none focus:ring-2 focus:ring-prasojo" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="rsvp-count" class="block text-xs font-semibold uppercase tracking-wider text-sogan-700 mb-1.5">Jumlah Tamu</label>
+                  <select id="rsvp-count" name="jumlahTamu"
+                    class="w-full px-3.5 py-3 rounded-xl bg-white border border-prasojo/35 text-sm text-sogan-900 focus:outline-none focus:ring-2 focus:ring-prasojo">
+                    <option value="1">1 Orang</option>
+                    <option value="2" selected>2 Orang</option>
+                    <option value="3">3 Orang</option>
+                    <option value="4">4 Orang</option>
+                    <option value="5">5 Orang</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="rsvp-status" class="block text-xs font-semibold uppercase tracking-wider text-sogan-700 mb-1.5">Kehadiran</label>
+                  <select id="rsvp-status" name="kehadiran"
+                    class="w-full px-3.5 py-3 rounded-xl bg-white border border-prasojo/35 text-sm text-sogan-900 focus:outline-none focus:ring-2 focus:ring-prasojo">
+                    <option value="Hadir">Hadir</option>
+                    <option value="Masih Ragu">Masih Ragu</option>
+                    <option value="Tidak Hadir">Tidak Hadir</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="rsvp-wish" class="block text-xs font-semibold uppercase tracking-wider text-sogan-700 mb-1.5">Ucapan &amp; Doa Restu</label>
+                <textarea id="rsvp-wish" name="ucapan" rows="4" required maxlength="600" placeholder="Tuliskan doa terbaik Anda untuk kedua mempelai..."
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-prasojo/35 text-sm text-sogan-900 placeholder:text-sogan-700/40 focus:outline-none focus:ring-2 focus:ring-prasojo resize-none"></textarea>
+              </div>
+
+              <button id="rsvp-submit-btn" type="submit"
+                class="w-full py-3.5 px-6 rounded-full bg-sogan-900 text-prasojo-bright font-semibold text-xs sm:text-sm uppercase tracking-[0.18em] border border-prasojo/55 shadow-lg hover:bg-sogan-800 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <span>Kirim Doa &amp; Konfirmasi</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Daftar Ucapan Real-time -->
+          <div class="reveal-item lg:col-span-7 glass-sogan rounded-3xl p-6 sm:p-8 text-ivory-100">
+            <div class="flex items-center justify-between mb-5">
+              <h4 class="font-editorial text-2xl sm:text-3xl font-semibold text-prasojo-light">Untaian Doa Tamu</h4>
+              <span id="wishes-total-badge" class="text-[11px] px-3 py-1 rounded-full bg-prasojo/15 border border-prasojo/35 text-prasojo-light">
+                Memuat...
+              </span>
+            </div>
+
+            <div id="wishes-list" class="wishes-scroll space-y-3.5 max-h-[470px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 10B: FAQ / TANYA JAWAB (EDITORIAL ASYMMETRIC FRAMER LAYOUT)
+         ====================================================================== -->
+    <section id="faq" class="relative pt-24 sm:pt-32 pb-14 px-5 sm:px-8 bg-[#FEFDF8] text-[#4A2525] border-t border-prasojo/25 overflow-hidden">
+      <div class="absolute inset-0 bg-batik-kawung opacity-35 pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <!-- Kolom Kiri: Ornamen Pita Melati Jawa + Judul Editorial -->
+          <div class="reveal-item lg:col-span-5 lg:sticky lg:top-24">
+            <!-- Ilustrasi Garis Minimalis Pita Janur & Kuncup Melati -->
+            <svg class="w-11 h-11 text-keraton-maroon mb-4" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M32 26 C24 14, 11 14, 12 24 C13 31, 23 30, 32 26 Z"/>
+              <path d="M32 26 C40 14, 53 14, 52 24 C51 31, 41 30, 32 26 Z"/>
+              <path d="M32 26 C26 36, 20 46, 17 55 C21 53, 25 54, 27 57 C28 47, 30 37, 32 26 Z"/>
+              <path d="M32 26 C38 36, 44 46, 47 55 C43 53, 39 54, 37 57 C36 47, 34 37, 32 26 Z"/>
+              <circle cx="32" cy="26" r="3.5" fill="#FEFDF8"/>
+              <circle cx="32" cy="36" r="1.4" fill="currentColor" stroke="none"/>
+              <circle cx="32" cy="43" r="1.4" fill="currentColor" stroke="none"/>
+              <path d="M32 48 Q34.5 53 32 57 Q29.5 53 32 48 Z" fill="currentColor" stroke="none" opacity="0.75"/>
+            </svg>
+
+            <div class="flex items-center gap-2.5 mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-[0.24em] text-keraton-maroon">FAQ</span>
+              <span class="text-prasojo-dark/60">·</span>
+              <span class="font-jawa text-sm text-prasojo-dark">ꦥꦶꦠꦏꦺꦴꦤꦤ꧀</span>
+            </div>
+
+            <h3 class="font-editorial text-5xl sm:text-[56px] font-medium text-keraton-maroon tracking-tight leading-[1.02] mb-5">
+              Tanya &amp; Jawab
+            </h3>
+
+            <p class="text-sm sm:text-[15px] text-sogan-700/85 leading-relaxed max-w-sm">
+              Kami telah merangkum beberapa pertanyaan umum agar Bapak/Ibu/Saudara/i dapat mempersiapkan kehadiran dengan nyaman dan menikmati prosesi dengan tenang.
+            </p>
+          </div>
+
+          <!-- Kolom Kanan: Daftar Accordion dengan Garis Pemisah Putus-Putus -->
+          <div class="reveal-item lg:col-span-7">
+            <div id="faq-accordion-list" class="divide-y divide-dashed divide-keraton-maroon/25 border-b border-dashed border-keraton-maroon/25"></div>
+          </div>
+        </div>
+
+        <!-- Bilah Editorial Bawah (Navigasi Cepat + Hitung Mundur 00:00:00:00 ala Referensi) -->
+        <div class="reveal-item mt-20 sm:mt-28 pt-7 border-t border-keraton-maroon/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-[13px] text-sogan-700">
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <a href="#acara" class="faq-quick-link hover:text-keraton-maroon transition-colors">Lokasi</a>
+            <a href="#mempelai" class="faq-quick-link hover:text-keraton-maroon transition-colors">Mempelai</a>
+            <a href="#kisah" class="faq-quick-link hover:text-keraton-maroon transition-colors">Kisah</a>
+            <a href="#faq" class="faq-quick-link font-semibold text-keraton-maroon transition-colors">FAQ</a>
+            <a href="#ucapan" class="faq-quick-link hover:text-keraton-maroon transition-colors">RSVP</a>
+          </div>
+
+          <div class="flex items-center gap-2.5 text-sogan-700/85">
+            <span>Hitung mundur pawiwahan:</span>
+            <span id="faq-inline-countdown" class="font-editorial text-base sm:text-lg font-bold tracking-[0.12em] text-keraton-maroon tabular-nums">
+              00:00:00:00
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 11: PENUTUP KERATON, TURUT MENGUNDANG & FOOTER
+         ====================================================================== -->
+    <footer class="relative pt-24 pb-32 px-5 bg-sogan-950 text-ivory-100 text-center overflow-hidden">
+      <div class="absolute inset-0 bg-batik-parang opacity-35 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(212,175,55,0.14),transparent_65%)] pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-3xl mx-auto">
+        <svg class="w-12 h-16 mx-auto text-prasojo mb-5 opacity-95" viewBox="0 0 60 84" fill="none" aria-hidden="true">
+          <path d="M30 4 C38 20, 50 38, 54 62 C55 68, 50 75, 42 79 L18 79 C10 75, 5 68, 6 62 C10 38, 22 20, 30 4 Z" stroke="currentColor" stroke-width="1.5" fill="rgba(212,175,55,0.1)"/>
+          <path d="M30 16 V79 M19 56 Q30 45 41 56 M22 40 Q30 31 38 40" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+
+        <p class="font-jawa text-prasojo-light text-2xl mb-2">ꦩꦠꦸꦂꦤꦸꦮꦸꦤ꧀</p>
+        <h3 class="font-editorial text-4xl sm:text-6xl font-semibold text-gold-foil mb-4">Matur Nuwun</h3>
+        <div class="inline-block w-full max-w-xl rounded-2xl border border-prasojo/25 bg-sogan-900/75 px-6 py-5 mb-8">
+          <p class="text-[10px] uppercase tracking-[0.32em] text-prasojo-light mb-3">Turut Mengundang</p>
+          <div id="co-hosts-list" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-ivory-200/75"></div>
+        </div>
+
+        <!-- Tombol Ringkas Pembuat Link Undangan Per Nama Tamu -->
+        <div class="mb-7">
+          <button id="open-guest-generator-btn" type="button"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-prasojo/35 bg-sogan-900/80 text-prasojo-light/90 text-[11px] font-medium tracking-wider hover:bg-gold-foil hover:text-sogan-950 transition-all cursor-pointer">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M8.5 11a4 4 0 100-8 4 4 0 000 8zM20 8v6M23 11h-6"/>
+            </svg>
+            <span>Buat Link Undangan Tamu</span>
+          </button>
+        </div>
+
+        <p class="text-[10px] uppercase tracking-[0.28em] text-ivory-200/40">
+          Pawiwahan Ageng · Royal Javanese Editorial Digital Invitation
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ========================================================================
+       AUDIO PLAYER + FLOATING GONG / PIRINGAN BATIK EMAS CONTROLLER
+       ======================================================================== -->
+  <audio id="bg-music" loop preload="none" playsinline></audio>
+
+  <button id="music-toggle-btn" type="button" aria-label="Putar atau Jeda Gending Jawa"
+    class="fixed right-4 bottom-24 sm:right-6 sm:bottom-24 z-[60] hidden items-center gap-2.5 pl-2 pr-3.5 py-2 rounded-full glass-sogan hover:border-prasojo transition-all duration-300 shadow-2xl cursor-pointer">
+    <span id="gong-disc" class="w-10 h-10 rounded-full bg-sogan-950 border border-prasojo/75 flex items-center justify-center shrink-0">
+      <svg class="w-8 h-8 text-prasojo" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="28" stroke="#D4AF37" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="32" cy="32" r="20" stroke="#F5E29A" stroke-width="1.2" opacity="0.8"/>
+        <circle cx="32" cy="32" r="9" fill="url(#gongGrad)" stroke="#FFF3C4" stroke-width="1.4"/>
+        <circle cx="32" cy="32" r="3" fill="#1C120C"/>
+        <defs>
+          <radialGradient id="gongGrad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(29 29) rotate(45) scale(12)">
+            <stop stop-color="#FFF3C4"/>
+            <stop offset="0.6" stop-color="#D4AF37"/>
+            <stop offset="1" stop-color="#7A5908"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </span>
+    <span class="flex flex-col items-start">
+      <span id="music-status-label" class="text-[10px] font-semibold uppercase tracking-wider text-prasojo-light leading-none mb-1">Gending</span>
+      <span id="soundwave-bars" class="flex items-end gap-1 h-3.5">
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+      </span>
+    </span>
+  </button>
+
+  <!-- ========================================================================
+       FLOATING BOTTOM NAVIGATION BAR (STICKY MOBILE & DESKTOP)
+       ======================================================================== -->
+  <nav id="bottom-nav" aria-label="Navigasi Undangan"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[55] hidden w-[92%] max-w-md px-2 py-1.5 rounded-full glass-sogan shadow-[0_16px_42px_rgba(0,0,0,0.62)]">
+    <ul class="grid grid-cols-5 gap-1 text-center">
+      <li>
+        <a href="#beranda" data-nav="beranda" class="nav-pill-item active flex flex-col items-center justify-center py-2 px-1 rounded-full text-ivory-200/75 hover:text-prasojo-light transition-all">
+          <svg class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+          <span class="text-[10px] font-medium">Beranda</span>
+        </a>
+      </li>
+      <li>
+        <a href="#mempelai" data-nav="mempelai" class="nav-pill-item flex flex-col items-center justify-center py-2 px-1 rounded-full text-ivory-200/75 hover:text-prasojo-light transition-all">
+          <svg class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-4.5-9-9a5.2 5.2 0 019-5 5.2 5.2 0 019 5c-2 4.5-9 9-9 9z"/></svg>
+          <span class="text-[10px] font-medium">Mempelai</span>
+        </a>
+      </li>
+      <li>
+        <a href="#acara" data-nav="acara" class="nav-pill-item flex flex-col items-center justify-center py-2 px-1 rounded-full text-ivory-200/75 hover:text-prasojo-light transition-all">
+          <svg class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span class="text-[10px] font-medium">Acara</span>
+        </a>
+      </li>
+      <li>
+        <a href="#galeri" data-nav="galeri" class="nav-pill-item flex flex-col items-center justify-center py-2 px-1 rounded-full text-ivory-200/75 hover:text-prasojo-light transition-all">
+          <svg class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span class="text-[10px] font-medium">Galeri</span>
+        </a>
+      </li>
+      <li>
+        <a href="#ucapan" data-nav="ucapan" class="nav-pill-item flex flex-col items-center justify-center py-2 px-1 rounded-full text-ivory-200/75 hover:text-prasojo-light transition-all">
+          <svg class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z"/></svg>
+          <span class="text-[10px] font-medium">Ucapan</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ========================================================================
+       LIGHTBOX GALERI LAYAR PENUH (SWIPE + KEYBOARD)
+       ======================================================================== -->
+  <div id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Tampilan Foto Layar Penuh"
+    class="fixed inset-0 z-[90] hidden items-center justify-center bg-sogan-950/95 backdrop-blur-md p-4">
+    <button id="lightbox-close" type="button" aria-label="Tutup galeri"
+      class="absolute top-5 right-5 w-11 h-11 rounded-full glass-sogan text-prasojo-light flex items-center justify-center hover:bg-gold-foil hover:text-sogan-950 transition-colors cursor-pointer">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+
+    <button id="lightbox-prev" type="button" aria-label="Foto sebelumnya"
+      class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full glass-sogan text-prasojo-light flex items-center justify-center hover:bg-gold-foil hover:text-sogan-950 transition-colors cursor-pointer">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+
+    <figure class="max-w-3xl w-full flex flex-col items-center">
+      <img id="lightbox-img" src="" alt="Foto Galeri" class="max-h-[76vh] w-auto max-w-full rounded-2xl border border-prasojo/45 shadow-2xl object-contain" />
+      <figcaption id="lightbox-caption" class="mt-4 text-xs sm:text-sm text-prasojo-light tracking-wider text-center"></figcaption>
+    </figure>
+
+    <button id="lightbox-next" type="button" aria-label="Foto berikutnya"
+      class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full glass-sogan text-prasojo-light flex items-center justify-center hover:bg-gold-foil hover:text-sogan-950 transition-colors cursor-pointer">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </div>
+
+  <!-- ========================================================================
+       TOAST NOTIFICATION
+       ======================================================================== -->
+  <div id="toast-container"
+    class="fixed top-5 left-1/2 -translate-x-1/2 -translate-y-24 opacity-0 pointer-events-none z-[110] px-5 py-3 rounded-full glass-sogan border border-prasojo/65 text-ivory-50 text-xs sm:text-sm font-medium flex items-center gap-2.5 shadow-2xl max-w-[90vw]">
+    <span class="w-2.5 h-2.5 rounded-full bg-prasojo shrink-0"></span>
+    <span id="toast-message">Berhasil disalin</span>
+  </div>
+
+  <!-- ========================================================================
+       MODAL GENERATOR LINK & NAMA TAMU (GANTI NAMA SESUAI TIAP UNDANGAN)
+       ======================================================================== -->
+  <div id="guest-generator-modal" role="dialog" aria-modal="true" aria-label="Generator Link Nama Tamu"
+    class="fixed inset-0 z-[95] hidden items-center justify-center bg-sogan-950/90 backdrop-blur-md p-4">
+    <div class="relative w-full max-w-lg rounded-3xl glass-sogan border border-prasojo/50 p-6 sm:p-7 text-ivory-100 max-h-[90vh] overflow-y-auto wishes-scroll">
+      <button id="close-guest-generator-btn" type="button" aria-label="Tutup generator tamu"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-sogan-950/80 border border-prasojo/35 text-prasojo-light flex items-center justify-center hover:bg-gold-foil hover:text-sogan-950 transition-colors cursor-pointer">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+
+      <p class="text-[10px] uppercase tracking-[0.3em] text-prasojo-light mb-1">Khusus Mempelai</p>
+      <h4 class="font-editorial text-3xl font-semibold text-gold-foil mb-1.5">Buat Link Undangan Tamu</h4>
+      <p class="text-xs text-ivory-200/75 leading-relaxed mb-5">
+        Ketik nama tamu yang akan diundang, lalu salin tautan atau pesan WhatsApp-nya. Nama tamu otomatis tampil di halaman sampul awal.
+      </p>
+
+      <div class="space-y-4">
+        <div>
+          <label for="gen-guest-input" class="block text-[11px] font-semibold uppercase tracking-wider text-prasojo-light mb-1.5">
+            Nama Tamu Undangan
+          </label>
+          <input id="gen-guest-input" type="text" maxlength="100" placeholder="Contoh: Bapak Budi Santoso & Ibu"
+            class="w-full px-4 py-3 rounded-xl bg-sogan-950/80 border border-prasojo/40 text-sm text-ivory-50 placeholder:text-ivory-200/35 focus:outline-none focus:ring-2 focus:ring-prasojo" />
+        </div>
+
+        <div>
+          <label for="gen-url-output" class="block text-[11px] font-semibold uppercase tracking-wider text-ivory-200/75 mb-1.5">
+            Link Undangan Khusus Tamu
+          </label>
+          <input id="gen-url-output" type="text" readonly
+            class="w-full px-3.5 py-2.5 rounded-xl bg-sogan-950/60 border border-prasojo/25 text-xs text-prasojo-bright font-mono focus:outline-none" />
+        </div>
+
+        <div>
+          <label for="gen-wa-preview" class="block text-[11px] font-semibold uppercase tracking-wider text-ivory-200/75 mb-1.5">
+            Pratinjau Pesan WhatsApp
+          </label>
+          <textarea id="gen-wa-preview" rows="5" readonly
+            class="w-full px-3.5 py-2.5 rounded-xl bg-sogan-950/60 border border-prasojo/25 text-xs text-ivory-200/90 leading-relaxed resize-none focus:outline-none"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <button id="gen-copy-link-btn" type="button"
+            class="py-3 px-4 rounded-full bg-gold-foil text-sogan-950 font-semibold text-xs uppercase tracking-wider hover:brightness-110 active:scale-95 transition-all cursor-pointer">
+            Salin Link Undangan
+          </button>
+          <button id="gen-copy-wa-btn" type="button"
+            class="py-3 px-4 rounded-full border border-prasojo/55 text-prasojo-light font-semibold text-xs uppercase tracking-wider hover:bg-prasojo/15 active:scale-95 transition-all cursor-pointer">
+            Salin Pesan WA
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <a id="gen-send-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
+            class="py-2.5 px-4 rounded-full bg-keraton-greenMid border border-emerald-400/35 text-emerald-100 text-center font-semibold text-xs uppercase tracking-wider hover:brightness-110 transition-all">
+            Kirim via WhatsApp
+          </a>
+          <button id="gen-preview-cover-btn" type="button"
+            class="py-2.5 px-4 rounded-full bg-sogan-800 border border-prasojo/35 text-ivory-100 font-semibold text-xs uppercase tracking-wider hover:border-prasojo transition-all cursor-pointer">
+            Lihat di Sampul Awal
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT UTAMA: CONFIG, PARTICLE CANVAS, GENDING AUDIO, GSAP, RSVP
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. PUSAT KONFIGURASI UNDANGAN (EDIT DI SINI SESUAI DATA ASLI ANDA)
+         ====================================================================== */
+      var WEDDING_CONFIG = {
+        // Nama tamu bawaan di sampul awal jika link dibuka tanpa parameter ?to=Nama+Tamu
+        defaultGuestName: 'Tamu Undangan',
+        // Opsional: isi dengan URL Web App Google Apps Script Anda setelah deploy (misal: https://script.google.com/macros/s/XXX/exec)
+        invitationBaseUrl: '',
+
+        // URL File MP3 Gending Jawa / Gamelan Instrumental (Ladrang Wilujeng / Ketawang Puspawarna / Kebo Giro lembut)
+        musicUrl: 'https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b0939c8.mp3?filename=gamelan-bali-123611.mp3',
+
+        monogram: 'A & Y',
+        dateGregorian: 'Minggu, 15 Agustus 2027',
+        dateJavanese: 'Minggu Pon · 12 Mulud 1961 Be',
+        coverDateLabel: 'Minggu Pon · 15 Agustus 2027',
+        city: 'Pendopo Agung Royal Ambarrukmo · Yogyakarta',
+
+        // Waktu target hitung mundur (ISO-8601 WIB / UTC+07:00)
+        eventDateISO: '2027-08-15T08:00:00+07:00',
+        calendarStartUTC: '20270815T010000Z',
+        calendarEndUTC: '20270815T070000Z',
+        calendarTitle: 'Pawiwahan Ageng Aditya & Yasmine',
+        calendarLocation: 'Pendopo Agung Royal Ambarrukmo, Jl. Laksda Adisucipto No. 81, Yogyakarta',
+        calendarDetails: 'Akad Nikah (08.00 - 09.30 WIB) & Resepsi Pernikahan (11.00 - 14.00 WIB). Kehadiran dan doa restu Anda adalah kebahagiaan kami.',
+
+        groom: {
+          shortName: 'Aditya',
+          fullName: 'R. Aditya Mahendra, S.Ars.',
+          parents: 'Bapak Ir. Hendro Prawiro & Ibu Dra. Sri Wahyuni',
+          origin: 'Yogyakarta',
+          igUrl: 'https://instagram.com/',
+          igHandle: '@adityamahendra',
+          photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80'
+        },
+
+        bride: {
+          shortName: 'Yasmine',
+          fullName: 'R.Aj. Yasmine Sekar Kirana, M.Psi.',
+          parents: 'Bapak Drs. Bambang Kusumo & Ibu Hj. Ratna Dewi',
+          origin: 'Surakarta',
+          igUrl: 'https://instagram.com/',
+          igHandle: '@yasminekirana',
+          photo: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=80'
+        },
+
+        story: [
+          {
+            chapter: 'Bab I',
+            year: '2022',
+            title: 'Pertemuan Pertama di Yogyakarta',
+            desc: 'Berawal dari kolaborasi pameran arsitektur dan seni budaya Jawa di kawasan Kotabaru. Obrolan hangat tentang filosofi pendopo menjadi awal tumbuhnya rasa saling memahami.'
+          },
+          {
+            chapter: 'Bab II',
+            year: '2024',
+            title: 'Menumbuhkan Rasa & Niat Baik',
+            desc: 'Dua tahun berjalan beriringan, melewati berbagai musim suka dan duka. Dari situlah keyakinan tumbuh bahwa rumah sejati bukan sekadar tempat, melainkan sosok yang meneduhkan hati.'
+          },
+          {
+            chapter: 'Bab III',
+            year: '2026',
+            title: 'Prosesi Lamaran & Peningset',
+            desc: 'Dengan restu kedua orang tua dan keluarga besar Yogyakarta serta Surakarta, kami mengikat janji dalam prosesi lamaran khidmat sebagai langkah menuju ikatan suci.'
+          },
+          {
+            chapter: 'Bab IV',
+            year: '2027',
+            title: 'Menuju Pawiwahan Ageng',
+            desc: 'InsyaAllah pada Minggu Pon, 15 Agustus 2027, kami akan menyempurnakan separuh agama dalam ikatan pernikahan yang sakinah, mawaddah, dan warahmah.'
+          }
+        ],
+
+        // Setiap perayaan memiliki kartu Royal Folio tersendiri + palet warna dresscode
+        events: [
+          {
+            iconType: 'akad',
+            badge: 'Sakral & Khidmat',
+            title: 'Akad Nikah',
+            subtitle: 'Ijab Kabul',
+            gregorian: 'Minggu, 15 Agustus 2027',
+            weton: 'Minggu Pon · 12 Mulud 1961 Be',
+            time: '08.00 – 09.30 WIB',
+            venue: 'Masjid & Ndalem Agung Ambarrukmo',
+            address: 'Jl. Laksda Adisucipto No. 81, Caturtunggal, Depok, Sleman, DI Yogyakarta',
+            dresscode: 'Putih Gading, Krem & Batik Sogan',
+            swatches: ['#FAF3E0', '#E5D1A4', '#7C5332', '#2A1A12'],
+            mapsUrl: 'https://maps.google.com/?q=Royal+Ambarrukmo+Yogyakarta'
+          },
+          {
+            iconType: 'resepsi',
+            badge: 'Walimatul Ursy',
+            title: 'Resepsi Pernikahan',
+            subtitle: 'Pawiwahan Ageng',
+            gregorian: 'Minggu, 15 Agustus 2027',
+            weton: 'Minggu Pon · 12 Mulud 1961 Be',
+            time: '11.00 – 14.00 WIB',
+            venue: 'Pendopo Agung Royal Ambarrukmo',
+            address: 'Jl. Laksda Adisucipto No. 81, Caturtunggal, Depok, Sleman, DI Yogyakarta',
+            dresscode: 'Batik Nusantara / Kebaya / Earth Tone',
+            swatches: ['#3E271B', '#8C6B28', '#1B3022', '#E3CCA0'],
+            mapsUrl: 'https://maps.google.com/?q=Royal+Ambarrukmo+Yogyakarta'
+          }
+        ],
+
+        gallery: [
+          {
+            url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80',
+            caption: 'Harmoni Senja di Pelataran Pendopo',
+            arched: true
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80',
+            caption: 'Janji Suci dalam Kesederhanaan',
+            arched: false
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80',
+            caption: 'Langkah Bersama Menuju Masa Depan',
+            arched: true
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=80',
+            caption: 'Rona Bahagia Mempelai',
+            arched: false
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80',
+            caption: 'Nuansa Klasik Adat Jawa',
+            arched: true
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80',
+            caption: 'Detail Bunga Melati & Keanggunan',
+            arched: false
+          }
+        ],
+
+        banks: [
+          {
+            bankName: 'Bank Central Asia (BCA)',
+            type: 'Transfer Bank',
+            accountNumber: '1234567890',
+            displayNumber: '1234 5678 90',
+            accountHolder: 'Aditya Mahendra'
+          },
+          {
+            bankName: 'Bank Mandiri',
+            type: 'Transfer Bank / E-Wallet',
+            accountNumber: '1370009876543',
+            displayNumber: '1370 0098 7654 3',
+            accountHolder: 'Yasmine Sekar Kirana'
+          }
+        ],
+
+        gift: {
+          recipient: 'Aditya Mahendra & Yasmine Sekar Kirana',
+          address: 'Jl. Suroto No. 14, Kotabaru, Gondokusuman, Kota Yogyakarta, DI Yogyakarta 55224 (Telp. 0812-3456-7890)'
+        },
+
+        faqs: [
+          {
+            question: 'Apakah saya diperbolehkan membawa pasangan atau pendamping?',
+            answer: 'Tentu saja. Mohon menuliskan jumlah tamu yang akan hadir (maksimal sesuai yang tertera pada undangan atau 1–5 orang) melalui formulir RSVP di atas agar tim panitia dapat menyiapkan tempat duduk serta jamuan terbaik.'
+          },
+          {
+            question: 'Apakah anak-anak diperbolehkan hadir dalam rangkaian acara?',
+            answer: 'Anak-anak sangat kami sambut dengan hangat. Area Pendopo Agung memiliki ruang yang lapang dan nyaman untuk keluarga, namun selama prosesi Akad Nikah berlangsung mohon kerja samanya untuk menjaga kekhidmatan suasana.'
+          },
+          {
+            question: 'Busana atau dresscode apa yang sebaiknya saya kenakan?',
+            answer: 'Kami menyarankan busana Batik Nusantara, Kebaya, atau nuansa Earth Tone (krem, cokelat sogan, hijau lumut, atau emas lembut) agar serasi dengan suasana adat Jawa Keraton.'
+          },
+          {
+            question: 'Apakah tersedia pilihan hidangan vegetarian atau ramah alergi?',
+            answer: 'Ya, kami menyediakan beberapa gubukan hidangan tradisional Jawa berbahan nabati (vegetarian-friendly) serta minuman rempah hangat. Silakan beri catatan pada kolom ucapan RSVP bila memiliki kebutuhan diet khusus.'
+          },
+          {
+            question: 'Bagaimana fasilitas parkir dan akses menuju lokasi acara?',
+            answer: 'Tersedia area parkir luas serta layanan valet di kompleks Royal Ambarrukmo Yogyakarta. Bapak/Ibu dapat langsung menekan tombol "Buka Google Maps" pada kartu acara untuk navigasi tercepat.'
+          }
+        ],
+
+        coHosts: [
+          'Keluarga Besar Bapak Ir. Hendro Prawiro (Yogyakarta)',
+          'Keluarga Besar Bapak Drs. Bambang Kusumo (Surakarta)',
+          'K.R.T. Wijaya Kusuma & Keluarga',
+          'Segenap Sahabat & Kolega Tercinta'
+        ],
+
+        // Data ucapan bawaan saat preview lokal di luar Google Apps Script
+        demoWishes: [
+          {
+            timestamp: new Date(Date.now() - 1000 * 60 * 35).toISOString(),
+            nama: 'Bapak Dr. Suryo Pranoto & Ibu',
+            jumlahTamu: 2,
+            kehadiran: 'Hadir',
+            ucapan: 'Sugeng mangayubagya Nak Aditya dan Nak Yasmine. Semoga menjadi keluarga sakinah, mawaddah, warahmah, serta langgeng kados mimi lan mintuna.'
+          },
+          {
+            timestamp: new Date(Date.now() - 1000 * 60 * 145).toISOString(),
+            nama: 'Nadia & Dimas',
+            jumlahTamu: 2,
+            kehadiran: 'Hadir',
+            ucapan: 'MasyaAllah akhirnya hari yang dinanti tiba juga! Lancar sampai hari H ya Dit & Yas, sampai jumpa di Jogja!'
+          },
+          {
+            timestamp: new Date(Date.now() - 1000 * 60 * 420).toISOString(),
+            nama: 'Raka Pratama',
+            jumlahTamu: 1,
+            kehadiran: 'Masih Ragu',
+            ucapan: 'Selamat menempuh hidup baru Aditya & Yasmine! Doa terbaik selalu menyertai langkah kalian berdua.'
+          }
+        ]
+      };
+
+      /* ======================================================================
+         2. STATE GLOBAL & HELPER UTILITAS (ANTI-XSS, TOAST, CLIPBOARD)
+         ====================================================================== */
+      var lenisInstance = null;
+      var toastTimer = null;
+      var isCoverOpen = false;
+      var coverOverlay = document.getElementById('cover-overlay');
+
+      function escapeHtml(text) {
+        return String(text || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(message) {
+        var container = document.getElementById('toast-container');
+        var msgEl = document.getElementById('toast-message');
+        if (!container || !msgEl) return;
+
+        msgEl.textContent = message;
+        container.classList.remove('-translate-y-24', 'opacity-0');
+        container.classList.add('translate-y-0', 'opacity-100');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          container.classList.add('-translate-y-24', 'opacity-0');
+          container.classList.remove('translate-y-0', 'opacity-100');
+        }, 2800);
+      }
+
+      function copyToClipboard(text, successMsg) {
+        try {
+          var tempInput = document.createElement('textarea');
+          tempInput.value = text;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.top = '-9999px';
+          tempInput.style.left = '-9999px';
+          document.body.appendChild(tempInput);
+          tempInput.focus();
+          tempInput.select();
+          tempInput.setSelectionRange(0, tempInput.value.length);
+
+          var copied = document.execCommand('copy');
+          document.body.removeChild(tempInput);
+
+          if (copied) {
+            showToast(successMsg || 'Berhasil disalin ke papan klip');
+            return;
+          }
+        } catch (err) {
+          // Lanjut ke fallback clipboard API jika diperlukan
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg || 'Berhasil disalin ke papan klip');
+          }).catch(function () {
+            showToast('Gagal menyalin otomatis. Silakan salin manual.');
+          });
+        } else {
+          showToast('Silakan salin teks secara manual.');
+        }
+      }
+
+      function formatRelativeTime(isoString) {
+        try {
+          var date = new Date(isoString);
+          if (isNaN(date.getTime())) return 'Baru saja';
+          var diffSec = Math.max(0, Math.floor((Date.now() - date.getTime()) / 1000));
+          if (diffSec < 60) return 'Baru saja';
+          var diffMin = Math.floor(diffSec / 60);
+          if (diffMin < 60) return diffMin + ' menit lalu';
+          var diffHour = Math.floor(diffMin / 60);
+          if (diffHour < 24) return diffHour + ' jam lalu';
+          var diffDay = Math.floor(diffHour / 24);
+          if (diffDay < 30) return diffDay + ' hari lalu';
+          return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+        } catch (e) {
+          return 'Baru saja';
+        }
+      }
+
+      /* ======================================================================
+         3. RENDER DATA & RESOLUSI NAMA TAMU (?to=Nama+Tamu / ?nama= / ?u=)
+         ====================================================================== */
+      function applyGuestNameToUI(name) {
+        var cleanName = String(name || '').trim() || WEDDING_CONFIG.defaultGuestName || 'Tamu Undangan';
+        var displayEl = document.getElementById('guest-name-display');
+        if (displayEl) displayEl.textContent = cleanName;
+
+        var rsvpNameInput = document.getElementById('rsvp-name');
+        if (rsvpNameInput && cleanName !== WEDDING_CONFIG.defaultGuestName && cleanName !== 'Tamu Undangan') {
+          rsvpNameInput.value = cleanName;
+        }
+      }
+
+      function resolveGuestName() {
+        var guestFromAttr = document.body.getAttribute('data-guest-name') || '';
+        if (guestFromAttr.indexOf('<?') !== -1) guestFromAttr = '';
+
+        var guestFromQuery = '';
+        try {
+          var params = new URLSearchParams(window.location.search);
+          guestFromQuery = params.get('to') || params.get('nama') || params.get('u') || '';
+        } catch (e) {}
+
+        var finalName = (guestFromQuery || guestFromAttr || WEDDING_CONFIG.defaultGuestName || 'Tamu Undangan').trim();
+        applyGuestNameToUI(finalName);
+      }
+
+      function getEventIconSvg(iconType) {
+        if (iconType === 'akad') {
+          return (
+            '<svg class="w-10 h-10 text-prasojo-light" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6">' +
+              '<path d="M32 8 C20 18, 16 28, 16 38 V54 H48 V38 C48 28, 44 18, 32 8 Z" fill="rgba(212,175,55,0.12)"/>' +
+              '<path d="M32 4 V8 M24 54 V40 C24 35, 28 32, 32 32 C36 32, 40 35, 40 40 V54"/>' +
+              '<path d="M10 54 H54"/>' +
+              '<circle cx="32" cy="21" r="2.5" fill="#FFF3C4" stroke="none"/>' +
+            '</svg>'
+          );
+        }
+        return (
+          '<svg class="w-10 h-10 text-prasojo-light" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6">' +
+            '<path d="M8 38 L22 30 L32 14 L42 30 L56 38 Z" fill="rgba(212,175,55,0.12)"/>' +
+            '<path d="M14 38 V54 M25 38 V54 M39 38 V54 M50 38 V54 M8 54 H56"/>' +
+            '<path d="M32 8 L35 13 L32 16 L29 13 Z" fill="#FFF3C4" stroke="none"/>' +
+          '</svg>'
+        );
+      }
+
+      function populateWeddingData() {
+        var setText = function (id, val) {
+          var el = document.getElementById(id);
+          if (el) el.textContent = val;
+        };
+
+        var coupleShort = WEDDING_CONFIG.groom.shortName + ' & ' + WEDDING_CONFIG.bride.shortName;
+
+        // Sampul & Hero
+        setText('cover-monogram', WEDDING_CONFIG.monogram);
+        setText('cover-couple-names', coupleShort);
+        setText('cover-date', WEDDING_CONFIG.coverDateLabel);
+        setText('hero-groom-short', WEDDING_CONFIG.groom.shortName);
+        setText('hero-bride-short', WEDDING_CONFIG.bride.shortName);
+        setText('hero-date-gregorian', WEDDING_CONFIG.dateGregorian);
+        setText('hero-date-javanese', WEDDING_CONFIG.dateJavanese);
+        setText('hero-city', WEDDING_CONFIG.city);
+        setText('countdown-subtitle', WEDDING_CONFIG.coverDateLabel + ' · Pukul 08.00 WIB');
+
+        // Mempelai Pria & Wanita
+        var groomPhoto = document.getElementById('groom-photo');
+        if (groomPhoto) groomPhoto.src = WEDDING_CONFIG.groom.photo;
+        setText('groom-full-name', WEDDING_CONFIG.groom.fullName);
+        setText('groom-parents', WEDDING_CONFIG.groom.parents);
+        setText('groom-origin', WEDDING_CONFIG.groom.origin);
+        setText('groom-ig-label', WEDDING_CONFIG.groom.igHandle);
+        var groomIg = document.getElementById('groom-ig');
+        if (groomIg) groomIg.href = WEDDING_CONFIG.groom.igUrl;
+
+        var bridePhoto = document.getElementById('bride-photo');
+        if (bridePhoto) bridePhoto.src = WEDDING_CONFIG.bride.photo;
+        setText('bride-full-name', WEDDING_CONFIG.bride.fullName);
+        setText('bride-parents', WEDDING_CONFIG.bride.parents);
+        setText('bride-origin', WEDDING_CONFIG.bride.origin);
+        setText('bride-ig-label', WEDDING_CONFIG.bride.igHandle);
+        var brideIg = document.getElementById('bride-ig');
+        if (brideIg) brideIg.href = WEDDING_CONFIG.bride.igUrl;
+
+        // Tautan Google Calendar
+        var gcalBtn = document.getElementById('google-calendar-btn');
+        if (gcalBtn) {
+          var gcalUrl =
+            'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+            '&text=' + encodeURIComponent(WEDDING_CONFIG.calendarTitle) +
+            '&dates=' + encodeURIComponent(WEDDING_CONFIG.calendarStartUTC + '/' + WEDDING_CONFIG.calendarEndUTC) +
+            '&details=' + encodeURIComponent(WEDDING_CONFIG.calendarDetails) +
+            '&location=' + encodeURIComponent(WEDDING_CONFIG.calendarLocation);
+          gcalBtn.href = gcalUrl;
+        }
+
+        // Render Timeline Lakon / Kisah Cinta
+        var storyList = document.getElementById('story-list');
+        if (storyList) {
+          storyList.innerHTML = WEDDING_CONFIG.story.map(function (item, idx) {
+            var isRight = idx % 2 === 1;
+            return (
+              '<article class="reveal-item relative md:grid md:grid-cols-2 md:gap-12 items-center">' +
+                '<div class="kawung-node absolute -left-[39px] md:left-1/2 md:-translate-x-1/2 top-4 md:top-1/2 md:-translate-y-1/2 w-8 h-8 rounded-full bg-ivory-100 border-2 border-prasojo-dark flex items-center justify-center z-10">' +
+                  '<svg class="w-4 h-4 text-prasojo-dark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+                    '<ellipse cx="12" cy="6" rx="2.3" ry="4"/><ellipse cx="12" cy="18" rx="2.3" ry="4"/>' +
+                    '<ellipse cx="6" cy="12" rx="4" ry="2.3"/><ellipse cx="18" cy="12" rx="4" ry="2.3"/>' +
+                  '</svg>' +
+                '</div>' +
+                '<div class="' + (isRight ? 'md:col-start-2' : 'md:col-start-1 md:text-right') + '">' +
+                  '<div class="royal-folio-ivory rounded-3xl p-6 sm:p-7 transition-transform duration-500 hover:-translate-y-1">' +
+                    '<div class="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.26em] font-bold text-prasojo-dark mb-2">' +
+                      '<span>' + escapeHtml(item.chapter) + '</span>' +
+                      '<span>·</span>' +
+                      '<span>' + escapeHtml(item.year) + '</span>' +
+                    '</div>' +
+                    '<h4 class="font-editorial text-2xl sm:text-3xl font-semibold text-sogan-900 mb-2">' + escapeHtml(item.title) + '</h4>' +
+                    '<p class="text-xs sm:text-sm text-sogan-700 leading-relaxed">' + escapeHtml(item.desc) + '</p>' +
+                  '</div>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join('');
+        }
+
+        // Render Kartu Rangkaian Acara (2 Kolom Simetris: Akad Nikah & Resepsi)
+        var eventsGrid = document.getElementById('events-grid');
+        if (eventsGrid) {
+          eventsGrid.innerHTML = WEDDING_CONFIG.events.map(function (ev) {
+            var swatchesHtml = (ev.swatches || []).map(function (hex) {
+              return '<span class="w-4 h-4 rounded-full border border-prasojo/45 shadow-sm" style="background:' + escapeHtml(hex) + '" title="' + escapeHtml(hex) + '"></span>';
+            }).join('');
+
+            return (
+              '<article class="reveal-item glass-sogan relative rounded-t-[170px] rounded-b-3xl px-6 sm:px-8 pt-10 pb-8 text-center flex flex-col justify-between overflow-hidden">' +
+                '<div class="pointer-events-none absolute inset-2.5 rounded-t-[162px] rounded-b-[20px] border border-prasojo/25"></div>' +
+                '<div class="relative z-10">' +
+                  '<div class="w-16 h-16 mx-auto rounded-full bg-sogan-950/80 border border-prasojo/45 flex items-center justify-center mb-4">' +
+                    getEventIconSvg(ev.iconType) +
+                  '</div>' +
+                  '<span class="inline-block text-[10px] uppercase tracking-[0.3em] text-prasojo-light/90 mb-1">' + escapeHtml(ev.badge) + '</span>' +
+                  '<h4 class="font-editorial text-3xl sm:text-4xl font-semibold text-gold-foil leading-tight">' + escapeHtml(ev.title) + '</h4>' +
+                  '<p class="font-script text-2xl text-prasojo-light/85 mb-5">' + escapeHtml(ev.subtitle) + '</p>' +
+
+                  '<div class="space-y-3 border-y border-prasojo/25 py-5 mb-5">' +
+                    '<div>' +
+                      '<p class="font-editorial text-xl font-semibold text-ivory-50">' + escapeHtml(ev.gregorian) + '</p>' +
+                      '<p class="text-[11px] uppercase tracking-[0.18em] text-prasojo-light mt-0.5">' + escapeHtml(ev.weton) + '</p>' +
+                    '</div>' +
+                    '<p class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-prasojo/15 border border-prasojo/30 text-xs font-semibold text-prasojo-bright">' +
+                      '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' +
+                      '<span>' + escapeHtml(ev.time) + '</span>' +
+                    '</p>' +
+                    '<div class="pt-1">' +
+                      '<p class="text-sm font-semibold text-ivory-50">' + escapeHtml(ev.venue) + '</p>' +
+                      '<p class="text-xs text-ivory-200/75 leading-relaxed mt-1">' + escapeHtml(ev.address) + '</p>' +
+                    '</div>' +
+                  '</div>' +
+
+                  '<div class="mb-6">' +
+                    '<p class="text-[10px] uppercase tracking-[0.24em] text-ivory-200/60 mb-1.5">Saran Busana / Dresscode</p>' +
+                    '<p class="text-xs text-prasojo-light font-medium mb-2.5">' + escapeHtml(ev.dresscode) + '</p>' +
+                    '<div class="flex items-center justify-center gap-2">' + swatchesHtml + '</div>' +
+                  '</div>' +
+                '</div>' +
+
+                '<div class="relative z-10">' +
+                  '<a href="' + escapeHtml(ev.mapsUrl) + '" target="_blank" rel="noopener noreferrer" ' +
+                    'class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gold-foil text-sogan-950 font-semibold text-xs uppercase tracking-[0.16em] hover:brightness-110 active:scale-95 transition-all">' +
+                    '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>' +
+                    '<span>Buka Google Maps</span>' +
+                  '</a>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join('');
+        }
+
+        // Render Galeri Masonry Editorial
+        var galleryGrid = document.getElementById('gallery-grid');
+        if (galleryGrid) {
+          galleryGrid.innerHTML = WEDDING_CONFIG.gallery.map(function (photo, idx) {
+            var frameShape = photo.arched ? 'rounded-t-[130px] rounded-b-2xl' : 'rounded-2xl';
+            return (
+              '<figure class="reveal-item editorial-masonry-item group relative overflow-hidden cursor-pointer border border-prasojo/35 bg-sogan-900 shadow-lg ' + frameShape + '" data-gallery-idx="' + idx + '">' +
+                '<img src="' + escapeHtml(photo.url) + '" alt="' + escapeHtml(photo.caption) + '" loading="lazy" ' +
+                  'onerror="this.onerror=null;this.src=\'https://placehold.co/600x800/2A1A12/F5E29A?text=Galeri+Prewedding\';" ' +
+                  'class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" />' +
+                '<figcaption class="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-sogan-950/90 via-sogan-950/45 to-transparent opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300">' +
+                  '<p class="text-[11px] sm:text-xs text-prasojo-bright font-medium tracking-wide">' + escapeHtml(photo.caption) + '</p>' +
+                '</figcaption>' +
+              '</figure>'
+            );
+          }).join('');
+        }
+
+        // Render Kartu Rekening / Amplop Digital Logam Emas
+        var bankGrid = document.getElementById('bank-cards-grid');
+        if (bankGrid) {
+          bankGrid.innerHTML = WEDDING_CONFIG.banks.map(function (bank) {
+            return (
+              '<div class="reveal-item royal-atm-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[215px]">' +
+                '<div class="relative z-10 flex items-start justify-between gap-3 mb-6">' +
+                  '<div>' +
+                    '<p class="text-[10px] uppercase tracking-[0.26em] text-prasojo-light/80">' + escapeHtml(bank.type) + '</p>' +
+                    '<h4 class="font-editorial text-2xl font-semibold text-gold-foil mt-0.5">' + escapeHtml(bank.bankName) + '</h4>' +
+                  '</div>' +
+                  '<div class="w-11 h-8 rounded-lg bg-gradient-to-br from-prasojo-bright via-prasojo to-prasojo-dark opacity-90 border border-ivory-50/40 shrink-0"></div>' +
+                '</div>' +
+                '<div class="relative z-10 mb-5">' +
+                  '<p class="font-mono text-xl sm:text-2xl tracking-[0.14em] text-ivory-50 font-semibold">' + escapeHtml(bank.displayNumber) + '</p>' +
+                  '<p class="text-xs text-ivory-200/80 mt-1">a.n. ' + escapeHtml(bank.accountHolder) + '</p>' +
+                '</div>' +
+                '<div class="relative z-10">' +
+                  '<button type="button" data-copy-account="' + escapeHtml(bank.accountNumber) + '" ' +
+                    'class="copy-account-btn w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gold-foil text-sogan-950 font-semibold text-xs uppercase tracking-[0.16em] hover:brightness-110 active:scale-95 transition-all cursor-pointer">' +
+                    '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>' +
+                    '<span>Salin Nomor Rekening</span>' +
+                  '</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        // Kado Fisik
+        setText('gift-recipient', WEDDING_CONFIG.gift.recipient);
+        setText('gift-address', WEDDING_CONFIG.gift.address);
+
+        // Render Accordion FAQ Editorial
+        var faqList = document.getElementById('faq-accordion-list');
+        if (faqList) {
+          faqList.innerHTML = WEDDING_CONFIG.faqs.map(function (faq, idx) {
+            return (
+              '<div class="faq-item">' +
+                '<button type="button" class="faq-trigger w-full py-6 flex items-center justify-between gap-6 text-left cursor-pointer group" aria-expanded="false" aria-controls="faq-panel-' + idx + '">' +
+                  '<span class="text-sm sm:text-base font-medium text-keraton-maroon group-hover:text-sogan-900 transition-colors leading-snug">' + escapeHtml(faq.question) + '</span>' +
+                  '<span class="faq-plus-icon w-7 h-7 rounded-full flex items-center justify-center text-keraton-maroon shrink-0">' +
+                    '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>' +
+                  '</span>' +
+                '</button>' +
+                '<div id="faq-panel-' + idx + '" class="faq-answer-grid">' +
+                  '<div class="faq-answer-inner">' +
+                    '<p class="pb-6 pr-8 text-xs sm:text-sm text-sogan-700/90 leading-relaxed">' + escapeHtml(faq.answer) + '</p>' +
+                  '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        // Turut Mengundang
+        var coHostsList = document.getElementById('co-hosts-list');
+        if (coHostsList) {
+          coHostsList.innerHTML = WEDDING_CONFIG.coHosts.map(function (host) {
+            return '<p class="py-0.5">' + escapeHtml(host) + '</p>';
+          }).join('');
+        }
+      }
+
+      /* ======================================================================
+         4. KANVAS PARTIKEL HERO (KUNANG-KUNANG EMAS & KELOPAK MELATI)
+         ====================================================================== */
+      function initHeroParticles() {
+        var canvas = document.getElementById('hero-particles');
+        var heroSection = document.getElementById('beranda');
+        if (!canvas || !canvas.getContext || !heroSection) return;
+
+        var ctx = canvas.getContext('2d');
+        var particles = [];
+        var width = 0;
+        var height = 0;
+        var isHeroVisible = true;
+        var rafId = null;
+
+        function resizeCanvas() {
+          var rect = heroSection.getBoundingClientRect();
+          width = Math.max(300, Math.floor(rect.width));
+          height = Math.max(400, Math.floor(rect.height));
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = width * dpr;
+          canvas.height = height * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          var count = width < 640 ? 22 : 36;
+          particles = [];
+          for (var i = 0; i < count; i++) {
+            particles.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              r: 1.2 + Math.random() * 2.6,
+              vx: (Math.random() - 0.5) * 0.28,
+              vy: -0.18 - Math.random() * 0.38,
+              alpha: 0.25 + Math.random() * 0.55,
+              phase: Math.random() * Math.PI * 2,
+              isPetal: Math.random() > 0.68
+            });
+          }
+        }
+
+        function drawFrame() {
+          if (!isHeroVisible) {
+            rafId = null;
+            return;
+          }
+          ctx.clearRect(0, 0, width, height);
+
+          for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            p.phase += 0.02;
+            p.x += p.vx + Math.sin(p.phase) * 0.22;
+            p.y += p.vy;
+
+            if (p.y < -12) {
+              p.y = height + 10;
+              p.x = Math.random() * width;
+            }
+            if (p.x < -12) p.x = width + 10;
+            if (p.x > width + 12) p.x = -10;
+
+            var flicker = p.alpha * (0.65 + 0.35 * Math.sin(p.phase * 1.4));
+            ctx.save();
+            ctx.globalAlpha = flicker;
+
+            if (p.isPetal) {
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.phase);
+              ctx.fillStyle = '#FAF3E0';
+              ctx.beginPath();
+              ctx.ellipse(0, 0, p.r * 1.5, p.r * 0.8, 0, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillStyle = '#F5E29A';
+              ctx.shadowColor = '#D4AF37';
+              ctx.shadowBlur = 8;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+
+          rafId = window.requestAnimationFrame(drawFrame);
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            isHeroVisible = entries[0] && entries[0].isIntersecting;
+            if (isHeroVisible && !rafId) {
+              rafId = window.requestAnimationFrame(drawFrame);
+            }
+          }, { threshold: 0.05 });
+          io.observe(heroSection);
+        }
+
+        rafId = window.requestAnimationFrame(drawFrame);
+      }
+
+      /* ======================================================================
+         5. SISTEM AUDIO GENDING JAWA (FADE-IN 2 DETIK + AUTO-PAUSE TAB)
+         ====================================================================== */
+      var audioEl = document.getElementById('bg-music');
+      var musicBtn = document.getElementById('music-toggle-btn');
+      var gongDisc = document.getElementById('gong-disc');
+      var soundwaveBars = document.getElementById('soundwave-bars');
+      var musicStatusLabel = document.getElementById('music-status-label');
+      var isMusicPlaying = false;
+      var wasPlayingBeforeHide = false;
+      var fadeInterval = null;
+
+      function updateMusicUI(playing) {
+        isMusicPlaying = playing;
+        if (gongDisc) gongDisc.classList.toggle('gong-spinning', playing);
+        if (soundwaveBars) soundwaveBars.classList.toggle('is-playing', playing);
+        if (musicStatusLabel) musicStatusLabel.textContent = playing ? 'Gending' : 'Jeda';
+      }
+
+      function playMusicWithFadeIn() {
+        if (!audioEl || !WEDDING_CONFIG.musicUrl) return;
+        if (!audioEl.src) {
+          audioEl.src = WEDDING_CONFIG.musicUrl;
+        }
+        if (fadeInterval) clearInterval(fadeInterval);
+
+        audioEl.volume = 0;
+        var playPromise = audioEl.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.then(function () {
+            updateMusicUI(true);
+            var targetVol = 0.65;
+            var step = targetVol / 40; // 40 langkah x 50ms = 2000ms (2 detik)
+            fadeInterval = setInterval(function () {
+              if (audioEl.paused) {
+                clearInterval(fadeInterval);
+                return;
+              }
+              var nextVol = Math.min(targetVol, audioEl.volume + step);
+              audioEl.volume = nextVol;
+              if (nextVol >= targetVol) clearInterval(fadeInterval);
+            }, 50);
+          }).catch(function () {
+            updateMusicUI(false);
+          });
+        }
+      }
+
+      function pauseMusic() {
+        if (fadeInterval) clearInterval(fadeInterval);
+        if (audioEl && !audioEl.paused) {
+          audioEl.pause();
+        }
+        updateMusicUI(false);
+      }
+
+      function initAudioController() {
+        if (musicBtn) {
+          musicBtn.addEventListener('click', function () {
+            if (isMusicPlaying) {
+              pauseMusic();
+            } else {
+              playMusicWithFadeIn();
+            }
+          });
+        }
+
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'hidden') {
+            wasPlayingBeforeHide = isMusicPlaying;
+            if (isMusicPlaying) pauseMusic();
+          } else if (document.visibilityState === 'visible') {
+            if (wasPlayingBeforeHide && isCoverOpen) {
+              playMusicWithFadeIn();
+            }
+          }
+        });
+      }
+
+      /* ======================================================================
+         6. SMOOTH SCROLL (LENIS + GSAP TICKER) & ANIMASI EDITORIAL
+         ====================================================================== */
+      function initSmoothScrollAndAnimations() {
+        var progressBar = document.getElementById('scroll-progress-bar');
+
+        function updateProgressBar() {
+          if (!progressBar) return;
+          var docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          var ratio = Math.min(1, Math.max(0, window.scrollY / docHeight));
+          progressBar.style.transform = 'scaleX(' + ratio + ')';
+        }
+
+        window.addEventListener('scroll', updateProgressBar, { passive: true });
+        updateProgressBar();
+
+        // Inisialisasi Lenis Smooth Scroll yang terintegrasi ke GSAP Ticker
+        if (typeof window.Lenis === 'function') {
+          try {
+            lenisInstance = new window.Lenis({
+              lerp: 0.08,
+              smoothWheel: true,
+              syncTouch: true,
+              touchMultiplier: 1.35
+            });
+
+            if (document.body.classList.contains('cover-locked')) {
+              lenisInstance.stop();
+            }
+
+            lenisInstance.on('scroll', function () {
+              updateProgressBar();
+              if (window.ScrollTrigger) window.ScrollTrigger.update();
+            });
+
+            if (window.gsap && window.gsap.ticker) {
+              window.gsap.ticker.add(function (time) {
+                if (lenisInstance) lenisInstance.raf(time * 1000);
+              });
+              window.gsap.ticker.lagSmoothing(0);
+            } else {
+              (function raf(t) {
+                if (lenisInstance) lenisInstance.raf(t);
+                window.requestAnimationFrame(raf);
+              })(0);
+            }
+          } catch (err) {
+            lenisInstance = null;
+          }
+        }
+
+        // Navigasi anchor mulus untuk tombol menu & link FAQ
+        document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+          anchor.addEventListener('click', function (e) {
+            var targetId = anchor.getAttribute('href');
+            if (!targetId || targetId === '#') return;
+            var targetEl = document.querySelector(targetId);
+            if (!targetEl) return;
+
+            e.preventDefault();
+            if (lenisInstance) {
+              lenisInstance.scrollTo(targetEl, { offset: -12, duration: 1.1 });
+            } else {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+
+        // GSAP + ScrollTrigger
+        if (window.gsap && window.ScrollTrigger) {
+          window.gsap.registerPlugin(window.ScrollTrigger);
+
+          // Parallax multi-layer Hero
+          window.gsap.to('.parallax-sky', {
+            yPercent: 18,
+            ease: 'none',
+            scrollTrigger: { trigger: '#beranda', start: 'top top', end: 'bottom top', scrub: true }
+          });
+          window.gsap.to('.parallax-far', {
+            yPercent: 28,
+            ease: 'none',
+            scrollTrigger: { trigger: '#beranda', start: 'top top', end: 'bottom top', scrub: true }
+          });
+          window.gsap.to('.parallax-near', {
+            yPercent: -10,
+            ease: 'none',
+            scrollTrigger: { trigger: '#beranda', start: 'top top', end: 'bottom top', scrub: true }
+          });
+
+          // Reveal halus tiap elemen
+          document.querySelectorAll('.reveal-item').forEach(function (el) {
+            window.gsap.fromTo(
+              el,
+              { y: 30, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.85,
+                ease: 'power3.out',
+                scrollTrigger: {
+                  trigger: el,
+                  start: 'top 87%',
+                  once: true
+                }
+              }
+            );
+          });
+
+          // Garis Timeline Kisah Cinta yang tergambar otomatis mengikuti scroll
+          var timelineLine = document.getElementById('timeline-progress-line');
+          var timelineWrap = document.getElementById('timeline-wrapper');
+          if (timelineLine && timelineWrap) {
+            window.gsap.to(timelineLine, {
+              height: '100%',
+              ease: 'none',
+              scrollTrigger: {
+                trigger: timelineWrap,
+                start: 'top 65%',
+                end: 'bottom 65%',
+                scrub: 0.4
+              }
+            });
+          }
+
+          // Medali Kawung menyala saat fase kisah masuk viewport
+          document.querySelectorAll('.kawung-node').forEach(function (node) {
+            window.ScrollTrigger.create({
+              trigger: node,
+              start: 'top 66%',
+              onEnter: function () { node.classList.add('is-active'); },
+              onLeaveBack: function () { node.classList.remove('is-active'); }
+            });
+          });
+        }
+      }
+
+      /* ======================================================================
+         7. SAMPUL PEMBUKA GEBYOK & HITUNG MUNDUR REAL-TIME
+         ====================================================================== */
+      function initCoverReveal() {
+        var openBtn = document.getElementById('open-invitation-btn');
+        var bottomNav = document.getElementById('bottom-nav');
+        if (!openBtn || !coverOverlay) return;
+
+        openBtn.addEventListener('click', function () {
+          isCoverOpen = true;
+          coverOverlay.classList.add('is-opening');
+
+          // Mulai Gending Jawa dengan fade-in tepat saat tombol diklik
+          playMusicWithFadeIn();
+
+          // Tampilkan kontrol musik melayang & bottom nav
+          if (musicBtn) {
+            musicBtn.classList.remove('hidden');
+            musicBtn.classList.add('flex');
+          }
+          if (bottomNav) {
+            bottomNav.classList.remove('hidden');
+          }
+
+          setTimeout(function () {
+            document.body.classList.remove('cover-locked');
+            if (lenisInstance) lenisInstance.start();
+            coverOverlay.style.opacity = '0';
+            coverOverlay.style.visibility = 'hidden';
+
+            if (window.gsap) {
+              window.gsap.fromTo(
+                '.hero-stagger',
+                { y: 26, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.9, stagger: 0.12, ease: 'power3.out' }
+              );
+              if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+            }
+
+            setTimeout(function () {
+              coverOverlay.style.display = 'none';
+            }, 900);
+          }, 680);
+        });
+      }
+
+      function startCountdown() {
+        var targetTime = new Date(WEDDING_CONFIG.eventDateISO).getTime();
+        var daysEl = document.getElementById('cd-days');
+        var hoursEl = document.getElementById('cd-hours');
+        var minsEl = document.getElementById('cd-minutes');
+        var secsEl = document.getElementById('cd-seconds');
+        var faqInlineEl = document.getElementById('faq-inline-countdown');
+
+        function pad(n) {
+          return n < 10 ? '0' + n : String(n);
+        }
+
+        function tick() {
+          var now = Date.now();
+          var diff = Math.max(0, targetTime - now);
+          var d = Math.floor(diff / (1000 * 60 * 60 * 24));
+          var h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+          var m = Math.floor((diff / (1000 * 60)) % 60);
+          var s = Math.floor((diff / 1000) % 60);
+
+          if (daysEl) daysEl.textContent = pad(d);
+          if (hoursEl) hoursEl.textContent = pad(h);
+          if (minsEl) minsEl.textContent = pad(m);
+          if (secsEl) secsEl.textContent = pad(s);
+          if (faqInlineEl) faqInlineEl.textContent = pad(d) + ':' + pad(h) + ':' + pad(m) + ':' + pad(s);
+        }
+
+        tick();
+        setInterval(tick, 1000);
+      }
+
+      /* ======================================================================
+         8. LIGHTBOX GALERI, ACCORDION FAQ & SALIN REKENING/ALAMAT
+         ====================================================================== */
+      var currentLightboxIdx = 0;
+      var lbModal = document.getElementById('lightbox-modal');
+      var lbImg = document.getElementById('lightbox-img');
+      var lbCaption = document.getElementById('lightbox-caption');
+
+      function openLightbox(idx) {
+        if (!lbModal || !WEDDING_CONFIG.gallery.length) return;
+        currentLightboxIdx = (idx + WEDDING_CONFIG.gallery.length) % WEDDING_CONFIG.gallery.length;
+        var item = WEDDING_CONFIG.gallery[currentLightboxIdx];
+        if (lbImg) lbImg.src = item.url;
+        if (lbCaption) lbCaption.textContent = item.caption + ' (' + (currentLightboxIdx + 1) + '/' + WEDDING_CONFIG.gallery.length + ')';
+        lbModal.classList.remove('hidden');
+        lbModal.classList.add('flex');
+      }
+
+      function closeLightbox() {
+        if (!lbModal) return;
+        lbModal.classList.add('hidden');
+        lbModal.classList.remove('flex');
+      }
+
+      function initInteractiveModules() {
+        // Klik foto galeri
+        var galleryGrid = document.getElementById('gallery-grid');
+        if (galleryGrid) {
+          galleryGrid.addEventListener('click', function (e) {
+            var fig = e.target.closest('[data-gallery-idx]');
+            if (fig) openLightbox(parseInt(fig.getAttribute('data-gallery-idx'), 10) || 0);
+          });
+        }
+
+        var lbClose = document.getElementById('lightbox-close');
+        var lbPrev = document.getElementById('lightbox-prev');
+        var lbNext = document.getElementById('lightbox-next');
+        if (lbClose) lbClose.addEventListener('click', closeLightbox);
+        if (lbPrev) lbPrev.addEventListener('click', function () { openLightbox(currentLightboxIdx - 1); });
+        if (lbNext) lbNext.addEventListener('click', function () { openLightbox(currentLightboxIdx + 1); });
+
+        if (lbModal) {
+          lbModal.addEventListener('click', function (e) {
+            if (e.target === lbModal) closeLightbox();
+          });
+
+          // Geser sentuh (touch swipe) di Lightbox
+          var touchStartX = 0;
+          lbModal.addEventListener('touchstart', function (e) {
+            touchStartX = e.changedTouches[0].clientX;
+          }, { passive: true });
+          lbModal.addEventListener('touchend', function (e) {
+            var deltaX = e.changedTouches[0].clientX - touchStartX;
+            if (Math.abs(deltaX) > 45) {
+              openLightbox(deltaX > 0 ? currentLightboxIdx - 1 : currentLightboxIdx + 1);
+            }
+          }, { passive: true });
+        }
+
+        document.addEventListener('keydown', function (e) {
+          if (!lbModal || lbModal.classList.contains('hidden')) return;
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') openLightbox(currentLightboxIdx - 1);
+          if (e.key === 'ArrowRight') openLightbox(currentLightboxIdx + 1);
+        });
+
+        // Salin nomor rekening & alamat kado
+        document.addEventListener('click', function (e) {
+          var accBtn = e.target.closest('.copy-account-btn');
+          if (accBtn) {
+            var accNum = accBtn.getAttribute('data-copy-account');
+            copyToClipboard(accNum, 'Nomor rekening berhasil disalin');
+          }
+        });
+
+        var copyAddressBtn = document.getElementById('copy-address-btn');
+        if (copyAddressBtn) {
+          copyAddressBtn.addEventListener('click', function () {
+            copyToClipboard(
+              WEDDING_CONFIG.gift.recipient + ' — ' + WEDDING_CONFIG.gift.address,
+              'Alamat pengiriman kado berhasil disalin'
+            );
+          });
+        }
+
+        // Accordion FAQ
+        var faqList = document.getElementById('faq-accordion-list');
+        if (faqList) {
+          faqList.addEventListener('click', function (e) {
+            var btn = e.target.closest('.faq-trigger');
+            if (!btn) return;
+            var item = btn.closest('.faq-item');
+            if (!item) return;
+
+            var isOpening = !item.classList.contains('is-open');
+            faqList.querySelectorAll('.faq-item.is-open').forEach(function (opened) {
+              if (opened !== item) {
+                opened.classList.remove('is-open');
+                var openedBtn = opened.querySelector('.faq-trigger');
+                if (openedBtn) openedBtn.setAttribute('aria-expanded', 'false');
+              }
+            });
+
+            item.classList.toggle('is-open', isOpening);
+            btn.setAttribute('aria-expanded', isOpening ? 'true' : 'false');
+
+            if (window.ScrollTrigger) {
+              setTimeout(function () { window.ScrollTrigger.refresh(); }, 430);
+            }
+          });
+        }
+      }
+
+      /* ======================================================================
+         9. RSVP & BUKU TAMU (2 ARAH GOOGLE SHEETS + FALLBACK PREVIEW LOKAL)
+         ====================================================================== */
+      var LOCAL_STORAGE_KEY = 'pawiwahan_ageng_wishes_v1';
+
+      function hasGasBackend() {
+        return typeof window.google !== 'undefined' &&
+          window.google.script &&
+          window.google.script.run;
+      }
+
+      function computeLocalStats(wishes) {
+        var stats = { hadir: 0, tidakHadir: 0, ragu: 0, totalTamu: 0 };
+        wishes.forEach(function (w) {
+          if (w.kehadiran === 'Hadir') {
+            stats.hadir += 1;
+            stats.totalTamu += parseInt(w.jumlahTamu, 10) || 1;
+          } else if (w.kehadiran === 'Tidak Hadir') {
+            stats.tidakHadir += 1;
+          } else {
+            stats.ragu += 1;
+          }
+        });
+        return stats;
+      }
+
+      function loadLocalWishes() {
+        try {
+          var saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+          if (saved) {
+            var parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length) return parsed;
+          }
+        } catch (e) {}
+        return WEDDING_CONFIG.demoWishes.slice();
+      }
+
+      function renderWishes(wishes, stats) {
+        var listEl = document.getElementById('wishes-list');
+        var badgeEl = document.getElementById('wishes-total-badge');
+        var statHadir = document.getElementById('stat-hadir');
+        var statRagu = document.getElementById('stat-ragu');
+        var statTidak = document.getElementById('stat-tidak');
+
+        var safeWishes = Array.isArray(wishes) ? wishes : [];
+        var safeStats = stats || computeLocalStats(safeWishes);
+
+        if (statHadir) statHadir.textContent = safeStats.hadir || 0;
+        if (statRagu) statRagu.textContent = safeStats.ragu || 0;
+        if (statTidak) statTidak.textContent = safeStats.tidakHadir || 0;
+        if (badgeEl) badgeEl.textContent = safeWishes.length + ' Ucapan';
+
+        if (!listEl) return;
+
+        if (!safeWishes.length) {
+          listEl.innerHTML =
+            '<div class="text-center py-10 text-ivory-200/60 text-xs sm:text-sm">' +
+              'Jadilah yang pertama menuliskan doa restu untuk kedua mempelai.' +
+            '</div>';
+          return;
+        }
+
+        listEl.innerHTML = safeWishes.map(function (w) {
+          var badgeClass = 'bg-emerald-900/70 text-emerald-200 border-emerald-500/40';
+          if (w.kehadiran === 'Tidak Hadir') {
+            badgeClass = 'bg-keraton-maroon/70 text-rose-100 border-rose-400/35';
+          } else if (w.kehadiran === 'Masih Ragu') {
+            badgeClass = 'bg-amber-900/60 text-prasojo-bright border-prasojo/45';
+          }
+
+          var initials = String(w.nama || 'T').trim().charAt(0).toUpperCase();
+
+          return (
+            '<article class="rounded-2xl bg-sogan-950/65 border border-prasojo/25 p-4 sm:p-5">' +
+              '<div class="flex items-start justify-between gap-3 mb-2.5">' +
+                '<div class="flex items-center gap-3 min-w-0">' +
+                  '<span class="w-9 h-9 rounded-full bg-prasojo/20 border border-prasojo/45 text-prasojo-bright font-editorial text-lg font-bold flex items-center justify-center shrink-0">' +
+                    escapeHtml(initials) +
+                  '</span>' +
+                  '<div class="min-w-0">' +
+                    '<h5 class="text-sm font-semibold text-ivory-50 truncate">' + escapeHtml(w.nama) + '</h5>' +
+                    '<p class="text-[11px] text-ivory-200/55">' + escapeHtml(formatRelativeTime(w.timestamp)) + ' · ' + escapeHtml(w.jumlahTamu || 1) + ' Tamu</p>' +
+                  '</div>' +
+                '</div>' +
+                '<span class="shrink-0 text-[10px] font-semibold px-2.5 py-1 rounded-full border ' + badgeClass + '">' +
+                  escapeHtml(w.kehadiran || 'Hadir') +
+                '</span>' +
+              '</div>' +
+              '<p class="text-xs sm:text-sm text-ivory-200/90 leading-relaxed pl-12">' + escapeHtml(w.ucapan) + '</p>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function fetchWishes() {
+        if (hasGasBackend()) {
+          window.google.script.run
+            .withSuccessHandler(function (res) {
+              if (res && res.success) {
+                renderWishes(res.wishes, res.stats);
+              } else {
+                var fallback = loadLocalWishes();
+                renderWishes(fallback, computeLocalStats(fallback));
+              }
+            })
+            .withFailureHandler(function () {
+              var fallback = loadLocalWishes();
+              renderWishes(fallback, computeLocalStats(fallback));
+            })
+            .getWishes();
+        } else {
+          var local = loadLocalWishes();
+          renderWishes(local, computeLocalStats(local));
+        }
+      }
+
+      function initRsvpForm() {
+        var form = document.getElementById('rsvp-form');
+        var submitBtn = document.getElementById('rsvp-submit-btn');
+        if (!form || !submitBtn) return;
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          var nama = (document.getElementById('rsvp-name').value || '').trim();
+          var jumlahTamu = parseInt(document.getElementById('rsvp-count').value, 10) || 1;
+          var kehadiran = document.getElementById('rsvp-status').value || 'Hadir';
+          var ucapan = (document.getElementById('rsvp-wish').value || '').trim();
+
+          if (nama.length < 2) {
+            showToast('Mohon tuliskan nama lengkap Anda terlebih dahulu');
+            return;
+          }
+          if (ucapan.length < 3) {
+            showToast('Mohon tuliskan ucapan atau doa restu Anda');
+            return;
+          }
+
+          var payload = {
+            nama: nama,
+            jumlahTamu: jumlahTamu,
+            kehadiran: kehadiran,
+            ucapan: ucapan
+          };
+
+          var originalBtnHtml = submitBtn.innerHTML;
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span>Menyimpan Doa Restu...</span>';
+
+          if (hasGasBackend()) {
+            window.google.script.run
+              .withSuccessHandler(function (res) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHtml;
+                if (res && res.success) {
+                  renderWishes(res.wishes, res.stats);
+                  document.getElementById('rsvp-wish').value = '';
+                  showToast(res.message || 'Matur nuwun! Doa restu Anda tersimpan.');
+                } else {
+                  showToast((res && res.message) || 'Gagal menyimpan ucapan.');
+                }
+              })
+              .withFailureHandler(function () {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHtml;
+                showToast('Koneksi terganggu. Silakan coba kirim kembali.');
+              })
+              .submitRSVP(payload);
+          } else {
+            // Mode preview browser lokal
+            setTimeout(function () {
+              var current = loadLocalWishes();
+              current.unshift({
+                timestamp: new Date().toISOString(),
+                nama: nama,
+                jumlahTamu: jumlahTamu,
+                kehadiran: kehadiran,
+                ucapan: ucapan
+              });
+              try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(current));
+              } catch (err) {}
+
+              renderWishes(current, computeLocalStats(current));
+              document.getElementById('rsvp-wish').value = '';
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = originalBtnHtml;
+              showToast('Matur nuwun! Konfirmasi & doa restu Anda telah ditambahkan.');
+            }, 420);
+          }
+        });
+      }
+
+      /* ======================================================================
+         10. GENERATOR LINK & NAMA TAMU (PER UNDANGAN)
+         ====================================================================== */
+      function initGuestLinkGenerator() {
+        var modal = document.getElementById('guest-generator-modal');
+        var openBtn = document.getElementById('open-guest-generator-btn');
+        var closeBtn = document.getElementById('close-guest-generator-btn');
+        var nameInput = document.getElementById('gen-guest-input');
+        var urlOutput = document.getElementById('gen-url-output');
+        var waPreview = document.getElementById('gen-wa-preview');
+        var copyLinkBtn = document.getElementById('gen-copy-link-btn');
+        var copyWaBtn = document.getElementById('gen-copy-wa-btn');
+        var sendWaBtn = document.getElementById('gen-send-wa-btn');
+        var previewCoverBtn = document.getElementById('gen-preview-cover-btn');
+
+        if (!modal || !openBtn) return;
+
+        function getBaseUrl() {
+          if (WEDDING_CONFIG.invitationBaseUrl && WEDDING_CONFIG.invitationBaseUrl.trim() !== '') {
+            return WEDDING_CONFIG.invitationBaseUrl.trim().split('?')[0];
+          }
+          try {
+            return window.location.origin + window.location.pathname;
+          } catch (e) {
+            return 'https://undangan-anda.example.com/';
+          }
+        }
+
+        function updateGeneratorOutputs() {
+          var rawName = (nameInput.value || '').trim();
+          var guestLabel = rawName || 'Bapak/Ibu/Saudara/i';
+          var encoded = encodeURIComponent(guestLabel).replace(/%20/g, '+');
+          var fullLink = getBaseUrl() + '?to=' + encoded;
+
+          var couple = WEDDING_CONFIG.groom.shortName + ' & ' + WEDDING_CONFIG.bride.shortName;
+          var waMessage =
+            'Kepada Yth.\n' +
+            'Bapak/Ibu/Saudara/i *' + guestLabel + '*\n\n' +
+            'Assalamu’alaikum Warahmatullahi Wabarakatuh.\n' +
+            'Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:\n\n' +
+            '*' + couple + '*\n' +
+            WEDDING_CONFIG.dateGregorian + '\n\n' +
+            'Info lengkap acara & konfirmasi kehadiran dapat dibuka melalui tautan berikut:\n' +
+            fullLink + '\n\n' +
+            'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n' +
+            'Matur nuwun.\n' +
+            'Wassalamu’alaikum Warahmatullahi Wabarakatuh.';
+
+          urlOutput.value = fullLink;
+          waPreview.value = waMessage;
+          sendWaBtn.href = 'https://wa.me/?text=' + encodeURIComponent(waMessage);
+        }
+
+        function openModal() {
+          var currentDisplay = (document.getElementById('guest-name-display').textContent || '').trim();
+          if (!nameInput.value && currentDisplay && currentDisplay !== 'Tamu Undangan') {
+            nameInput.value = currentDisplay;
+          }
+          updateGeneratorOutputs();
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          setTimeout(function () { nameInput.focus(); }, 100);
+        }
+
+        function closeModal() {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+
+        openBtn.addEventListener('click', openModal);
+        closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+        nameInput.addEventListener('input', updateGeneratorOutputs);
+
+        copyLinkBtn.addEventListener('click', function () {
+          copyToClipboard(urlOutput.value, 'Link undangan tamu berhasil disalin');
+        });
+
+        copyWaBtn.addEventListener('click', function () {
+          copyToClipboard(waPreview.value, 'Pesan WhatsApp undangan berhasil disalin');
+        });
+
+        previewCoverBtn.addEventListener('click', function () {
+          var customName = (nameInput.value || '').trim() || WEDDING_CONFIG.defaultGuestName;
+          applyGuestNameToUI(customName);
+          closeModal();
+
+          // Tampilkan kembali sampul awal agar langsung terlihat hasil nama tamunya
+          isCoverOpen = false;
+          if (coverOverlay) {
+            coverOverlay.style.display = 'flex';
+            coverOverlay.style.visibility = 'visible';
+            coverOverlay.style.opacity = '1';
+            coverOverlay.classList.remove('is-opening');
+          }
+          document.body.classList.add('cover-locked');
+          if (lenisInstance) lenisInstance.stop();
+          window.scrollTo(0, 0);
+          showToast('Menampilkan sampul untuk: ' + customName);
+        });
+      }
+
+      /* ======================================================================
+         11. NAVIGASI BAWAH (SCROLL SPY), PRELOADER FALLBACK & INISIALISASI
+         ====================================================================== */
+      function initBottomNavSpy() {
+        var navItems = document.querySelectorAll('.nav-pill-item');
+        var sectionIds = ['beranda', 'mempelai', 'acara', 'galeri', 'ucapan'];
+
+        if (!('IntersectionObserver' in window) || !navItems.length) return;
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var activeId = entry.target.id;
+            navItems.forEach(function (link) {
+              var isMatch = link.getAttribute('data-nav') === activeId;
+              link.classList.toggle('active', isMatch);
+            });
+          });
+        }, { rootMargin: '-38% 0px -48% 0px', threshold: 0.05 });
+
+        sectionIds.forEach(function (id) {
+          var sec = document.getElementById(id);
+          if (sec) observer.observe(sec);
+        });
+      }
+
+      var preloaderHidden = false;
+      function hidePreloader() {
+        if (preloaderHidden) return;
+        preloaderHidden = true;
+        var preloader = document.getElementById('preloader');
+        if (!preloader) return;
+        preloader.style.opacity = '0';
+        preloader.style.pointerEvents = 'none';
+        setTimeout(function () {
+          preloader.style.display = 'none';
+        }, 700);
+      }
+
+      // Timeout fallback 1.8 detik agar tidak pernah terjebak black screen bila CDN lambat
+      setTimeout(hidePreloader, 1800);
+
+      document.addEventListener('DOMContentLoaded', function () {
+        populateWeddingData();
+        resolveGuestName();
+        startCountdown();
+        initCoverReveal();
+        initAudioController();
+        initInteractiveModules();
+        initRsvpForm();
+        fetchWishes();
+        initGuestLinkGenerator();
+        initBottomNavSpy();
+      });
+
+      window.addEventListener('load', function () {
+        initHeroParticles();
+        initSmoothScrollAndAnimations();
+        hidePreloader();
+      });
+    })();
+  </script>
+</body>
+</html>
