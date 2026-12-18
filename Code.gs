@@ -21,7 +21,7 @@ var CONFIG = {
   // https://docs.google.com/spreadsheets/d/[SPREADSHEET_ID]/edit
   SPREADSHEET_ID: '16S4Fd_H_FJkbbH6-QDgA_ybEOJH5o53uq4Lzr6WuG0w',
   SHEET_NAME: 'RSVP_Ucapan',
-  PAGE_TITLE: 'Pawiwahan Ageng | Aditya & Yasmine — Undangan Pernikahan Adat Jawa',
+  PAGE_TITLE: 'Pawiwahan Ageng | Yana & Amri — Undangan Pernikahan Adat Jawa',
   MAX_WISHES_RETURNED: 200,
   // PIN rahasia untuk mengakses fitur Edit, Hapus, & Reset di /undangan/admin
   ADMIN_PIN: 'keraton2027'
