@@ -118,7 +118,7 @@
       overflow: hidden;
     }
 
-    /* Tekstur Kertas Halus Ringan (GPU-Friendly tanpa filter SVG berat saat scroll) */
+    /* Tekstur Kertas Halus Ringan (GPU-Friendly) */
     .paper-grain::after {
       content: "";
       position: fixed;
@@ -269,7 +269,7 @@
       animation: lanternGlow 3.6s ease-in-out infinite;
     }
 
-    /* Bingkai Lengkung Gapura Keraton (Pengganti Jharokha Arch) */
+    /* Bingkai Lengkung Gapura Keraton */
     .keraton-arch-frame {
       border-radius: 220px 220px 22px 22px;
       position: relative;
@@ -398,7 +398,7 @@
       }
     }
 
-    /* Accordion FAQ Editorial Halus (Grid Row Transition ala Framer) */
+    /* Accordion FAQ Editorial Halus */
     .faq-answer-grid {
       display: grid;
       grid-template-rows: 0fr;
@@ -465,7 +465,7 @@
        SECTION 1: SAMPUL PEMBUKA TEATRIKAL (GEBYOK SPLIT + SEGEL KERATON EMAS)
        ======================================================================== -->
   <section id="cover-overlay" class="fixed inset-0 z-[80] flex items-center justify-center overflow-hidden bg-sogan-950" aria-label="Sampul Undangan">
-    <!-- Daun Pintu Gebyok Kiri (Ukiran Jepara & Belahan Gunungan Emas) -->
+    <!-- Daun Pintu Gebyok Kiri -->
     <div class="gebyok-door-left absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-[#140B07] via-[#21130C] to-[#2B1910] border-r border-prasojo/45 overflow-hidden flex items-center justify-end shadow-[inset_-24px_0_50px_rgba(0,0,0,0.6)]">
       <div class="absolute inset-0 bg-batik-parang opacity-65"></div>
       <svg class="relative w-full h-full max-w-[460px] opacity-90" viewBox="0 0 360 900" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true">
@@ -486,7 +486,7 @@
       </svg>
     </div>
 
-    <!-- Daun Pintu Gebyok Kanan (Cermin Simetris) -->
+    <!-- Daun Pintu Gebyok Kanan -->
     <div class="gebyok-door-right absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-[#140B07] via-[#21130C] to-[#2B1910] border-l border-prasojo/45 overflow-hidden flex items-center justify-start shadow-[inset_24px_0_50px_rgba(0,0,0,0.6)]">
       <div class="absolute inset-0 bg-batik-parang opacity-65"></div>
       <svg class="relative w-full h-full max-w-[460px] opacity-90 -scale-x-100" viewBox="0 0 360 900" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true">
@@ -507,7 +507,7 @@
       </svg>
     </div>
 
-    <!-- Untaian Ronce Melati & Kantil Bergoyang di Atas Pintu Gebyok -->
+    <!-- Untaian Ronce Melati & Kantil -->
     <div class="sway-garland pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[380px] sm:w-[540px] z-10">
       <svg class="w-full h-auto" viewBox="0 0 540 120" fill="none" aria-hidden="true">
         <path d="M10 0 Q145 72 270 28 Q395 72 530 0" stroke="#D4AF37" stroke-width="1.4" stroke-opacity="0.8"/>
@@ -527,14 +527,14 @@
       </svg>
     </div>
 
-    <!-- Kartu Arched Sampul Utama dengan Segel Keraton Emas -->
+    <!-- Kartu Arched Sampul Utama -->
     <div class="cover-stage-card relative z-20 w-[90%] max-w-[410px] mx-auto text-center px-6 pt-10 pb-8 rounded-t-[200px] rounded-b-[28px] glass-sogan border border-prasojo/45">
       <div class="pointer-events-none absolute inset-2.5 rounded-t-[192px] rounded-b-[20px] border border-prasojo/25"></div>
 
       <p class="font-jawa text-prasojo-light text-lg sm:text-xl mb-1 tracking-wider">ꦯꦸꦒꦼꦁꦫꦮꦸꦃ</p>
       <p class="text-[10px] uppercase tracking-[0.36em] text-ivory-200/75 mb-4">Serat Pawiwahan Ageng</p>
 
-      <!-- Monogram Keraton Berbingkai Emas -->
+      <!-- Monogram Keraton -->
       <div class="relative mx-auto w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center mb-4">
         <svg class="absolute inset-0 w-full h-full" viewBox="0 0 140 140" fill="none" aria-hidden="true">
           <circle cx="70" cy="70" r="64" stroke="url(#crestGold)" stroke-width="1.2" stroke-dasharray="3 3"/>
@@ -558,7 +558,7 @@
         Minggu Pon · 15 Agustus 2027
       </p>
 
-      <!-- Kotak Nama Tamu Undangan Awal (Otomatis dari /undangan/lola atau ?to=Lola) -->
+      <!-- Kotak Nama Tamu Dinamis -->
       <div class="mb-6 px-5 py-3.5 rounded-2xl bg-sogan-950/80 border border-prasojo/35 shadow-inner">
         <p class="text-[10px] uppercase tracking-[0.24em] text-ivory-200/65 mb-1">Kepada Yth. Bapak/Ibu/Saudara/i</p>
         <p id="guest-name-display" class="font-editorial text-2xl sm:text-[26px] font-semibold text-prasojo-bright leading-snug break-words">
@@ -569,7 +569,7 @@
         </p>
       </div>
 
-      <!-- Tombol Segel Keraton Emas Interaktif (Wax Seal + Open CTA) -->
+      <!-- Tombol Segel Emas -->
       <button id="open-invitation-btn" type="button"
         class="wax-seal-btn group relative inline-flex items-center justify-center gap-3 pl-3 pr-7 py-2.5 rounded-full bg-gold-foil text-sogan-950 font-semibold text-xs sm:text-sm tracking-[0.16em] uppercase active:scale-95 transition-all duration-300 cursor-pointer">
         <span class="w-9 h-9 rounded-full bg-sogan-950/90 border border-prasojo-bright/70 text-prasojo-bright flex items-center justify-center shadow-inner transition-transform duration-500 group-hover:rotate-12">
@@ -967,7 +967,7 @@
     </section>
 
     <!-- ======================================================================
-         SECTION 7: RANGKAIAN ACARA (ROYAL INVITATION FOLIO CARDS)
+         SECTION 7: RANGKAIAN ACARA (AKAD NIKAH & RESEPSI PERNIKAHAN)
          ====================================================================== -->
     <section id="acara" class="relative py-24 sm:py-32 px-5 bg-sogan-900 text-ivory-100 overflow-hidden">
       <div class="absolute inset-0 bg-batik-truntum opacity-80 pointer-events-none"></div>
@@ -1048,7 +1048,7 @@
     </section>
 
     <!-- ======================================================================
-         SECTION 10: RSVP & BUKU TAMU (2 ARAH GOOGLE SHEETS)
+         SECTION 10: RSVP & BUKU TAMU (AUTOSAVE 2 ARAH GOOGLE SHEETS)
          ====================================================================== -->
     <section id="ucapan" class="relative py-24 sm:py-32 px-5 bg-ivory-100 text-sogan-900 overflow-hidden">
       <div class="absolute inset-0 bg-batik-sidomukti opacity-60 pointer-events-none"></div>
@@ -1129,11 +1129,11 @@
             <div class="flex items-center justify-between mb-5">
               <h4 class="font-editorial text-2xl sm:text-3xl font-semibold text-prasojo-light">Untaian Doa Tamu</h4>
               <span id="wishes-total-badge" class="text-[11px] px-3 py-1 rounded-full bg-prasojo/15 border border-prasojo/35 text-prasojo-light">
-                Memuat...
+                0 Ucapan
               </span>
             </div>
 
-            <div id="wishes-list" class="wishes-scroll space-y-3.5 max-h-[470px] overflow-y-auto pr-1"></div>
+            <div id="wishes-list" data-lenis-prevent class="wishes-scroll space-y-3.5 max-h-[470px] overflow-y-auto pr-1"></div>
           </div>
         </div>
       </div>
@@ -1213,6 +1213,13 @@
 
         <p class="font-jawa text-prasojo-light text-2xl mb-2">ꦩꦠꦸꦂꦤꦸꦮꦸꦤ꧀</p>
         <h3 class="font-editorial text-4xl sm:text-6xl font-semibold text-gold-foil mb-4">Matur Nuwun</h3>
+        <p class="text-xs sm:text-sm text-ivory-200/80 max-w-xl mx-auto leading-relaxed mb-6">
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu. Atas kehadiran dan segala doa yang dipanjatkan, kami haturkan terima kasih yang tulus.
+        </p>
+        <p class="font-script text-4xl sm:text-5xl text-prasojo-bright mb-10">
+          <span id="footer-couple-names">Aditya &amp; Yasmine</span>
+        </p>
+
         <div class="inline-block w-full max-w-xl rounded-2xl border border-prasojo/25 bg-sogan-900/75 px-6 py-5 mb-8">
           <p class="text-[10px] uppercase tracking-[0.32em] text-prasojo-light mb-3">Turut Mengundang</p>
           <div id="co-hosts-list" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-ivory-200/75"></div>
@@ -1344,7 +1351,7 @@
   <!-- ========================================================================
        MODAL GENERATOR LINK & NAMA TAMU (MENDUKUNG /undangan/lola & ?to=Lola)
        ======================================================================== -->
-  <div id="guest-generator-modal" role="dialog" aria-modal="true" aria-label="Generator Link Nama Tamu"
+  <div id="guest-generator-modal" role="dialog" aria-modal="true" aria-label="Generator Link Nama Tamu" data-lenis-prevent
     class="fixed inset-0 z-[95] hidden items-center justify-center bg-sogan-950/90 backdrop-blur-md p-4">
     <div class="relative w-full max-w-lg rounded-3xl glass-sogan border border-prasojo/50 p-6 sm:p-7 text-ivory-100 max-h-[90vh] overflow-y-auto wishes-scroll">
       <button id="close-guest-generator-btn" type="button" aria-label="Tutup generator tamu"
@@ -1367,7 +1374,6 @@
             class="w-full px-4 py-3 rounded-xl bg-sogan-950/80 border border-prasojo/40 text-sm text-ivory-50 placeholder:text-ivory-200/35 focus:outline-none focus:ring-2 focus:ring-prasojo" />
         </div>
 
-        <!-- Pilihan Format Link (Pendek /undangan/lola vs Query ?to=Lola) -->
         <div>
           <span class="block text-[11px] font-semibold uppercase tracking-wider text-ivory-200/75 mb-1.5">
             Format Link Undangan
@@ -1426,7 +1432,178 @@
   </div>
 
   <!-- ========================================================================
-       JAVASCRIPT UTAMA: CONFIG, PARTICLE CANVAS, GENDING AUDIO, GSAP, RSVP
+       PANEL ADMIN KHUSUS (/undangan/admin) — EDIT, HAPUS & RESET UCAPAN RSVP
+       ======================================================================== -->
+  <section id="admin-panel-overlay" data-lenis-prevent aria-label="Panel Admin Undangan"
+    class="fixed inset-0 z-[96] hidden bg-sogan-950/98 backdrop-blur-lg overflow-y-auto wishes-scroll">
+    <div class="min-h-screen w-full px-4 sm:px-6 py-8 sm:py-10 flex flex-col items-center justify-center">
+      <!-- 1. Layar Login PIN Admin -->
+      <div id="admin-login-box" class="w-full max-w-md rounded-3xl glass-sogan border border-prasojo/50 p-7 sm:p-8 text-center">
+        <p class="font-jawa text-prasojo-light text-xl mb-1">ꦄꦢ꧀ꦩꦶꦤ꧀ꦏꦼꦫꦠꦺꦴꦤ꧀</p>
+        <p class="text-[10px] uppercase tracking-[0.34em] text-prasojo-light/80 mb-2">Akses Terbatas Mempelai</p>
+        <h3 class="font-editorial text-4xl font-semibold text-gold-foil mb-2">Panel Admin</h3>
+        <p class="text-xs text-ivory-200/75 leading-relaxed mb-6">
+          Masukkan PIN Admin untuk mengedit, menghapus, atau mereset daftar ucapan &amp; konfirmasi kehadiran tamu.
+        </p>
+
+        <form id="admin-login-form" class="space-y-4 text-left" novalidate>
+          <div>
+            <label for="admin-pin-input" class="block text-[11px] font-semibold uppercase tracking-wider text-prasojo-light mb-1.5">
+              PIN Admin
+            </label>
+            <input id="admin-pin-input" type="password" autocomplete="current-password" required placeholder="Masukkan PIN rahasia admin..."
+              class="w-full px-4 py-3 rounded-xl bg-sogan-950/85 border border-prasojo/45 text-sm text-ivory-50 placeholder:text-ivory-200/35 focus:outline-none focus:ring-2 focus:ring-prasojo" />
+          </div>
+          <p id="admin-login-error" class="hidden text-xs text-rose-300 bg-keraton-maroon/50 border border-rose-400/30 rounded-xl px-3.5 py-2"></p>
+          <button id="admin-login-submit" type="submit"
+            class="w-full py-3.5 px-6 rounded-full bg-gold-foil text-sogan-950 font-semibold text-xs uppercase tracking-[0.18em] hover:brightness-110 active:scale-95 transition-all cursor-pointer">
+            Masuk Panel Admin
+          </button>
+          <button id="admin-back-public-btn" type="button"
+            class="w-full py-2.5 px-4 rounded-full border border-prasojo/35 text-ivory-200/80 text-xs uppercase tracking-wider hover:border-prasojo hover:text-prasojo-light transition-all cursor-pointer">
+            Kembali ke Halaman Undangan
+          </button>
+        </form>
+      </div>
+
+      <!-- 2. Dashboard Kelola RSVP & Ucapan -->
+      <div id="admin-dashboard-box" class="hidden w-full max-w-5xl mx-auto my-auto">
+        <div class="rounded-3xl glass-sogan border border-prasojo/45 p-5 sm:p-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-prasojo/25">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="text-[10px] uppercase tracking-[0.3em] text-prasojo-light font-semibold">Admin Dashboard</span>
+                <span id="admin-storage-badge" class="text-[10px] px-2.5 py-0.5 rounded-full border border-prasojo/35 bg-sogan-950/70 text-prasojo-bright">
+                  Mengecek koneksi...
+                </span>
+              </div>
+              <h3 class="font-editorial text-3xl sm:text-4xl font-semibold text-gold-foil">Kelola Konfirmasi &amp; Doa Tamu</h3>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="admin-refresh-btn" type="button"
+                class="px-4 py-2 rounded-full border border-prasojo/40 text-xs text-prasojo-light hover:bg-prasojo/15 transition-all cursor-pointer">
+                Muat Ulang
+              </button>
+              <button id="admin-open-generator-btn" type="button"
+                class="px-4 py-2 rounded-full border border-prasojo/40 text-xs text-ivory-100 hover:bg-prasojo/15 transition-all cursor-pointer">
+                Link Tamu
+              </button>
+              <button id="admin-reset-all-btn" type="button"
+                class="px-4 py-2 rounded-full bg-keraton-maroon/85 border border-rose-400/40 text-xs font-semibold text-rose-100 hover:brightness-110 transition-all cursor-pointer">
+                Reset Semua
+              </button>
+              <button id="admin-exit-btn" type="button"
+                class="px-4 py-2 rounded-full bg-sogan-800 border border-prasojo/30 text-xs text-ivory-200 hover:border-prasojo transition-all cursor-pointer">
+                Lihat Undangan
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
+            <div class="rounded-2xl bg-sogan-950/70 border border-prasojo/25 p-4 text-center">
+              <p id="admin-stat-total" class="font-editorial text-3xl font-bold text-prasojo-bright">0</p>
+              <p class="text-[10px] uppercase tracking-wider text-ivory-200/70 mt-0.5">Total Ucapan</p>
+            </div>
+            <div class="rounded-2xl bg-sogan-950/70 border border-emerald-500/30 p-4 text-center">
+              <p id="admin-stat-hadir" class="font-editorial text-3xl font-bold text-emerald-300">0</p>
+              <p class="text-[10px] uppercase tracking-wider text-ivory-200/70 mt-0.5">Hadir</p>
+            </div>
+            <div class="rounded-2xl bg-sogan-950/70 border border-prasojo/30 p-4 text-center">
+              <p id="admin-stat-tamu" class="font-editorial text-3xl font-bold text-prasojo-light">0</p>
+              <p class="text-[10px] uppercase tracking-wider text-ivory-200/70 mt-0.5">Est. Jumlah Tamu</p>
+            </div>
+            <div class="rounded-2xl bg-sogan-950/70 border border-rose-400/30 p-4 text-center">
+              <p id="admin-stat-tidak" class="font-editorial text-3xl font-bold text-rose-300">0</p>
+              <p class="text-[10px] uppercase tracking-wider text-ivory-200/70 mt-0.5">Ragu / Tidak</p>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <input id="admin-search-input" type="search" placeholder="Cari nama tamu atau isi ucapan..."
+              class="w-full px-4 py-2.5 rounded-xl bg-sogan-950/80 border border-prasojo/30 text-xs sm:text-sm text-ivory-50 placeholder:text-ivory-200/40 focus:outline-none focus:ring-2 focus:ring-prasojo" />
+          </div>
+
+          <div id="admin-wishes-list" class="space-y-3 max-h-[54vh] overflow-y-auto wishes-scroll pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Edit Ucapan Khusus Admin -->
+  <div id="admin-edit-modal" role="dialog" aria-modal="true" aria-label="Edit Data RSVP Tamu" data-lenis-prevent
+    class="fixed inset-0 z-[102] hidden items-center justify-center bg-sogan-950/90 backdrop-blur-md p-4">
+    <div class="w-full max-w-md rounded-3xl glass-sogan border border-prasojo/50 p-6 sm:p-7 text-ivory-100">
+      <h4 class="font-editorial text-3xl font-semibold text-gold-foil mb-4">Edit Ucapan &amp; RSVP</h4>
+      <form id="admin-edit-form" class="space-y-3.5" novalidate>
+        <input id="edit-wish-id" type="hidden" />
+        <div>
+          <label for="edit-wish-name" class="block text-[11px] uppercase tracking-wider text-prasojo-light mb-1">Nama Tamu</label>
+          <input id="edit-wish-name" type="text" required maxlength="80"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-sogan-950/85 border border-prasojo/35 text-sm text-ivory-50 focus:outline-none focus:ring-2 focus:ring-prasojo" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="edit-wish-count" class="block text-[11px] uppercase tracking-wider text-prasojo-light mb-1">Jumlah Tamu</label>
+            <select id="edit-wish-count"
+              class="w-full px-3 py-2.5 rounded-xl bg-sogan-950/85 border border-prasojo/35 text-sm text-ivory-50 focus:outline-none focus:ring-2 focus:ring-prasojo">
+              <option value="1">1 Orang</option>
+              <option value="2">2 Orang</option>
+              <option value="3">3 Orang</option>
+              <option value="4">4 Orang</option>
+              <option value="5">5 Orang</option>
+            </select>
+          </div>
+          <div>
+            <label for="edit-wish-status" class="block text-[11px] uppercase tracking-wider text-prasojo-light mb-1">Kehadiran</label>
+            <select id="edit-wish-status"
+              class="w-full px-3 py-2.5 rounded-xl bg-sogan-950/85 border border-prasojo/35 text-sm text-ivory-50 focus:outline-none focus:ring-2 focus:ring-prasojo">
+              <option value="Hadir">Hadir</option>
+              <option value="Masih Ragu">Masih Ragu</option>
+              <option value="Tidak Hadir">Tidak Hadir</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="edit-wish-text" class="block text-[11px] uppercase tracking-wider text-prasojo-light mb-1">Ucapan &amp; Doa</label>
+          <textarea id="edit-wish-text" rows="4" required maxlength="600"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-sogan-950/85 border border-prasojo/35 text-sm text-ivory-50 resize-none focus:outline-none focus:ring-2 focus:ring-prasojo"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button id="admin-edit-cancel" type="button"
+            class="px-5 py-2.5 rounded-full border border-prasojo/35 text-xs uppercase tracking-wider text-ivory-200 hover:border-prasojo cursor-pointer">
+            Batal
+          </button>
+          <button id="admin-edit-save" type="submit"
+            class="px-6 py-2.5 rounded-full bg-gold-foil text-sogan-950 font-semibold text-xs uppercase tracking-wider hover:brightness-110 cursor-pointer">
+            Simpan Perubahan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Kustom Admin -->
+  <div id="admin-confirm-modal" role="dialog" aria-modal="true" aria-label="Konfirmasi Aksi Admin" data-lenis-prevent
+    class="fixed inset-0 z-[105] hidden items-center justify-center bg-sogan-950/90 backdrop-blur-md p-4">
+    <div class="w-full max-w-sm rounded-3xl glass-sogan border border-rose-400/45 p-6 text-center text-ivory-100">
+      <h4 id="admin-confirm-title" class="font-editorial text-2xl font-semibold text-prasojo-bright mb-2">Konfirmasi</h4>
+      <p id="admin-confirm-message" class="text-xs sm:text-sm text-ivory-200/80 leading-relaxed mb-6"></p>
+      <div class="grid grid-cols-2 gap-3">
+        <button id="admin-confirm-cancel" type="button"
+          class="py-2.5 px-4 rounded-full border border-prasojo/35 text-xs uppercase tracking-wider text-ivory-200 hover:border-prasojo cursor-pointer">
+          Batal
+        </button>
+        <button id="admin-confirm-ok" type="button"
+          class="py-2.5 px-4 rounded-full bg-keraton-maroon border border-rose-400/50 text-xs font-semibold uppercase tracking-wider text-rose-100 hover:brightness-110 cursor-pointer">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT UTAMA: CONFIG, PARTICLE CANVAS, GENDING AUDIO, GSAP, RSVP & ADMIN
        ======================================================================== -->
   <script>
     (function () {
@@ -1436,35 +1613,40 @@
          1. PUSAT KONFIGURASI UNDANGAN (EDIT DI SINI SESUAI DATA ASLI ANDA)
          ====================================================================== */
       var WEDDING_CONFIG = {
-        // Nama tamu bawaan di sampul awal jika link dibuka tanpa nama di belakangnya
+        // Nama tamu bawaan jika link dibuka tanpa nama di belakangnya
         defaultGuestName: 'Tamu Undangan',
         // URL dasar website undangan Anda di GitHub Pages (tanpa garis miring di akhir)
         invitationBaseUrl: 'https://amriimaduddin.github.io/undangan',
+        // Tempel URL Web App Google Apps Script di sini agar ucapan tersimpan permanen ke Google Sheets
+        // Contoh: 'https://script.google.com/macros/s/AKfycb.../exec'
+        gasApiUrl: '',
+        // PIN Admin cadangan untuk mode browser lokal (jika gasApiUrl kosong).
+        // Jika gasApiUrl diisi, verifikasi PIN dilakukan langsung di Code.gs.
+        localAdminPin: 'keraton2027',
 
-        // URL File MP3 Gending Jawa / Gamelan Instrumental
-        musicUrl: 'https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b0939c8.mp3?filename=gamelan-bali-123611.mp3',
+        // Ganti URL MP3 Gending Jawa pilihan Anda (contoh: './gending.mp3' atau link langsung .mp3)
+        musicUrl: 'https://upload.wikimedia.org/wikipedia/commons/6/6d/Gamelan_Jawa_-_Ladrang_Wilujeng.ogg',
 
         monogram: 'A & Y',
+        coverDateLabel: 'Minggu Pon · 15 Agustus 2027',
         dateGregorian: 'Minggu, 15 Agustus 2027',
         dateJavanese: 'Minggu Pon · 12 Mulud 1961 Be',
-        coverDateLabel: 'Minggu Pon · 15 Agustus 2027',
         city: 'Pendopo Agung Royal Ambarrukmo · Yogyakarta',
-
-        // Waktu target hitung mundur (ISO-8601 WIB / UTC+07:00)
         eventDateISO: '2027-08-15T08:00:00+07:00',
+
+        calendarTitle: 'Pawiwahan Ageng Aditya & Yasmine',
         calendarStartUTC: '20270815T010000Z',
         calendarEndUTC: '20270815T070000Z',
-        calendarTitle: 'Pawiwahan Ageng Aditya & Yasmine',
-        calendarLocation: 'Pendopo Agung Royal Ambarrukmo, Jl. Laksda Adisucipto No. 81, Yogyakarta',
-        calendarDetails: 'Akad Nikah (08.00 - 09.30 WIB) & Resepsi Pernikahan (11.00 - 14.00 WIB). Kehadiran dan doa restu Anda adalah kebahagiaan kami.',
+        calendarDetails: 'Akad Nikah & Resepsi Pernikahan Adat Jawa Aditya & Yasmine.',
+        calendarLocation: 'Pendopo Agung Royal Ambarrukmo, Jl. Laksda Adisucipto No.81, Yogyakarta',
 
         groom: {
           shortName: 'Aditya',
           fullName: 'R. Aditya Mahendra, S.Ars.',
           parents: 'Bapak Ir. Hendro Prawiro & Ibu Dra. Sri Wahyuni',
           origin: 'Yogyakarta',
-          igUrl: 'https://instagram.com/',
           igHandle: '@adityamahendra',
+          igUrl: 'https://instagram.com/',
           photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80'
         },
 
@@ -1473,113 +1655,113 @@
           fullName: 'R.Aj. Yasmine Sekar Kirana, M.Psi.',
           parents: 'Bapak Drs. Bambang Kusumo & Ibu Hj. Ratna Dewi',
           origin: 'Surakarta',
-          igUrl: 'https://instagram.com/',
           igHandle: '@yasminekirana',
+          igUrl: 'https://instagram.com/',
           photo: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=80'
         },
 
         story: [
           {
-            chapter: 'Bab I',
-            year: '2022',
-            title: 'Pertemuan Pertama di Yogyakarta',
-            desc: 'Berawal dari kolaborasi pameran arsitektur dan seni budaya Jawa di kawasan Kotabaru. Obrolan hangat tentang filosofi pendopo menjadi awal tumbuhnya rasa saling memahami.'
+            chapter: 'Bab 01',
+            year: '2021',
+            title: 'Pertemuan Pertama di Kotabaru',
+            desc: 'Sebuah percakapan sederhana dalam pameran arsitektur dan budaya di Yogyakarta menjadi awal dari benang takdir yang mempertemukan dua hati.'
           },
           {
-            chapter: 'Bab II',
-            year: '2024',
-            title: 'Menumbuhkan Rasa & Niat Baik',
-            desc: 'Dua tahun berjalan beriringan, melewati berbagai musim suka dan duka. Dari situlah keyakinan tumbuh bahwa rumah sejati bukan sekadar tempat, melainkan sosok yang meneduhkan hati.'
+            chapter: 'Bab 02',
+            year: '2023',
+            title: 'Tumbuh Bersama dalam Doa',
+            desc: 'Menapaki hari-hari penuh cerita, saling mendukung impian, dan belajar memahami arti kesetiaan dengan ketulusan serta kesabaran.'
           },
           {
-            chapter: 'Bab III',
+            chapter: 'Bab 03',
             year: '2026',
-            title: 'Prosesi Lamaran & Peningset',
-            desc: 'Dengan restu kedua orang tua dan keluarga besar Yogyakarta serta Surakarta, kami mengikat janji dalam prosesi lamaran khidmat sebagai langkah menuju ikatan suci.'
+            title: 'Prosesi Lamaran (Srah-srahan)',
+            desc: 'Di hadapan kedua keluarga besar di Surakarta, niat suci kami diikat secara khidmat sebagai langkah menuju lembaran hidup yang baru.'
           },
           {
-            chapter: 'Bab IV',
+            chapter: 'Bab 04',
             year: '2027',
             title: 'Menuju Pawiwahan Ageng',
-            desc: 'InsyaAllah pada Minggu Pon, 15 Agustus 2027, kami akan menyempurnakan separuh agama dalam ikatan pernikahan yang sakinah, mawaddah, dan warahmah.'
+            desc: 'Dengan restu orang tua dan iringan doa para kerabat, kami siap melangkah ke pelaminan membangun keluarga yang sakinah, mawaddah, dan warahmah.'
           }
         ],
 
         events: [
           {
             iconType: 'akad',
-            badge: 'Sakral & Khidmat',
+            badge: 'Prosesi Sakral',
             title: 'Akad Nikah',
             subtitle: 'Ijab Kabul',
             gregorian: 'Minggu, 15 Agustus 2027',
             weton: 'Minggu Pon · 12 Mulud 1961 Be',
-            time: '08.00 – 09.30 WIB',
-            venue: 'Masjid & Ndalem Agung Ambarrukmo',
-            address: 'Jl. Laksda Adisucipto No. 81, Caturtunggal, Depok, Sleman, DI Yogyakarta',
-            dresscode: 'Putih Gading, Krem & Batik Sogan',
-            swatches: ['#FAF3E0', '#E5D1A4', '#7C5332', '#2A1A12'],
-            mapsUrl: 'https://maps.google.com/?q=Royal+Ambarrukmo+Yogyakarta'
+            time: '08.00 – 10.00 WIB',
+            venue: 'Masjid Agung & Pendopo Dalem',
+            address: 'Jl. Laksda Adisucipto No.81, Caturtunggal, Depok, Sleman, Yogyakarta',
+            dresscode: 'Busana Muslim / Kebaya Ivory & Sogan',
+            swatches: ['#FAF3E0', '#D4AF37', '#583827', '#1C120C'],
+            mapsUrl: 'https://maps.google.com/?q=Pendopo+Agung+Royal+Ambarrukmo+Yogyakarta'
           },
           {
             iconType: 'resepsi',
             badge: 'Walimatul Ursy',
             title: 'Resepsi Pernikahan',
-            subtitle: 'Pawiwahan Ageng',
+            subtitle: 'Tasyakuran & Ramah Tamah',
             gregorian: 'Minggu, 15 Agustus 2027',
             weton: 'Minggu Pon · 12 Mulud 1961 Be',
             time: '11.00 – 14.00 WIB',
             venue: 'Pendopo Agung Royal Ambarrukmo',
-            address: 'Jl. Laksda Adisucipto No. 81, Caturtunggal, Depok, Sleman, DI Yogyakarta',
-            dresscode: 'Batik Nusantara / Kebaya / Earth Tone',
-            swatches: ['#3E271B', '#8C6B28', '#1B3022', '#E3CCA0'],
-            mapsUrl: 'https://maps.google.com/?q=Royal+Ambarrukmo+Yogyakarta'
+            address: 'Jl. Laksda Adisucipto No.81, Caturtunggal, Depok, Sleman, Yogyakarta',
+            dresscode: 'Batik Formal / Kebaya / Earth Tone',
+            swatches: ['#1B3022', '#5A1E1E', '#D4AF37', '#2A1A12'],
+            mapsUrl: 'https://maps.google.com/?q=Pendopo+Agung+Royal+Ambarrukmo+Yogyakarta'
           }
         ],
 
         gallery: [
           {
             url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80',
-            caption: 'Harmoni Senja di Pelataran Pendopo',
+            caption: 'Serat Katresnan — Sesi Prewedding I',
             arched: true
           },
           {
             url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80',
-            caption: 'Janji Suci dalam Kesederhanaan',
+            caption: 'Senja di Pelataran Pendopo',
             arched: false
           },
           {
             url: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80',
-            caption: 'Langkah Bersama Menuju Masa Depan',
+            caption: 'Janji Suci Mimi lan Mintuna',
             arched: true
           },
           {
             url: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=80',
-            caption: 'Rona Bahagia Mempelai',
+            caption: 'Harmoni Klasik Jawa Modern',
             arched: false
           },
           {
             url: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80',
-            caption: 'Nuansa Klasik Adat Jawa',
+            caption: 'Sido Mukti — Doa Kemuliaan',
             arched: true
           },
           {
-            url: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80',
-            caption: 'Detail Bunga Melati & Keanggunan',
+            url: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=900&q=80',
+            caption: 'Langkah Menuju Pelaminan',
             arched: false
           }
         ],
 
         banks: [
           {
-            bankName: 'Bank Central Asia (BCA)',
             type: 'Transfer Bank',
+            bankName: 'Bank Central Asia (BCA)',
             accountNumber: '1234567890',
             displayNumber: '1234 5678 90',
             accountHolder: 'Aditya Mahendra'
           },
           {
+            type: 'Transfer Bank',
             bankName: 'Bank Mandiri',
-            type: 'Transfer Bank / E-Wallet',
             accountNumber: '1370009876543',
             displayNumber: '1370 0098 7654 3',
             accountHolder: 'Yasmine Sekar Kirana'
@@ -1587,30 +1769,30 @@
         ],
 
         gift: {
-          recipient: 'Aditya Mahendra & Yasmine Sekar Kirana',
-          address: 'Jl. Suroto No. 14, Kotabaru, Gondokusuman, Kota Yogyakarta, DI Yogyakarta 55224 (Telp. 0812-3456-7890)'
+          recipient: 'Aditya & Yasmine',
+          address: 'Jl. Suroto No. 14, Kotabaru, Gondokusuman, Kota Yogyakarta, DIY 55224 (Telp: 0812-3456-7890)'
         },
 
         faqs: [
           {
-            question: 'Apakah saya diperbolehkan membawa pasangan atau pendamping?',
-            answer: 'Tentu saja. Mohon menuliskan jumlah tamu yang akan hadir (maksimal sesuai yang tertera pada undangan atau 1–5 orang) melalui formulir RSVP di atas agar tim panitia dapat menyiapkan tempat duduk serta jamuan terbaik.'
+            question: 'Apakah saya boleh membawa pasangan atau anggota keluarga?',
+            answer: 'Tentu saja. Silakan cantumkan jumlah tamu yang akan hadir (1–5 orang) pada formulir RSVP di atas agar kami dapat menyiapkan tempat duduk dan jamuan dengan sebaik-baiknya.'
           },
           {
-            question: 'Apakah anak-anak diperbolehkan hadir dalam rangkaian acara?',
-            answer: 'Anak-anak sangat kami sambut dengan hangat. Area Pendopo Agung memiliki ruang yang lapang dan nyaman untuk keluarga, namun selama prosesi Akad Nikah berlangsung mohon kerja samanya untuk menjaga kekhidmatan suasana.'
+            question: 'Apakah anak-anak diperkenankan hadir dalam acara?',
+            answer: 'Kami sangat menyambut kehadiran buah hati Anda. Area Pendopo Agung luas, teduh, dan ramah keluarga sehingga anak-anak dapat turut menikmati suasana pawiwahan dengan nyaman.'
           },
           {
-            question: 'Busana atau dresscode apa yang sebaiknya saya kenakan?',
-            answer: 'Kami menyarankan busana Batik Nusantara, Kebaya, atau nuansa Earth Tone (krem, cokelat sogan, hijau lumut, atau emas lembut) agar serasi dengan suasana adat Jawa Keraton.'
+            question: 'Busana apa yang disarankan untuk menghadiri acara?',
+            answer: 'Kami menyarankan busana formal bernuansa Batik, Kebaya, atau warna earth tone (sogan, ivory, hijau lumut, marun, atau emas lembut) agar selaras dengan suasana Jawa Keraton.'
           },
           {
-            question: 'Apakah tersedia pilihan hidangan vegetarian atau ramah alergi?',
-            answer: 'Ya, kami menyediakan beberapa gubukan hidangan tradisional Jawa berbahan nabati (vegetarian-friendly) serta minuman rempah hangat. Silakan beri catatan pada kolom ucapan RSVP bila memiliki kebutuhan diet khusus.'
+            question: 'Apakah tersedia pilihan hidangan vegetarian dan halal?',
+            answer: 'Seluruh hidangan yang kami sajikan 100% halal, termasuk menu tradisional Jawa serta pilihan hidangan berbasis nabati (vegetarian) yang dapat dinikmati oleh seluruh tamu.'
           },
           {
-            question: 'Bagaimana fasilitas parkir dan akses menuju lokasi acara?',
-            answer: 'Tersedia area parkir luas serta layanan valet di kompleks Royal Ambarrukmo Yogyakarta. Bapak/Ibu dapat langsung menekan tombol "Buka Google Maps" pada kartu acara untuk navigasi tercepat.'
+            question: 'Apakah tersedia area parkir di sekitar Pendopo?',
+            answer: 'Tersedia area parkir luas beserta layanan valet di lingkungan Royal Ambarrukmo Yogyakarta. Petugas penerima tamu akan mengarahkan kendaraan Anda setibanya di gerbang utama.'
           }
         ],
 
@@ -1621,29 +1803,8 @@
           'Segenap Sahabat & Kolega Tercinta'
         ],
 
-        demoWishes: [
-          {
-            timestamp: new Date(Date.now() - 1000 * 60 * 35).toISOString(),
-            nama: 'Bapak Dr. Suryo Pranoto & Ibu',
-            jumlahTamu: 2,
-            kehadiran: 'Hadir',
-            ucapan: 'Sugeng mangayubagya Nak Aditya dan Nak Yasmine. Semoga menjadi keluarga sakinah, mawaddah, warahmah, serta langgeng kados mimi lan mintuna.'
-          },
-          {
-            timestamp: new Date(Date.now() - 1000 * 60 * 145).toISOString(),
-            nama: 'Nadia & Dimas',
-            jumlahTamu: 2,
-            kehadiran: 'Hadir',
-            ucapan: 'MasyaAllah akhirnya hari yang dinanti tiba juga! Lancar sampai hari H ya Dit & Yas, sampai jumpa di Jogja!'
-          },
-          {
-            timestamp: new Date(Date.now() - 1000 * 60 * 420).toISOString(),
-            nama: 'Raka Pratama',
-            jumlahTamu: 1,
-            kehadiran: 'Masih Ragu',
-            ucapan: 'Selamat menempuh hidup baru Aditya & Yasmine! Doa terbaik selalu menyertai langkah kalian berdua.'
-          }
-        ]
+        // Dikosongkan (reset awal: 0 ucapan sampai tamu asli mengisi)
+        demoWishes: []
       };
 
       /* ======================================================================
@@ -1652,6 +1813,9 @@
       var lenisInstance = null;
       var toastTimer = null;
       var isCoverOpen = false;
+      var isAdminRoute = false;
+      var adminPinSession = '';
+      var currentWishesCache = [];
       var coverOverlay = document.getElementById('cover-overlay');
 
       function escapeHtml(text) {
@@ -1731,7 +1895,7 @@
       }
 
       /* ======================================================================
-         3. RENDER DATA & RESOLUSI NAMA TAMU (/undangan/lola & ?to=Lola)
+         3. RESOLUSI NAMA TAMU (/undangan/lola, /undangan/admin, ?to=Lola)
          ====================================================================== */
       function formatSlugToGuestName(rawSlug) {
         var decoded = String(rawSlug || '');
@@ -1746,7 +1910,6 @@
 
         if (!spaced) return '';
 
-        // Jika seluruhnya huruf kecil (misal "lola", "tirta", "bapak-budi-dan-ibu"), ubah ke Title Case rapi
         if (spaced === spaced.toLowerCase()) {
           var lowerConnectives = { dan: true, di: true, ke: true, dari: true, yang: true, of: true };
           return spaced.split(' ').map(function (word, idx) {
@@ -1755,7 +1918,6 @@
           }).join(' ');
         }
 
-        // Jika pengirim sudah menulis huruf kapital sendiri (misal "Dr.-Tirta-Wijaya"), pertahankan
         return spaced;
       }
 
@@ -1788,11 +1950,13 @@
         var guestFromQuery = '';
         var slugFromRedirect = '';
         var slugFromPath = '';
+        var adminQueryFlag = '';
 
         try {
           var params = new URLSearchParams(window.location.search);
           slugFromRedirect = params.get('p') || '';
           guestFromQuery = params.get('to') || params.get('nama') || params.get('u') || '';
+          adminQueryFlag = params.get('admin') || '';
 
           var pathname = window.location.pathname || '';
           var pathMatch = pathname.match(/\/undangan\/([^/?#]+)/i);
@@ -1805,7 +1969,6 @@
             slugFromPath = pathMatch[1];
           }
 
-          // Jika datang dari redirect 404.html (?p=lola), kembalikan address bar jadi /undangan/lola
           if (slugFromRedirect && window.history && window.history.replaceState) {
             var cleanBase = pathname.replace(/\/index\.html$/i, '').replace(/\/+$/, '');
             if (cleanBase) {
@@ -1813,6 +1976,14 @@
             }
           }
         } catch (e) {}
+
+        var normalizedRedirect = String(slugFromRedirect || '').trim().toLowerCase();
+        var normalizedPathSlug = String(slugFromPath || '').trim().toLowerCase();
+        if (normalizedRedirect === 'admin' || normalizedPathSlug === 'admin' || adminQueryFlag === '1') {
+          isAdminRoute = true;
+          applyGuestNameToUI(WEDDING_CONFIG.defaultGuestName || 'Tamu Undangan');
+          return;
+        }
 
         var resolved = '';
         if (guestFromQuery) {
@@ -1825,8 +1996,7 @@
           resolved = guestFromAttr.trim();
         }
 
-        var finalName = resolved || WEDDING_CONFIG.defaultGuestName || 'Tamu Undangan';
-        applyGuestNameToUI(finalName);
+        applyGuestNameToUI(resolved || WEDDING_CONFIG.defaultGuestName || 'Tamu Undangan');
       }
 
       function getEventIconSvg(iconType) {
@@ -1859,6 +2029,7 @@
 
         setText('cover-monogram', WEDDING_CONFIG.monogram);
         setText('cover-couple-names', coupleShort);
+        setText('footer-couple-names', coupleShort);
         setText('cover-date', WEDDING_CONFIG.coverDateLabel);
         setText('hero-groom-short', WEDDING_CONFIG.groom.shortName);
         setText('hero-bride-short', WEDDING_CONFIG.bride.shortName);
@@ -1887,13 +2058,12 @@
 
         var gcalBtn = document.getElementById('google-calendar-btn');
         if (gcalBtn) {
-          var gcalUrl =
+          gcalBtn.href =
             'https://calendar.google.com/calendar/render?action=TEMPLATE' +
             '&text=' + encodeURIComponent(WEDDING_CONFIG.calendarTitle) +
             '&dates=' + encodeURIComponent(WEDDING_CONFIG.calendarStartUTC + '/' + WEDDING_CONFIG.calendarEndUTC) +
             '&details=' + encodeURIComponent(WEDDING_CONFIG.calendarDetails) +
             '&location=' + encodeURIComponent(WEDDING_CONFIG.calendarLocation);
-          gcalBtn.href = gcalUrl;
         }
 
         var storyList = document.getElementById('story-list');
@@ -2054,108 +2224,110 @@
       }
 
       /* ======================================================================
-         4. KANVAS PARTIKEL HERO (KUNANG-KUNANG EMAS & KELOPAK MELATI)
+         4. KANVAS PARTIKEL EMAS & KELOPAK MELATI HERO (HEMAT GPU)
          ====================================================================== */
       function initHeroParticles() {
         var canvas = document.getElementById('hero-particles');
         var heroSection = document.getElementById('beranda');
-        if (!canvas || !canvas.getContext || !heroSection) return;
+        if (!canvas || !canvas.getContext) return;
 
         var ctx = canvas.getContext('2d');
-        var particles = [];
         var width = 0;
         var height = 0;
-        var isHeroVisible = true;
+        var isVisible = true;
         var rafId = null;
 
-        function resizeCanvas() {
-          var rect = heroSection.getBoundingClientRect();
-          width = Math.max(300, Math.floor(rect.width));
-          height = Math.max(400, Math.floor(rect.height));
-          var dpr = Math.min(window.devicePixelRatio || 1, 2);
-          canvas.width = width * dpr;
-          canvas.height = height * dpr;
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var particleCount = window.innerWidth < 640 ? 22 : 38;
+        var particles = [];
 
-          var count = width < 640 ? 22 : 36;
-          particles = [];
-          for (var i = 0; i < count; i++) {
-            particles.push({
-              x: Math.random() * width,
-              y: Math.random() * height,
-              r: 1.2 + Math.random() * 2.6,
-              vx: (Math.random() - 0.5) * 0.28,
-              vy: -0.18 - Math.random() * 0.38,
-              alpha: 0.25 + Math.random() * 0.55,
-              phase: Math.random() * Math.PI * 2,
-              isPetal: Math.random() > 0.68
-            });
-          }
+        function resizeCanvas() {
+          width = canvas.width = canvas.offsetWidth || window.innerWidth;
+          height = canvas.height = canvas.offsetHeight || window.innerHeight;
         }
 
-        function drawFrame() {
-          if (!isHeroVisible) {
+        function createParticle() {
+          var isPetal = Math.random() < 0.28;
+          return {
+            x: Math.random() * (width || 400),
+            y: Math.random() * (height || 700),
+            size: isPetal ? (3.2 + Math.random() * 2.8) : (1.1 + Math.random() * 2),
+            speedY: isPetal ? (0.28 + Math.random() * 0.42) : (-0.15 - Math.random() * 0.35),
+            speedX: (Math.random() - 0.5) * 0.38,
+            alpha: 0.25 + Math.random() * 0.55,
+            angle: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.018,
+            isPetal: isPetal
+          };
+        }
+
+        resizeCanvas();
+        for (var i = 0; i < particleCount; i++) {
+          particles.push(createParticle());
+        }
+
+        window.addEventListener('resize', resizeCanvas, { passive: true });
+
+        if ('IntersectionObserver' in window && heroSection) {
+          var heroObs = new IntersectionObserver(function (entries) {
+            isVisible = Boolean(entries[0] && entries[0].isIntersecting);
+            if (isVisible && !rafId) {
+              rafId = window.requestAnimationFrame(draw);
+            }
+          }, { threshold: 0.02 });
+          heroObs.observe(heroSection);
+        }
+
+        function draw() {
+          if (!isVisible) {
             rafId = null;
             return;
           }
+
           ctx.clearRect(0, 0, width, height);
 
           for (var i = 0; i < particles.length; i++) {
             var p = particles[i];
-            p.phase += 0.02;
-            p.x += p.vx + Math.sin(p.phase) * 0.22;
-            p.y += p.vy;
+            p.x += p.speedX + Math.sin(p.angle) * 0.14;
+            p.y += p.speedY;
+            p.angle += p.spin;
 
-            if (p.y < -12) {
-              p.y = height + 10;
+            if (p.y < -16) {
+              p.y = height + 14;
+              p.x = Math.random() * width;
+            } else if (p.y > height + 16) {
+              p.y = -14;
               p.x = Math.random() * width;
             }
-            if (p.x < -12) p.x = width + 10;
-            if (p.x > width + 12) p.x = -10;
+            if (p.x < -16) p.x = width + 14;
+            if (p.x > width + 16) p.x = -14;
 
-            var flicker = p.alpha * (0.65 + 0.35 * Math.sin(p.phase * 1.4));
             ctx.save();
-            ctx.globalAlpha = flicker;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.angle);
+            ctx.globalAlpha = p.alpha;
 
             if (p.isPetal) {
-              ctx.translate(p.x, p.y);
-              ctx.rotate(p.phase);
               ctx.fillStyle = '#FAF3E0';
               ctx.beginPath();
-              ctx.ellipse(0, 0, p.r * 1.5, p.r * 0.8, 0, 0, Math.PI * 2);
+              ctx.ellipse(0, 0, p.size, p.size * 0.52, 0, 0, Math.PI * 2);
               ctx.fill();
             } else {
               ctx.fillStyle = '#F5E29A';
-              ctx.shadowColor = '#D4AF37';
-              ctx.shadowBlur = 8;
               ctx.beginPath();
-              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.arc(0, 0, p.size, 0, Math.PI * 2);
               ctx.fill();
             }
             ctx.restore();
           }
 
-          rafId = window.requestAnimationFrame(drawFrame);
+          rafId = window.requestAnimationFrame(draw);
         }
 
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-
-        if ('IntersectionObserver' in window) {
-          var io = new IntersectionObserver(function (entries) {
-            isHeroVisible = entries[0] && entries[0].isIntersecting;
-            if (isHeroVisible && !rafId) {
-              rafId = window.requestAnimationFrame(drawFrame);
-            }
-          }, { threshold: 0.05 });
-          io.observe(heroSection);
-        }
-
-        rafId = window.requestAnimationFrame(drawFrame);
+        rafId = window.requestAnimationFrame(draw);
       }
 
       /* ======================================================================
-         5. SISTEM AUDIO GENDING JAWA (FADE-IN 2 DETIK + AUTO-PAUSE TAB)
+         5. KONTROL AUDIO GENDING JAWA (FADE-IN 2 DETIK + AUTO PAUSE TAB)
          ====================================================================== */
       var audioEl = document.getElementById('bg-music');
       var musicBtn = document.getElementById('music-toggle-btn');
@@ -2167,10 +2339,10 @@
       var fadeInterval = null;
 
       function updateMusicUI(playing) {
-        isMusicPlaying = playing;
-        if (gongDisc) gongDisc.classList.toggle('gong-spinning', playing);
-        if (soundwaveBars) soundwaveBars.classList.toggle('is-playing', playing);
-        if (musicStatusLabel) musicStatusLabel.textContent = playing ? 'Gending' : 'Jeda';
+        isMusicPlaying = Boolean(playing);
+        if (gongDisc) gongDisc.classList.toggle('gong-spinning', isMusicPlaying);
+        if (soundwaveBars) soundwaveBars.classList.toggle('is-playing', isMusicPlaying);
+        if (musicStatusLabel) musicStatusLabel.textContent = isMusicPlaying ? 'Gending' : 'Jeda';
       }
 
       function playMusicWithFadeIn() {
@@ -2186,19 +2358,25 @@
           playPromise.then(function () {
             updateMusicUI(true);
             var targetVol = 0.65;
-            var step = targetVol / 40;
+            var step = targetVol / 20;
             fadeInterval = setInterval(function () {
-              if (audioEl.paused) {
+              if (!audioEl || audioEl.paused) {
                 clearInterval(fadeInterval);
                 return;
               }
-              var nextVol = Math.min(targetVol, audioEl.volume + step);
-              audioEl.volume = nextVol;
-              if (nextVol >= targetVol) clearInterval(fadeInterval);
-            }, 50);
+              if (audioEl.volume + step >= targetVol) {
+                audioEl.volume = targetVol;
+                clearInterval(fadeInterval);
+              } else {
+                audioEl.volume = Math.min(targetVol, audioEl.volume + step);
+              }
+            }, 100);
           }).catch(function () {
             updateMusicUI(false);
           });
+        } else {
+          audioEl.volume = 0.65;
+          updateMusicUI(true);
         }
       }
 
@@ -2547,9 +2725,10 @@
       }
 
       /* ======================================================================
-         9. RSVP & BUKU TAMU (2 ARAH GOOGLE SHEETS + FALLBACK PREVIEW LOKAL)
+         9. RSVP & BUKU TAMU (AUTOSAVE GOOGLE SHEETS API + GAS + FALLBACK LOKAL)
          ====================================================================== */
-      var LOCAL_STORAGE_KEY = 'pawiwahan_ageng_wishes_v1';
+      var LOCAL_STORAGE_KEY = 'pawiwahan_ageng_wishes_v2';
+      var RSVP_DRAFT_KEY = 'pawiwahan_ageng_rsvp_draft_v1';
 
       function hasGasBackend() {
         return typeof window.google !== 'undefined' &&
@@ -2557,9 +2736,42 @@
           window.google.script.run;
       }
 
+      function hasGasApiUrl() {
+        return Boolean(WEDDING_CONFIG.gasApiUrl && WEDDING_CONFIG.gasApiUrl.trim().indexOf('http') === 0);
+      }
+
+      function getStorageModeLabel() {
+        if (hasGasBackend()) return 'Terhubung Google Sheets (Apps Script)';
+        if (hasGasApiUrl()) return 'Terhubung Google Sheets (Cloud Autosave)';
+        return 'Mode Penyimpanan Browser Lokal (Isi gasApiUrl untuk Cloud)';
+      }
+
+      function callGasApiGet(action) {
+        var base = WEDDING_CONFIG.gasApiUrl.trim();
+        var sep = base.indexOf('?') === -1 ? '?' : '&';
+        var url = base + sep + 'action=' + encodeURIComponent(action) + '&_t=' + Date.now();
+        return fetch(url, { method: 'GET', redirect: 'follow' }).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        });
+      }
+
+      function callGasApiPost(payload) {
+        var url = WEDDING_CONFIG.gasApiUrl.trim();
+        return fetch(url, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        });
+      }
+
       function computeLocalStats(wishes) {
         var stats = { hadir: 0, tidakHadir: 0, ragu: 0, totalTamu: 0 };
-        wishes.forEach(function (w) {
+        (wishes || []).forEach(function (w) {
           if (w.kehadiran === 'Hadir') {
             stats.hadir += 1;
             stats.totalTamu += parseInt(w.jumlahTamu, 10) || 1;
@@ -2577,10 +2789,16 @@
           var saved = localStorage.getItem(LOCAL_STORAGE_KEY);
           if (saved) {
             var parsed = JSON.parse(saved);
-            if (Array.isArray(parsed) && parsed.length) return parsed;
+            if (Array.isArray(parsed)) return parsed;
           }
         } catch (e) {}
-        return WEDDING_CONFIG.demoWishes.slice();
+        return [];
+      }
+
+      function saveLocalWishes(wishes) {
+        try {
+          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(wishes || []));
+        } catch (e) {}
       }
 
       function renderWishes(wishes, stats) {
@@ -2591,6 +2809,7 @@
         var statTidak = document.getElementById('stat-tidak');
 
         var safeWishes = Array.isArray(wishes) ? wishes : [];
+        currentWishesCache = safeWishes.slice();
         var safeStats = stats || computeLocalStats(safeWishes);
 
         if (statHadir) statHadir.textContent = safeStats.hadir || 0;
@@ -2598,12 +2817,14 @@
         if (statTidak) statTidak.textContent = safeStats.tidakHadir || 0;
         if (badgeEl) badgeEl.textContent = safeWishes.length + ' Ucapan';
 
+        renderAdminWishesList(safeWishes, safeStats);
+
         if (!listEl) return;
 
         if (!safeWishes.length) {
           listEl.innerHTML =
             '<div class="text-center py-10 text-ivory-200/60 text-xs sm:text-sm">' +
-              'Jadilah yang pertama menuliskan doa restu untuk kedua mempelai.' +
+              'Belum ada ucapan. Jadilah yang pertama menuliskan doa restu untuk kedua mempelai.' +
             '</div>';
           return;
         }
@@ -2647,15 +2868,30 @@
               if (res && res.success) {
                 renderWishes(res.wishes, res.stats);
               } else {
-                var fallback = loadLocalWishes();
-                renderWishes(fallback, computeLocalStats(fallback));
+                var fb = loadLocalWishes();
+                renderWishes(fb, computeLocalStats(fb));
               }
             })
             .withFailureHandler(function () {
-              var fallback = loadLocalWishes();
-              renderWishes(fallback, computeLocalStats(fallback));
+              var fb = loadLocalWishes();
+              renderWishes(fb, computeLocalStats(fb));
             })
             .getWishes();
+        } else if (hasGasApiUrl()) {
+          callGasApiGet('getWishes')
+            .then(function (res) {
+              if (res && res.success) {
+                saveLocalWishes(res.wishes);
+                renderWishes(res.wishes, res.stats);
+              } else {
+                var fb = loadLocalWishes();
+                renderWishes(fb, computeLocalStats(fb));
+              }
+            })
+            .catch(function () {
+              var fb = loadLocalWishes();
+              renderWishes(fb, computeLocalStats(fb));
+            });
         } else {
           var local = loadLocalWishes();
           renderWishes(local, computeLocalStats(local));
@@ -2665,15 +2901,54 @@
       function initRsvpForm() {
         var form = document.getElementById('rsvp-form');
         var submitBtn = document.getElementById('rsvp-submit-btn');
+        var nameEl = document.getElementById('rsvp-name');
+        var countEl = document.getElementById('rsvp-count');
+        var statusEl = document.getElementById('rsvp-status');
+        var wishEl = document.getElementById('rsvp-wish');
         if (!form || !submitBtn) return;
+
+        function restoreDraft() {
+          try {
+            var raw = localStorage.getItem(RSVP_DRAFT_KEY);
+            if (!raw) return;
+            var draft = JSON.parse(raw);
+            if (draft.nama && !nameEl.value) nameEl.value = draft.nama;
+            if (draft.jumlahTamu) countEl.value = String(draft.jumlahTamu);
+            if (draft.kehadiran) statusEl.value = draft.kehadiran;
+            if (draft.ucapan) wishEl.value = draft.ucapan;
+          } catch (e) {}
+        }
+
+        function persistDraft() {
+          try {
+            localStorage.setItem(RSVP_DRAFT_KEY, JSON.stringify({
+              nama: nameEl.value || '',
+              jumlahTamu: countEl.value || '2',
+              kehadiran: statusEl.value || 'Hadir',
+              ucapan: wishEl.value || ''
+            }));
+          } catch (e) {}
+        }
+
+        function clearDraft() {
+          try { localStorage.removeItem(RSVP_DRAFT_KEY); } catch (e) {}
+        }
+
+        restoreDraft();
+        [nameEl, countEl, statusEl, wishEl].forEach(function (field) {
+          if (field) {
+            field.addEventListener('input', persistDraft);
+            field.addEventListener('change', persistDraft);
+          }
+        });
 
         form.addEventListener('submit', function (e) {
           e.preventDefault();
 
-          var nama = (document.getElementById('rsvp-name').value || '').trim();
-          var jumlahTamu = parseInt(document.getElementById('rsvp-count').value, 10) || 1;
-          var kehadiran = document.getElementById('rsvp-status').value || 'Hadir';
-          var ucapan = (document.getElementById('rsvp-wish').value || '').trim();
+          var nama = (nameEl.value || '').trim();
+          var jumlahTamu = parseInt(countEl.value, 10) || 1;
+          var kehadiran = statusEl.value || 'Hadir';
+          var ucapan = (wishEl.value || '').trim();
 
           if (nama.length < 2) {
             showToast('Mohon tuliskan nama lengkap Anda terlebih dahulu');
@@ -2685,6 +2960,7 @@
           }
 
           var payload = {
+            action: 'submit',
             nama: nama,
             jumlahTamu: jumlahTamu,
             kehadiran: kehadiran,
@@ -2695,51 +2971,510 @@
           submitBtn.disabled = true;
           submitBtn.innerHTML = '<span>Menyimpan Doa Restu...</span>';
 
+          function finishSuccess(wishes, stats, msg) {
+            renderWishes(wishes, stats);
+            wishEl.value = '';
+            clearDraft();
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHtml;
+            showToast(msg || 'Matur nuwun! Doa restu Anda tersimpan otomatis.');
+          }
+
+          function finishError(msg) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHtml;
+            showToast(msg || 'Koneksi terganggu. Silakan coba kirim kembali.');
+          }
+
           if (hasGasBackend()) {
             window.google.script.run
               .withSuccessHandler(function (res) {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalBtnHtml;
                 if (res && res.success) {
-                  renderWishes(res.wishes, res.stats);
-                  document.getElementById('rsvp-wish').value = '';
-                  showToast(res.message || 'Matur nuwun! Doa restu Anda tersimpan.');
+                  finishSuccess(res.wishes, res.stats, res.message);
                 } else {
-                  showToast((res && res.message) || 'Gagal menyimpan ucapan.');
+                  finishError((res && res.message) || 'Gagal menyimpan ucapan.');
                 }
               })
-              .withFailureHandler(function () {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalBtnHtml;
-                showToast('Koneksi terganggu. Silakan coba kirim kembali.');
-              })
+              .withFailureHandler(function () { finishError(); })
               .submitRSVP(payload);
+          } else if (hasGasApiUrl()) {
+            callGasApiPost(payload)
+              .then(function (res) {
+                if (res && res.success) {
+                  saveLocalWishes(res.wishes);
+                  finishSuccess(res.wishes, res.stats, res.message);
+                } else {
+                  finishError((res && res.message) || 'Gagal menyimpan ke Google Sheets.');
+                }
+              })
+              .catch(function () {
+                finishError('Gagal terhubung ke server Google Sheets. Cek koneksi Anda.');
+              });
           } else {
             setTimeout(function () {
               var current = loadLocalWishes();
               current.unshift({
+                id: 'w_local_' + Date.now() + '_' + Math.floor(1000 + Math.random() * 9000),
                 timestamp: new Date().toISOString(),
                 nama: nama,
                 jumlahTamu: jumlahTamu,
                 kehadiran: kehadiran,
                 ucapan: ucapan
               });
-              try {
-                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(current));
-              } catch (err) {}
-
-              renderWishes(current, computeLocalStats(current));
-              document.getElementById('rsvp-wish').value = '';
-              submitBtn.disabled = false;
-              submitBtn.innerHTML = originalBtnHtml;
-              showToast('Matur nuwun! Konfirmasi & doa restu Anda telah ditambahkan.');
-            }, 420);
+              saveLocalWishes(current);
+              finishSuccess(current, computeLocalStats(current), 'Matur nuwun! Ucapan tersimpan.');
+            }, 320);
           }
         });
       }
 
       /* ======================================================================
-         10. GENERATOR LINK & NAMA TAMU (FORMAT /undangan/lola & ?to=Lola)
+         10. PANEL ADMIN KHUSUS (/undangan/admin) — EDIT, HAPUS & RESET
+         ====================================================================== */
+      var confirmActionCallback = null;
+
+      function openAdminConfirm(title, message, onConfirm) {
+        var modal = document.getElementById('admin-confirm-modal');
+        var titleEl = document.getElementById('admin-confirm-title');
+        var msgEl = document.getElementById('admin-confirm-message');
+        if (!modal) return;
+        if (titleEl) titleEl.textContent = title;
+        if (msgEl) msgEl.textContent = message;
+        confirmActionCallback = onConfirm;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeAdminConfirm() {
+        var modal = document.getElementById('admin-confirm-modal');
+        if (!modal) return;
+        confirmActionCallback = null;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function renderAdminWishesList(wishes, stats) {
+        var listEl = document.getElementById('admin-wishes-list');
+        var searchEl = document.getElementById('admin-search-input');
+        var statTotal = document.getElementById('admin-stat-total');
+        var statHadir = document.getElementById('admin-stat-hadir');
+        var statTamu = document.getElementById('admin-stat-tamu');
+        var statTidak = document.getElementById('admin-stat-tidak');
+        var storageBadge = document.getElementById('admin-storage-badge');
+
+        if (storageBadge) storageBadge.textContent = getStorageModeLabel();
+
+        var safeWishes = Array.isArray(wishes) ? wishes : [];
+        var safeStats = stats || computeLocalStats(safeWishes);
+
+        if (statTotal) statTotal.textContent = safeWishes.length;
+        if (statHadir) statHadir.textContent = safeStats.hadir || 0;
+        if (statTamu) statTamu.textContent = safeStats.totalTamu || 0;
+        if (statTidak) statTidak.textContent = (safeStats.ragu || 0) + (safeStats.tidakHadir || 0);
+
+        if (!listEl) return;
+
+        var keyword = searchEl ? (searchEl.value || '').trim().toLowerCase() : '';
+        var filtered = safeWishes.filter(function (w) {
+          if (!keyword) return true;
+          return (
+            String(w.nama || '').toLowerCase().indexOf(keyword) !== -1 ||
+            String(w.ucapan || '').toLowerCase().indexOf(keyword) !== -1 ||
+            String(w.kehadiran || '').toLowerCase().indexOf(keyword) !== -1
+          );
+        });
+
+        if (!filtered.length) {
+          listEl.innerHTML =
+            '<div class="rounded-2xl border border-dashed border-prasojo/30 py-12 px-4 text-center text-xs sm:text-sm text-ivory-200/60">' +
+              (safeWishes.length ? 'Tidak ada ucapan yang cocok dengan pencarian Anda.' : 'Daftar ucapan masih kosong (0 Ucapan).') +
+            '</div>';
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(function (w) {
+          var badgeClass = 'bg-emerald-900/70 text-emerald-200 border-emerald-500/40';
+          if (w.kehadiran === 'Tidak Hadir') {
+            badgeClass = 'bg-keraton-maroon/70 text-rose-100 border-rose-400/35';
+          } else if (w.kehadiran === 'Masih Ragu') {
+            badgeClass = 'bg-amber-900/60 text-prasojo-bright border-prasojo/45';
+          }
+
+          return (
+            '<div class="rounded-2xl bg-sogan-950/75 border border-prasojo/25 p-4 flex flex-col sm:flex-row sm:items-start justify-between gap-4">' +
+              '<div class="min-w-0 flex-1">' +
+                '<div class="flex flex-wrap items-center gap-2 mb-1.5">' +
+                  '<h5 class="text-sm font-semibold text-ivory-50">' + escapeHtml(w.nama) + '</h5>' +
+                  '<span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full border ' + badgeClass + '">' + escapeHtml(w.kehadiran || 'Hadir') + '</span>' +
+                  '<span class="text-[11px] text-ivory-200/55">' + escapeHtml(w.jumlahTamu || 1) + ' Tamu · ' + escapeHtml(formatRelativeTime(w.timestamp)) + '</span>' +
+                '</div>' +
+                '<p class="text-xs sm:text-sm text-ivory-200/85 leading-relaxed">' + escapeHtml(w.ucapan) + '</p>' +
+              '</div>' +
+              '<div class="flex items-center gap-2 shrink-0">' +
+                '<button type="button" data-admin-edit="' + escapeHtml(w.id || '') + '" ' +
+                  'class="admin-edit-btn px-3.5 py-1.5 rounded-full border border-prasojo/45 text-[11px] font-semibold text-prasojo-light hover:bg-gold-foil hover:text-sogan-950 transition-all cursor-pointer">' +
+                  'Edit' +
+                '</button>' +
+                '<button type="button" data-admin-delete="' + escapeHtml(w.id || '') + '" ' +
+                  'class="admin-delete-btn px-3.5 py-1.5 rounded-full bg-keraton-maroon/75 border border-rose-400/40 text-[11px] font-semibold text-rose-100 hover:brightness-115 transition-all cursor-pointer">' +
+                  'Hapus' +
+                '</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function initAdminPanel() {
+        var overlay = document.getElementById('admin-panel-overlay');
+        var loginBox = document.getElementById('admin-login-box');
+        var dashBox = document.getElementById('admin-dashboard-box');
+        var loginForm = document.getElementById('admin-login-form');
+        var pinInput = document.getElementById('admin-pin-input');
+        var loginError = document.getElementById('admin-login-error');
+        var loginSubmit = document.getElementById('admin-login-submit');
+        var backPublicBtn = document.getElementById('admin-back-public-btn');
+        var exitBtn = document.getElementById('admin-exit-btn');
+        var refreshBtn = document.getElementById('admin-refresh-btn');
+        var resetAllBtn = document.getElementById('admin-reset-all-btn');
+        var openGenBtn = document.getElementById('admin-open-generator-btn');
+        var searchInput = document.getElementById('admin-search-input');
+        var adminListEl = document.getElementById('admin-wishes-list');
+
+        var editModal = document.getElementById('admin-edit-modal');
+        var editForm = document.getElementById('admin-edit-form');
+        var editIdEl = document.getElementById('edit-wish-id');
+        var editNameEl = document.getElementById('edit-wish-name');
+        var editCountEl = document.getElementById('edit-wish-count');
+        var editStatusEl = document.getElementById('edit-wish-status');
+        var editTextEl = document.getElementById('edit-wish-text');
+        var editCancelBtn = document.getElementById('admin-edit-cancel');
+        var editSaveBtn = document.getElementById('admin-edit-save');
+
+        var confirmCancelBtn = document.getElementById('admin-confirm-cancel');
+        var confirmOkBtn = document.getElementById('admin-confirm-ok');
+
+        if (!overlay) return;
+
+        function closeAdminOverlay() {
+          overlay.classList.add('hidden');
+          if (isCoverOpen) {
+            document.body.classList.remove('cover-locked');
+            if (lenisInstance) lenisInstance.start();
+          }
+        }
+
+        function showAdminDashboard() {
+          if (loginBox) loginBox.classList.add('hidden');
+          if (dashBox) dashBox.classList.remove('hidden');
+          renderAdminWishesList(currentWishesCache, computeLocalStats(currentWishesCache));
+        }
+
+        function openAdminOverlay() {
+          overlay.classList.remove('hidden');
+          document.body.classList.add('cover-locked');
+          if (lenisInstance) lenisInstance.stop();
+          if (adminPinSession) {
+            showAdminDashboard();
+          } else {
+            if (loginBox) loginBox.classList.remove('hidden');
+            if (dashBox) dashBox.classList.add('hidden');
+            setTimeout(function () { if (pinInput) pinInput.focus(); }, 150);
+          }
+        }
+
+        if (isAdminRoute) {
+          openAdminOverlay();
+        }
+
+        if (backPublicBtn) backPublicBtn.addEventListener('click', closeAdminOverlay);
+        if (exitBtn) exitBtn.addEventListener('click', closeAdminOverlay);
+
+        if (openGenBtn) {
+          openGenBtn.addEventListener('click', function () {
+            var genTrigger = document.getElementById('open-guest-generator-btn');
+            if (genTrigger) genTrigger.click();
+          });
+        }
+
+        if (refreshBtn) {
+          refreshBtn.addEventListener('click', function () {
+            fetchWishes();
+            showToast('Menyegarkan data ucapan...');
+          });
+        }
+
+        if (searchInput) {
+          searchInput.addEventListener('input', function () {
+            renderAdminWishesList(currentWishesCache, computeLocalStats(currentWishesCache));
+          });
+        }
+
+        if (loginForm) {
+          loginForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var pin = (pinInput.value || '').trim();
+            if (!pin) return;
+
+            loginError.classList.add('hidden');
+            loginSubmit.disabled = true;
+            loginSubmit.textContent = 'Memverifikasi...';
+
+            function onVerified(wishes, stats) {
+              adminPinSession = pin;
+              loginSubmit.disabled = false;
+              loginSubmit.textContent = 'Masuk Panel Admin';
+              if (Array.isArray(wishes)) renderWishes(wishes, stats);
+              showAdminDashboard();
+              showToast('Selamat datang di Panel Admin');
+            }
+
+            function onDenied(msg) {
+              loginSubmit.disabled = false;
+              loginSubmit.textContent = 'Masuk Panel Admin';
+              loginError.textContent = msg || 'PIN Admin tidak sesuai.';
+              loginError.classList.remove('hidden');
+            }
+
+            if (hasGasBackend()) {
+              window.google.script.run
+                .withSuccessHandler(function (res) {
+                  if (res && res.success) onVerified(res.wishes, res.stats);
+                  else onDenied(res && res.message);
+                })
+                .withFailureHandler(function () { onDenied('Gagal menghubungi server.'); })
+                .verifyAdminAccess(pin);
+            } else if (hasGasApiUrl()) {
+              callGasApiPost({ action: 'verifyAdmin', adminPin: pin })
+                .then(function (res) {
+                  if (res && res.success) {
+                    saveLocalWishes(res.wishes);
+                    onVerified(res.wishes, res.stats);
+                  } else {
+                    onDenied(res && res.message);
+                  }
+                })
+                .catch(function () { onDenied('Gagal terhubung ke API Google Sheets.'); });
+            } else {
+              if (pin === WEDDING_CONFIG.localAdminPin) {
+                var local = loadLocalWishes();
+                onVerified(local, computeLocalStats(local));
+              } else {
+                onDenied('PIN Admin salah.');
+              }
+            }
+          });
+        }
+
+        if (adminListEl) {
+          adminListEl.addEventListener('click', function (e) {
+            var editBtn = e.target.closest('.admin-edit-btn');
+            if (editBtn) {
+              var idToEdit = editBtn.getAttribute('data-admin-edit');
+              var found = currentWishesCache.find(function (w) { return String(w.id) === String(idToEdit); });
+              if (!found) return;
+              editIdEl.value = found.id;
+              editNameEl.value = found.nama || '';
+              editCountEl.value = String(found.jumlahTamu || 1);
+              editStatusEl.value = found.kehadiran || 'Hadir';
+              editTextEl.value = found.ucapan || '';
+              editModal.classList.remove('hidden');
+              editModal.classList.add('flex');
+              return;
+            }
+
+            var delBtn = e.target.closest('.admin-delete-btn');
+            if (delBtn) {
+              var idToDelete = delBtn.getAttribute('data-admin-delete');
+              var target = currentWishesCache.find(function (w) { return String(w.id) === String(idToDelete); });
+              var labelName = target ? target.nama : 'tamu ini';
+
+              openAdminConfirm(
+                'Hapus Ucapan?',
+                'Ucapan dari "' + labelName + '" akan dihapus permanen. Lanjutkan?',
+                function () {
+                  executeAdminDelete(idToDelete);
+                }
+              );
+            }
+          });
+        }
+
+        function closeEditModal() {
+          if (!editModal) return;
+          editModal.classList.add('hidden');
+          editModal.classList.remove('flex');
+        }
+
+        if (editCancelBtn) editCancelBtn.addEventListener('click', closeEditModal);
+        if (editModal) {
+          editModal.addEventListener('click', function (e) {
+            if (e.target === editModal) closeEditModal();
+          });
+        }
+
+        if (editForm) {
+          editForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var payload = {
+              action: 'edit',
+              adminPin: adminPinSession,
+              id: editIdEl.value,
+              nama: (editNameEl.value || '').trim(),
+              jumlahTamu: parseInt(editCountEl.value, 10) || 1,
+              kehadiran: editStatusEl.value || 'Hadir',
+              ucapan: (editTextEl.value || '').trim()
+            };
+
+            if (payload.nama.length < 2 || payload.ucapan.length < 2) {
+              showToast('Nama dan isi ucapan wajib diisi.');
+              return;
+            }
+
+            editSaveBtn.disabled = true;
+            editSaveBtn.textContent = 'Menyimpan...';
+
+            function doneEdit(wishes, stats, msg) {
+              editSaveBtn.disabled = false;
+              editSaveBtn.textContent = 'Simpan Perubahan';
+              closeEditModal();
+              renderWishes(wishes, stats);
+              showToast(msg || 'Ucapan berhasil diperbarui.');
+            }
+
+            function failEdit(msg) {
+              editSaveBtn.disabled = false;
+              editSaveBtn.textContent = 'Simpan Perubahan';
+              showToast(msg || 'Gagal memperbarui ucapan.');
+            }
+
+            if (hasGasBackend()) {
+              window.google.script.run
+                .withSuccessHandler(function (res) {
+                  if (res && res.success) doneEdit(res.wishes, res.stats, res.message);
+                  else failEdit(res && res.message);
+                })
+                .withFailureHandler(function () { failEdit(); })
+                .adminEditRSVP(payload);
+            } else if (hasGasApiUrl()) {
+              callGasApiPost(payload)
+                .then(function (res) {
+                  if (res && res.success) {
+                    saveLocalWishes(res.wishes);
+                    doneEdit(res.wishes, res.stats, res.message);
+                  } else {
+                    failEdit(res && res.message);
+                  }
+                })
+                .catch(function () { failEdit(); });
+            } else {
+              var local = loadLocalWishes().map(function (w) {
+                if (String(w.id) === String(payload.id)) {
+                  return {
+                    id: w.id,
+                    timestamp: w.timestamp,
+                    nama: payload.nama,
+                    jumlahTamu: payload.jumlahTamu,
+                    kehadiran: payload.kehadiran,
+                    ucapan: payload.ucapan
+                  };
+                }
+                return w;
+              });
+              saveLocalWishes(local);
+              doneEdit(local, computeLocalStats(local), 'Ucapan diperbarui.');
+            }
+          });
+        }
+
+        function executeAdminDelete(idToDelete) {
+          var payload = { action: 'delete', adminPin: adminPinSession, id: idToDelete };
+
+          if (hasGasBackend()) {
+            window.google.script.run
+              .withSuccessHandler(function (res) {
+                if (res && res.success) {
+                  renderWishes(res.wishes, res.stats);
+                  showToast(res.message || 'Ucapan dihapus.');
+                } else {
+                  showToast((res && res.message) || 'Gagal menghapus.');
+                }
+              })
+              .withFailureHandler(function () { showToast('Gagal menghubungi server.'); })
+              .adminDeleteRSVP(payload);
+          } else if (hasGasApiUrl()) {
+            callGasApiPost(payload)
+              .then(function (res) {
+                if (res && res.success) {
+                  saveLocalWishes(res.wishes);
+                  renderWishes(res.wishes, res.stats);
+                  showToast(res.message || 'Ucapan berhasil dihapus.');
+                } else {
+                  showToast((res && res.message) || 'Gagal menghapus ucapan.');
+                }
+              })
+              .catch(function () { showToast('Koneksi gagal saat menghapus.'); });
+          } else {
+            var remaining = loadLocalWishes().filter(function (w) { return String(w.id) !== String(idToDelete); });
+            saveLocalWishes(remaining);
+            renderWishes(remaining, computeLocalStats(remaining));
+            showToast('Ucapan berhasil dihapus.');
+          }
+        }
+
+        if (resetAllBtn) {
+          resetAllBtn.addEventListener('click', function () {
+            openAdminConfirm(
+              'Reset Semua Ucapan?',
+              'Seluruh daftar ucapan & konfirmasi kehadiran akan dikosongkan menjadi 0. Tindakan ini tidak dapat dibatalkan.',
+              function () {
+                var payload = { action: 'reset', adminPin: adminPinSession };
+                if (hasGasBackend()) {
+                  window.google.script.run
+                    .withSuccessHandler(function (res) {
+                      if (res && res.success) {
+                        renderWishes([], { hadir: 0, tidakHadir: 0, ragu: 0, totalTamu: 0 });
+                        showToast(res.message || 'Semua ucapan berhasil direset.');
+                      } else {
+                        showToast((res && res.message) || 'Gagal mereset data.');
+                      }
+                    })
+                    .withFailureHandler(function () { showToast('Gagal menghubungi server.'); })
+                    .adminResetRSVP(payload);
+                } else if (hasGasApiUrl()) {
+                  callGasApiPost(payload)
+                    .then(function (res) {
+                      if (res && res.success) {
+                        saveLocalWishes([]);
+                        renderWishes([], { hadir: 0, tidakHadir: 0, ragu: 0, totalTamu: 0 });
+                        showToast(res.message || 'Semua ucapan berhasil direset bersih.');
+                      } else {
+                        showToast((res && res.message) || 'Gagal mereset data.');
+                      }
+                    })
+                    .catch(function () { showToast('Koneksi gagal saat mereset.'); });
+                } else {
+                  saveLocalWishes([]);
+                  renderWishes([], { hadir: 0, tidakHadir: 0, ragu: 0, totalTamu: 0 });
+                  showToast('Seluruh ucapan berhasil direset menjadi 0.');
+                }
+              }
+            );
+          });
+        }
+
+        if (confirmCancelBtn) confirmCancelBtn.addEventListener('click', closeAdminConfirm);
+        if (confirmOkBtn) {
+          confirmOkBtn.addEventListener('click', function () {
+            var fn = confirmActionCallback;
+            closeAdminConfirm();
+            if (typeof fn === 'function') fn();
+          });
+        }
+      }
+
+      /* ======================================================================
+         11. GENERATOR LINK & NAMA TAMU (FORMAT /undangan/lola & ?to=Lola)
          ====================================================================== */
       function initGuestLinkGenerator() {
         var modal = document.getElementById('guest-generator-modal');
@@ -2757,7 +3492,7 @@
 
         if (!modal || !openBtn) return;
 
-        var linkMode = 'slug'; // 'slug' => /undangan/lola | 'query' => /undangan/?to=Lola
+        var linkMode = 'slug';
 
         function getBaseUrl() {
           if (WEDDING_CONFIG.invitationBaseUrl && WEDDING_CONFIG.invitationBaseUrl.trim() !== '') {
@@ -2812,7 +3547,8 @@
         }
 
         function openModal() {
-          var currentDisplay = (document.getElementById('guest-name-display').textContent || '').trim();
+          var guestEl = document.getElementById('guest-name-display');
+          var currentDisplay = guestEl ? (guestEl.textContent || '').trim() : '';
           if (!nameInput.value && currentDisplay && currentDisplay !== 'Tamu Undangan') {
             nameInput.value = currentDisplay;
           }
@@ -2862,7 +3598,7 @@
       }
 
       /* ======================================================================
-         11. NAVIGASI BAWAH (SCROLL SPY), PRELOADER FALLBACK & INISIALISASI
+         12. NAVIGASI BAWAH (SCROLL SPY), PRELOADER FALLBACK & INISIALISASI
          ====================================================================== */
       function initBottomNavSpy() {
         var navItems = document.querySelectorAll('.nav-pill-item');
@@ -2910,6 +3646,7 @@
         initAudioController();
         initInteractiveModules();
         initRsvpForm();
+        initAdminPanel();
         fetchWishes();
         initGuestLinkGenerator();
         initBottomNavSpy();
