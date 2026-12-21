@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#160E09" />
-  <title>Pawiwahan Ageng | Amri &amp; Hardiyanti — Royal Javanese Wedding</title>
+  <title>Pawiwahan Ageng | Amri &amp; Yana — Royal Javanese Wedding</title>
 
   <!-- Google Fonts: Editorial Serif, Royal Decorative, Romantic Script, Clean Sans, & Aksara Jawa -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -548,11 +548,11 @@
             </linearGradient>
           </defs>
         </svg>
-        <span id="cover-monogram" class="font-royal text-2xl sm:text-3xl font-bold text-gold-foil tracking-wider">A &amp; H</span>
+        <span id="cover-monogram" class="font-royal text-2xl sm:text-3xl font-bold text-gold-foil tracking-wider">A &amp; Y</span>
       </div>
 
       <h1 id="cover-couple-names" class="font-editorial text-4xl sm:text-5xl font-semibold text-ivory-50 tracking-wide leading-tight">
-        Amri &amp; Hardiyanti
+        Amri &amp; Yana
       </h1>
       <p id="cover-date" class="text-[11px] sm:text-xs text-prasojo-light/90 tracking-[0.24em] uppercase mt-1.5 mb-5">
         Minggu Pahing · 08 Agustus 2027
@@ -581,7 +581,7 @@
       </button>
 
       <p class="mt-4 text-[10px] text-ivory-200/45 tracking-wider">
-        Ketuk segel emas untuk membuka pintu Pendopo &amp; Gending Jawa
+        Ketuk segel emas untuk membuka pintu Pendopo &amp; Musik
       </p>
     </div>
   </section>
@@ -678,7 +678,7 @@
             <span class="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-prasojo/70"></span>
           </div>
           <h2 id="hero-bride-short" class="font-editorial italic text-6xl sm:text-8xl font-semibold text-gold-foil leading-[0.95] tracking-tight">
-            Hardiyanti
+            Yana
           </h2>
         </div>
 
@@ -884,7 +884,7 @@
             </h4>
             <p class="text-xs text-ivory-200/75 mb-1">Putri dari</p>
             <p id="bride-parents" class="text-sm sm:text-base font-medium text-prasojo-light mb-1">
-              Bapak Darwono
+              Bapak Darwono &amp; Ibu XXX
             </p>
             <p id="bride-origin" class="text-xs text-ivory-200/60 tracking-wider uppercase mb-5">Kabupaten Wonosobo</p>
             <a id="bride-ig" href="https://instagram.com/hardiyantinuryana_" target="_blank" rel="noopener noreferrer"
@@ -1035,7 +1035,7 @@
             </div>
             <div>
               <span class="text-[10px] uppercase tracking-[0.28em] text-prasojo-light font-semibold">Pengiriman Kado Fisik</span>
-              <h4 id="gift-recipient" class="font-editorial text-2xl font-semibold text-ivory-50 mt-0.5">Amri &amp; Hardiyanti</h4>
+              <h4 id="gift-recipient" class="font-editorial text-2xl font-semibold text-ivory-50 mt-0.5">Amri &amp; Yana</h4>
               <p id="gift-address" class="text-xs sm:text-sm text-ivory-200/80 leading-relaxed mt-1"></p>
             </div>
           </div>
@@ -1220,7 +1220,7 @@
           Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu. Atas kehadiran dan segala doa yang dipanjatkan, kami haturkan terima kasih yang tulus.
         </p>
         <p class="font-script text-4xl sm:text-5xl text-prasojo-bright mb-10">
-          <span id="footer-couple-names">Amri &amp; Hardiyanti</span>
+          <span id="footer-couple-names">Amri &amp; Yana</span>
         </p>
 
         <p class="text-[10px] uppercase tracking-[0.28em] text-ivory-200/40">
@@ -1231,11 +1231,15 @@
   </main>
 
   <!-- ========================================================================
-       AUDIO PLAYER + FLOATING GONG / PIRINGAN BATIK EMAS CONTROLLER
+       AUDIO PLAYER + HIDDEN YOUTUBE AUDIO ENGINE + FLOATING GONG CONTROLLER
        ======================================================================== -->
   <audio id="bg-music" loop preload="none" playsinline></audio>
+  <div id="yt-audio-host" aria-hidden="true"
+    style="position:fixed;width:1px;height:1px;left:-9999px;top:-9999px;opacity:0;pointer-events:none;overflow:hidden;">
+    <div id="yt-audio-player"></div>
+  </div>
 
-  <button id="music-toggle-btn" type="button" aria-label="Putar atau Jeda Gending Jawa"
+  <button id="music-toggle-btn" type="button" aria-label="Putar atau Jeda Musik Latar"
     class="fixed right-4 bottom-24 sm:right-6 sm:bottom-24 z-[60] hidden items-center gap-2.5 pl-2 pr-3.5 py-2 rounded-full glass-sogan hover:border-prasojo transition-all duration-300 shadow-2xl cursor-pointer">
     <span id="gong-disc" class="w-10 h-10 rounded-full bg-sogan-950 border border-prasojo/75 flex items-center justify-center shrink-0">
       <svg class="w-8 h-8 text-prasojo" viewBox="0 0 64 64" fill="none" aria-hidden="true">
@@ -1253,7 +1257,7 @@
       </svg>
     </span>
     <span class="flex flex-col items-start">
-      <span id="music-status-label" class="text-[10px] font-semibold uppercase tracking-wider text-prasojo-light leading-none mb-1">Gending</span>
+      <span id="music-status-label" class="text-[10px] font-semibold uppercase tracking-wider text-prasojo-light leading-none mb-1">Musik</span>
       <span id="soundwave-bars" class="flex items-end gap-1 h-3.5">
         <span class="sound-bar"></span>
         <span class="sound-bar"></span>
@@ -1612,10 +1616,18 @@
         // Jika gasApiUrl diisi, verifikasi PIN dilakukan langsung di Code.gs.
         localAdminPin: 'keraton2027',
 
-        // Ganti URL MP3 Gending Jawa pilihan Anda (contoh: './gending.mp3' atau link langsung .mp3)
+        // Musik Latar YouTube (Audio-Only tersembunyi, loop menit 2:09 [129s] s/d 2:25 [145s])
+        youtubeMusic: {
+          enabled: true,
+          videoId: 'UfJ7ptoKdI0',
+          startSeconds: 129,
+          endSeconds: 145
+        },
+
+        // Cadangan URL MP3 jika suatu saat youtubeMusic.enabled diubah ke false
         musicUrl: 'https://upload.wikimedia.org/wikipedia/commons/6/6d/Gamelan_Jawa_-_Ladrang_Wilujeng.ogg',
 
-        monogram: 'A & H',
+        monogram: 'A & Y',
         coverDateLabel: 'Minggu Pahing · 08 Agustus 2027',
         dateGregorian: 'Minggu, 08 Agustus 2027',
         dateJavanese: 'Minggu Pahing · 5 Mulud 1961',
@@ -1623,7 +1635,7 @@
         city: 'GOR Desa Wonokerto · Wonosobo',
         eventDateISO: '2027-08-08T08:00:00+07:00',
 
-        calendarTitle: 'Pawiwahan Ageng Amri & Hardiyanti',
+        calendarTitle: 'Pawiwahan Ageng Amri & Yana',
         calendarStartUTC: '20270808T010000Z',
         calendarEndUTC: '20270808T070000Z',
         calendarDetails: 'Akad Nikah & Resepsi Pernikahan Adat Jawa Muhammad Amri Imaduddin Al Maghribi, S.T. & Hardiyanti Nuryana, S.Ak.',
@@ -1640,9 +1652,9 @@
         },
 
         bride: {
-          shortName: 'Hardiyanti',
+          shortName: 'Yana',
           fullName: 'Hardiyanti Nuryana, S.Ak.',
-          parents: 'Bapak Darwono',
+          parents: 'Bapak Darwono & Ibu XXX',
           origin: 'Kabupaten Wonosobo',
           igHandle: '@hardiyantinuryana_',
           igUrl: 'https://instagram.com/hardiyantinuryana_',
@@ -1768,7 +1780,7 @@
         ],
 
         gift: {
-          recipient: 'Amri & Hardiyanti',
+          recipient: 'Amri & Yana',
           address: 'Jl. Jenderal Sudirman No.294, Salamanmloyo, Kec. Semarang Barat, Kota Semarang, Jawa Tengah 50149'
         },
 
@@ -2315,7 +2327,7 @@
       }
 
       /* ======================================================================
-         5. KONTROL AUDIO GENDING JAWA (FADE-IN 2 DETIK + AUTO PAUSE TAB)
+         5. KONTROL AUDIO LATAR (YOUTUBE AUDIO-ONLY LOOP 2:09-2:25 + FALLBACK MP3)
          ====================================================================== */
       var audioEl = document.getElementById('bg-music');
       var musicBtn = document.getElementById('music-toggle-btn');
@@ -2326,14 +2338,145 @@
       var wasPlayingBeforeHide = false;
       var fadeInterval = null;
 
+      // State pemutar YouTube tersembunyi (hanya suara, tanpa menampilkan video)
+      var ytPlayer = null;
+      var ytPlayerReady = false;
+      var ytFailed = false;
+      var pendingYoutubePlay = false;
+      var ytLoopInterval = null;
+
+      function isYoutubeAudioActive() {
+        return Boolean(
+          WEDDING_CONFIG.youtubeMusic &&
+          WEDDING_CONFIG.youtubeMusic.enabled &&
+          WEDDING_CONFIG.youtubeMusic.videoId &&
+          !ytFailed
+        );
+      }
+
       function updateMusicUI(playing) {
         isMusicPlaying = Boolean(playing);
         if (gongDisc) gongDisc.classList.toggle('gong-spinning', isMusicPlaying);
         if (soundwaveBars) soundwaveBars.classList.toggle('is-playing', isMusicPlaying);
-        if (musicStatusLabel) musicStatusLabel.textContent = isMusicPlaying ? 'Gending' : 'Jeda';
+        if (musicStatusLabel) musicStatusLabel.textContent = isMusicPlaying ? 'Musik' : 'Jeda';
       }
 
-      function playMusicWithFadeIn() {
+      function stopYoutubeLoopWatcher() {
+        if (ytLoopInterval) {
+          clearInterval(ytLoopInterval);
+          ytLoopInterval = null;
+        }
+      }
+
+      function startYoutubeLoopWatcher() {
+        stopYoutubeLoopWatcher();
+        var cfg = WEDDING_CONFIG.youtubeMusic;
+        var startSec = Number(cfg.startSeconds) || 129;
+        var endSec = Number(cfg.endSeconds) || 145;
+
+        ytLoopInterval = setInterval(function () {
+          if (!ytPlayer || !ytPlayerReady || !isMusicPlaying) return;
+          try {
+            var state = ytPlayer.getPlayerState();
+            if (state === 1) {
+              var current = ytPlayer.getCurrentTime();
+              // Ulangi mulus kembali ke menit 2:09 (129 detik) tepat saat mencapai 2:25 (145 detik)
+              if (current >= endSec - 0.15 || current < startSec - 0.8) {
+                ytPlayer.seekTo(startSec, true);
+              }
+            }
+          } catch (e) {}
+        }, 150);
+      }
+
+      function createYoutubeAudioPlayer() {
+        if (!isYoutubeAudioActive() || ytPlayer || !window.YT || !window.YT.Player) return;
+        var cfg = WEDDING_CONFIG.youtubeMusic;
+        var startSec = Number(cfg.startSeconds) || 129;
+
+        try {
+          ytPlayer = new window.YT.Player('yt-audio-player', {
+            height: '1',
+            width: '1',
+            videoId: cfg.videoId,
+            playerVars: {
+              autoplay: 0,
+              controls: 0,
+              disablekb: 1,
+              fs: 0,
+              iv_load_policy: 3,
+              modestbranding: 1,
+              playsinline: 1,
+              rel: 0,
+              start: startSec,
+              origin: window.location.origin !== 'null' ? window.location.origin : undefined
+            },
+            events: {
+              onReady: function (event) {
+                ytPlayerReady = true;
+                try {
+                  event.target.setVolume(0);
+                } catch (e) {}
+                if (pendingYoutubePlay) {
+                  pendingYoutubePlay = false;
+                  playMusicWithFadeIn();
+                }
+              },
+              onStateChange: function (event) {
+                if (!window.YT || !window.YT.PlayerState) return;
+                if (event.data === window.YT.PlayerState.PLAYING) {
+                  updateMusicUI(true);
+                  startYoutubeLoopWatcher();
+                } else if (event.data === window.YT.PlayerState.ENDED) {
+                  try {
+                    event.target.seekTo(startSec, true);
+                    event.target.playVideo();
+                  } catch (e) {}
+                } else if (event.data === window.YT.PlayerState.PAUSED) {
+                  stopYoutubeLoopWatcher();
+                  updateMusicUI(false);
+                }
+              },
+              onError: function () {
+                ytFailed = true;
+                stopYoutubeLoopWatcher();
+                if (isCoverOpen || pendingYoutubePlay) {
+                  pendingYoutubePlay = false;
+                  playMp3FallbackWithFadeIn();
+                }
+              }
+            }
+          });
+        } catch (err) {
+          ytFailed = true;
+        }
+      }
+
+      function loadYoutubeIframeApi() {
+        if (!isYoutubeAudioActive()) return;
+        if (window.YT && window.YT.Player) {
+          createYoutubeAudioPlayer();
+          return;
+        }
+
+        var prevReady = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = function () {
+          if (typeof prevReady === 'function') {
+            try { prevReady(); } catch (e) {}
+          }
+          createYoutubeAudioPlayer();
+        };
+
+        if (!document.getElementById('yt-iframe-api-script')) {
+          var tag = document.createElement('script');
+          tag.id = 'yt-iframe-api-script';
+          tag.src = 'https://www.youtube.com/iframe_api';
+          tag.async = true;
+          document.head.appendChild(tag);
+        }
+      }
+
+      function playMp3FallbackWithFadeIn() {
         if (!audioEl || !WEDDING_CONFIG.musicUrl) return;
         if (!audioEl.src) {
           audioEl.src = WEDDING_CONFIG.musicUrl;
@@ -2368,8 +2511,63 @@
         }
       }
 
-      function pauseMusic() {
+      function playMusicWithFadeIn() {
         if (fadeInterval) clearInterval(fadeInterval);
+
+        if (isYoutubeAudioActive()) {
+          if (!ytPlayer || !ytPlayerReady) {
+            pendingYoutubePlay = true;
+            loadYoutubeIframeApi();
+            return;
+          }
+
+          var cfg = WEDDING_CONFIG.youtubeMusic;
+          var startSec = Number(cfg.startSeconds) || 129;
+          var endSec = Number(cfg.endSeconds) || 145;
+
+          try {
+            var cur = 0;
+            try { cur = ytPlayer.getCurrentTime() || 0; } catch (e) {}
+            if (cur < startSec || cur >= endSec - 0.3) {
+              ytPlayer.seekTo(startSec, true);
+            }
+            ytPlayer.unMute();
+            ytPlayer.setVolume(0);
+            ytPlayer.playVideo();
+            updateMusicUI(true);
+            startYoutubeLoopWatcher();
+
+            var vol = 0;
+            var targetVol = 65;
+            fadeInterval = setInterval(function () {
+              if (!ytPlayer || !isMusicPlaying) {
+                clearInterval(fadeInterval);
+                return;
+              }
+              vol = Math.min(targetVol, vol + 4);
+              try { ytPlayer.setVolume(vol); } catch (e) {}
+              if (vol >= targetVol) {
+                clearInterval(fadeInterval);
+              }
+            }, 100);
+          } catch (err) {
+            ytFailed = true;
+            playMp3FallbackWithFadeIn();
+          }
+          return;
+        }
+
+        playMp3FallbackWithFadeIn();
+      }
+
+      function pauseMusic() {
+        pendingYoutubePlay = false;
+        if (fadeInterval) clearInterval(fadeInterval);
+        stopYoutubeLoopWatcher();
+
+        if (ytPlayer && ytPlayerReady) {
+          try { ytPlayer.pauseVideo(); } catch (e) {}
+        }
         if (audioEl && !audioEl.paused) {
           audioEl.pause();
         }
@@ -2377,6 +2575,9 @@
       }
 
       function initAudioController() {
+        // Muat YouTube IFrame API sejak awal agar siap seketika saat tombol "Buka Undangan" diklik
+        loadYoutubeIframeApi();
+
         if (musicBtn) {
           musicBtn.addEventListener('click', function () {
             if (isMusicPlaying) {
